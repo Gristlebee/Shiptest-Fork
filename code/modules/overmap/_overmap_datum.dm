@@ -295,6 +295,26 @@
 			continue
 		. |= object.contents
 
+/datum/overmap/proc/get_overmap_objects_in_radius(include_docked = FALSE, empty_if_src_docked = TRUE, dist_x = 1, dist_y = 1)
+	if(docked_to && empty_if_src_docked)
+		return list()
+	if(x <= 0 || y <= 0)
+		return
+	var/diameter_x = 1 + dist_x * 2
+	var/diameter_y = 1 + dist_y * 2
+	var/list/overmap_objects = list()
+	for(var/coord_x in diameter_x)
+		for(var/coord_y in diameter_y)
+			overmap_objects += current_overmap.overmap_container[x - dist_x][y - dist - y] - src
+	if(!include_docked)
+		return
+	var/dequeue_pointer = 0
+	while(dequeue_pointer++ < length(overmap_objects))
+		var/datum/overmap/object = overmap_objects[dequeue_pointer]
+		if(!istype(object))
+			continue
+		. |= object.contents
+
 /**
  * Returns a turf that can be jumped to by observers, admins, and such.
  */
