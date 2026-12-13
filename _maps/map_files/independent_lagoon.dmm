@@ -89,7 +89,6 @@
 /area/ship/hallway/port)
 "av" = (
 /obj/structure/flora/ausbushes/sparsegrass,
-/obj/effect/turf_decal/weather/sand,
 /obj/machinery/light/directional/west,
 /turf/open/floor/plating/asteroid/sand/ship,
 /area/ship/hallway/central)
@@ -633,7 +632,6 @@
 /turf/open/floor/plasteel/stairs,
 /area/ship/bridge)
 "ee" = (
-/obj/effect/turf_decal/weather/sand,
 /obj/machinery/light/directional/east,
 /turf/open/floor/plating/asteroid/sand/ship,
 /area/ship/hallway/central)
@@ -1562,7 +1560,6 @@
 /area/ship/crew/canteen/kitchen)
 "kh" = (
 /obj/item/storage/box/beakers,
-/obj/item/storage/box/donkpockets,
 /obj/item/storage/box/ingredients/fruity,
 /obj/item/storage/box/ingredients/carnivore,
 /obj/item/storage/box/ingredients/vegetarian,
@@ -1794,7 +1791,6 @@
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/under/dress/blacktango,
 /obj/item/clothing/glasses/sunglasses,
-/obj/item/clothing/gloves/color/evening,
 /obj/item/spacecash/bundle/c100,
 /obj/machinery/light/directional/north,
 /turf/open/floor/carpet/black,
@@ -1869,10 +1865,6 @@
 	},
 /turf/open/floor/wood,
 /area/ship/bridge)
-"mn" = (
-/obj/effect/turf_decal/weather/sand,
-/turf/open/floor/plating/asteroid/sand/ship,
-/area/ship/hallway/central)
 "mp" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
@@ -1929,11 +1921,6 @@
 /obj/effect/turf_decal/corner/opaque/lightgrey/full,
 /turf/open/floor/plasteel/patterned/cargo_one,
 /area/ship/cargo)
-"mH" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/obj/effect/turf_decal/weather/sand,
-/turf/open/floor/plating/asteroid/sand/ship,
-/area/ship/hallway/central)
 "mJ" = (
 /obj/machinery/atmospherics/pipe/layer_manifold{
 	dir = 4
@@ -1966,7 +1953,6 @@
 	pixel_x = -28
 	},
 /obj/item/healthanalyzer,
-/obj/item/clothing/gloves/color/latex/nitrile,
 /obj/item/clothing/glasses/hud/health,
 /obj/item/reagent_containers/hypospray/medipen/survival,
 /obj/item/reagent_containers/hypospray/medipen/survival,
@@ -2764,11 +2750,6 @@
 	},
 /turf/open/floor/plasteel,
 /area/ship/hallway/port)
-"rZ" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/obj/effect/turf_decal/weather/sand,
-/turf/open/floor/plating/asteroid/sand/ship,
-/area/ship/hallway/central)
 "sa" = (
 /obj/structure/railing/corner,
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -2864,7 +2845,6 @@
 /area/ship/hallway/fore)
 "sL" = (
 /obj/structure/closet/secure_closet/security/sec,
-/obj/item/gun/energy/e_gun/mini,
 /obj/item/gun/energy/taser,
 /obj/item/clothing/under/rank/security/officer/blueshirt,
 /turf/open/floor/plasteel/dark,
@@ -4929,10 +4909,6 @@
 "HA" = (
 /obj/structure/table/reinforced,
 /obj/machinery/recharger,
-/obj/item/paper{
-	default_raw_text = "Reminder that passengers are NOT permitted to carry weapons on board.";
-	pixel_x = 4
-	},
 /obj/machinery/computer/helm/viewscreen/directional/east,
 /turf/open/floor/plasteel/dark,
 /area/ship/security)
@@ -5489,8 +5465,6 @@
 /area/ship/hallway/aft)
 "LQ" = (
 /obj/structure/closet/crate/secure/weapon,
-/obj/item/gun/ballistic/automatic/smg/wt550,
-/obj/item/gun/ballistic/automatic/smg/wt550,
 /obj/item/ammo_box/magazine/wt550m9,
 /obj/item/ammo_box/magazine/wt550m9,
 /obj/machinery/light/directional/north,
@@ -6096,7 +6070,6 @@
 /area/ship/hallway/aft)
 "QF" = (
 /obj/structure/closet/secure_closet/security/sec,
-/obj/item/gun/energy/e_gun/mini,
 /obj/item/gun/energy/taser,
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -6311,7 +6284,6 @@
 "Rx" = (
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/under/suit/black,
-/obj/item/clothing/suit/toggle/lawyer/black,
 /obj/item/clothing/neck/tie/blue,
 /obj/item/pen/fountain,
 /obj/item/spacecash/bundle/c100,
@@ -8854,7 +8826,7 @@ Uz
 Uz
 je
 Uz
-mH
+DN
 yc
 Uz
 Uz
@@ -8895,7 +8867,7 @@ rS
 es
 WN
 Uz
-mn
+Uz
 Uz
 Uz
 Uz
@@ -8936,7 +8908,7 @@ IM
 DQ
 Xp
 Uz
-rZ
+hp
 Uz
 fH
 Uz
