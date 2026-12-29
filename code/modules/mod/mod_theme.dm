@@ -39,6 +39,8 @@
 	var/slowdown_active = 0.5
 	/// Theme used by the MOD TGUI.
 	var/ui_theme = "ntos"
+	/// if this should be doing power armor things
+	var/power_armor = FALSE
 	/// List of inbuilt modules. These are different from the pre-equipped suits, you should mainly use these for unremovable modules with 0 complexity.
 	var/list/inbuilt_modules = list()
 	/// Modules blacklisted from the MOD.
@@ -182,14 +184,17 @@
 			overslot.forceMove(mod.drop_location())
 	for(var/obj/item/part as anything in parts + mod)
 		part.icon = used_skin[MOD_ICON_OVERRIDE] || 'icons/obj/clothing/modsuit/mod_clothing.dmi'
-		part.mob_overlay_icon = used_skin[MOD_WORN_ICON_OVERRIDE] || 'icons/mob/clothing/modsuit/mod_clothing.dmi'
+		if(power_armor)
+			part.mob_overlay_icon = used_skin[MOD_WORN_ICON_OVERRIDE] || 'icons/obj/clothing/modsuit/power_armor_worn.dmi'
+		else
+			part.mob_overlay_icon = used_skin[MOD_WORN_ICON_OVERRIDE] || 'icons/mob/clothing/modsuit/mod_clothing.dmi'
 		part.icon_state = "[skin]-[part.base_icon_state][mod.get_part_datum(part).sealed ? "-sealed" : ""]"
 		// mod.wearer?.update_clothing(part.slot_flags) todo fix
 
 /datum/mod_theme/heavy
 	name = "heavy"
 	desc = "Placeholder desc"
-	default_skin = "corporate" // change later
+	default_skin = "heavy" // change later
 	armor = list("melee" = 40, "bullet" = 5, "laser" = 10, "energy" = 20, "bomb" = 50, "bio" = 100, "rad" = 100, "fire" = 100, "acid" = 90)
 	resistance_flags = FIRE_PROOF
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
@@ -197,8 +202,9 @@
 	slowdown_inactive = 1.25
 	slowdown_active = 1
 	inbuilt_modules = list(/obj/item/mod/module/magboot/advanced)
+	power_armor = TRUE
 	variants = list(
-		"corporate" = list(
+		"heavy" = list(
 			/obj/item/clothing/head/mod/heavy = list(
 				UNSEALED_LAYER = null,
 				UNSEALED_CLOTHING = SNUG_FIT|THICKMATERIAL,

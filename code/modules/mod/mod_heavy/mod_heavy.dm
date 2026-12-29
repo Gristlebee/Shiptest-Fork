@@ -15,29 +15,6 @@
 		return TRUE
 	return FALSE
 
-
-
-// //Let's get into the power armor (or not)
-// /obj/item/clothing/suit/space/hardsuit/power_armor/AltClick(mob/living/carbon/human/user)
-// 	if(!istype(user))
-// 		return FALSE
-// 	else
-// 		if(user.wear_suit == src)
-// 			to_chat(user, "You begin exiting the [src].")
-// 			if(do_after(user, 1 SECONDS, user, IGNORE_INCAPACITATED) && !density && (get_dist(user, src) <= 1))
-// 				GetOutside(user)
-// 				return TRUE
-// 			return FALSE
-
-// 	if(!CheckEquippedClothing(user) || get_dist(user, src) > 1 || linked_to)
-// 		return FALSE
-
-// 	to_chat(user, "You begin entering the [src].")
-// 	if(do_after(user, 1 SECONDS, user) && CheckEquippedClothing(user) && density)
-// 		GetInside(user)
-// 		return TRUE
-// 	return FALSE
-
 /obj/item/mod/control/proc/check_equipment(mob/living/carbon/human/user)
 	for(var/obj/item/part as anything in get_parts())
 		var/datum/mod_part/part_datum = get_part_datum(part)
@@ -60,9 +37,15 @@
 		return FALSE
 
 /obj/item/mod/control/proc/disembark(mob/living/carbon/human/user)
-	user.visible_message(span_warning("[user] exits the [src]."))
+	//user.visible_message(span_warning("[user] exits the [src]."))
 	//playsound(src.loc, 'sound/mecha/mechmove03.ogg', 50, TRUE)
 	density = TRUE
  	anchored = TRUE
 	toggle_activate(user,TRUE,TRUE)
 	user.dropItemToGround(src,force = TRUE)
+
+/obj/item/mod/control/equipped(mob/user, slot, initial)
+	. = ..()
+	if(power_armor)
+		user.base_pixel_y = user.base_pixel_y + 6
+		user.pixel_y = user.base_pixel_y

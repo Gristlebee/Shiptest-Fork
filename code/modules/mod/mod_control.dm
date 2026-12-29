@@ -83,6 +83,8 @@
 	COOLDOWN_DECLARE(cooldown_mod_move)
 	/// Person wearing the MODsuit.
 	var/mob/living/carbon/human/wearer
+	/// if this suit should be doing power armor things
+	var/power_armor = FALSE
 
 	equipping_sound = EQUIP_SOUND_VFAST_GENERIC
 	unequipping_sound = UNEQUIP_SOUND_VFAST_GENERIC
@@ -467,6 +469,9 @@
 	UnregisterSignal(wearer, list(COMSIG_ATOM_EXITED, COMSIG_SPECIES_GAIN))
 	wearer.clear_alert("mod_charge")
 	SEND_SIGNAL(src, COMSIG_MOD_WEARER_UNSET, wearer)
+	if(power_armor)
+		wearer.base_pixel_y = wearer.base_pixel_y - 6
+		wearer.pixel_y = wearer.base_pixel_y
 	wearer = null
 
 /obj/item/mod/control/proc/clean_up()

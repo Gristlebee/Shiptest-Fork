@@ -18,6 +18,9 @@
 	strip_delay = null
 	equip_self_flags = null
 
+	worn_x_dimension = 32
+	worn_y_dimension = 20
+
 /obj/item/clothing/suit/mod/heavy
 	name = "power armor chestplate"
 	desc = "A chestplate for power armor."
@@ -38,6 +41,9 @@
 	strip_delay = null
 	equip_self_flags = null
 
+	worn_x_dimension = 32
+	worn_y_dimension = 20
+
 /obj/item/clothing/gloves/mod/heavy
 	name = "power armor gauntlets"
 	desc = "A pair of gauntlets for power armor."
@@ -56,6 +62,9 @@
 	equip_delay_self = null
 	strip_delay = null
 	equip_self_flags = null
+
+	worn_x_dimension = 32
+	worn_y_dimension = 20
 
 /obj/item/clothing/shoes/mod/heavy
 	name = "power armor boots"
@@ -78,3 +87,6 @@
 	equip_delay_self = null
 	strip_delay = null
 	equip_self_flags = null
+
+	worn_x_dimension = 32
+	worn_y_dimension = 20
