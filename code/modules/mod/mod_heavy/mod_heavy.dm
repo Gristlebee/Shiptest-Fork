@@ -1,24 +1,19 @@
-/obj/power_armor
-	name = "power armor"
-	desc = "tell a coder if you see this"
-
-	density = TRUE
-	move_force = MOVE_FORCE_VERY_STRONG
-	move_resist = MOVE_FORCE_EXTREMELY_STRONG
-
-	armor = list("melee" = 0, "bullet" = 0, "laser" = 0, "energy" = 0, "bomb" = 0, "bio" = 0, "rad" = 0, "fire" = 0, "acid" = 0)
-
-
-
-
-
-
-
-
-
-
-
-
+/obj/item/mod/control/AltClick(mob/living/carbon/human/user)
+	. = ..()
+	if(!istype(user))
+		return FALSE
+	else if(user == wearer)
+		//to_chat(user, "You begin exiting the [src].")
+		if(do_after(user, 1 SECONDS, user, IGNORE_INCAPACITATED) && !density && (get_dist(user, src) <= 1))
+			disembark(user)
+			return TRUE
+	if(get_dist(user,src) > 1 || wearer || !check_equipment(user))
+		return FALSE
+	to_chat(user, "You begin entering the [src].")
+	if(do_after(user, 1 SECONDS, user) && check_equipment(user)) // remmeber to add back density check
+		embark(user)
+		return TRUE
+	return FALSE
 
 
 
@@ -43,54 +38,31 @@
 // 		return TRUE
 // 	return FALSE
 
-// //A proc that checks if the user is already wearing clothing that obstructs the equipping of the power armor
-// /obj/item/clothing/suit/space/hardsuit/power_armor/proc/CheckEquippedClothing(mob/living/carbon/human/user)
-// 	// No helmets, suit slot, backpacks, belts, or ear slot.
-// 	if(helmet && user.head && (user.head != helmet) || user.wear_suit && (user.wear_suit != src) || user.back || user.belt || user.ears)
-// 		to_chat(user, span_warning("You're unable to climb into the [src] due to already having a helmet, backpack, belt, ear accessories or outer suit equipped!"))
-// 		return FALSE
-// 	return TRUE
+/obj/item/mod/control/proc/check_equipment(mob/living/carbon/human/user)
+	for(var/obj/item/part as anything in get_parts())
+		var/datum/mod_part/part_datum = get_part_datum(part)
+		if(part_datum.can_overslot)
+			continue
+		else if(!part.mob_can_equip(user, null, part.slot_flags,TRUE))
+			return FALSE
+	return TRUE
 
-// //Let's actually get into the power armor
-// /obj/item/clothing/suit/space/hardsuit/power_armor/proc/GetInside(mob/living/carbon/human/user)
-// 	if(!istype(user))
-// 		return
+/obj/item/mod/control/proc/embark(mob/living/carbon/human/user)
+	if(!istype(user))
+		return FALSE
+	if(user.equip_to_slot_if_possible(src, ITEM_SLOT_BACK,qdel_on_fail = FALSE, disable_warning = TRUE))
+		density = FALSE
+		anchored = FALSE
+		user.visible_message(span_warning("[user] enters the [src]!"), span_notice("You enter \the [src]."))
+		user.forceMove(get_turf(src))
+		quick_activation()
+	else
+		return FALSE
 
-// 	//Nothing can possibly go wrong
-// 	user.dna.species.no_equip += ITEM_SLOT_BACK
-// 	user.dna.species.no_equip += ITEM_SLOT_BELT
-
-// 	density = FALSE
-// 	anchored = FALSE
-// 	user.visible_message(
-// 		span_warning("[user] enters the [src]!"),
-// 	)
-// 	user.forceMove(get_turf(src))
-// 	user.equip_to_slot_if_possible(src, ITEM_SLOT_OCLOTHING)
-
-// 	if(helmettype)
-// 		ToggleHelmet()
-// 		var/obj/item/clothing/head/helmet/space/hardsuit/power_armor/helmet2 = helmet
-// 		if(helmet2?.radio)
-// 			user.equip_to_slot(helmet2.radio, ITEM_SLOT_EARS)
-// 			for(var/X in helmet2.radio.actions)
-// 				var/datum/action/A = X
-// 				A.Grant(user)
-
-// //Nevermind let's get out
-// /obj/item/clothing/suit/space/hardsuit/power_armor/proc/GetOutside(mob/living/carbon/human/user)
-// 	user.visible_message(span_warning("[user] exits the [src]."))
-// 	playsound(src.loc, 'sound/mecha/mechmove03.ogg', 50, TRUE)
-// 	user.dropItemToGround(src, force = TRUE)
-// 	density = TRUE
-// 	anchored = TRUE
-// 	//Nothing can possibly go wrong
-// 	user.dna.species.no_equip -= ITEM_SLOT_BACK
-// 	user.dna.species.no_equip -= ITEM_SLOT_BELT
-
-// 	var/obj/item/clothing/head/helmet/space/hardsuit/power_armor/helmet2 = helmet
-// 	if(helmet2?.radio)
-// 		user.transferItemToLoc(helmet2.radio, helmet)
-// 		for(var/X in helmet2.radio.actions)
-// 			var/datum/action/A = X
-// 			A.Remove(user)
+/obj/item/mod/control/proc/disembark(mob/living/carbon/human/user)
+	user.visible_message(span_warning("[user] exits the [src]."))
+	//playsound(src.loc, 'sound/mecha/mechmove03.ogg', 50, TRUE)
+	density = TRUE
+ 	anchored = TRUE
+	toggle_activate(user,TRUE,TRUE)
+	user.dropItemToGround(src,force = TRUE)
