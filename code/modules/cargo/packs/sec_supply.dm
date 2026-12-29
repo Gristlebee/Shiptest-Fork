@@ -14,7 +14,7 @@
 
 /datum/supply_pack/sec_supply/seclite
 	name = "Seclite Crate"
-	desc = "Contains a single high power flashlight, complete with the hardware for attachment to standard helmet mounting brackets"
+	desc = "Contains a single high power flashlight, complete with the hardware for attachment to standard helmet mounting brackets."
 	contains = list(/obj/item/flashlight/seclite)
 	cost = 100
 	crate_name = "seclite crate"
@@ -28,7 +28,7 @@
 
 /datum/supply_pack/sec_supply/empty_sandbags
 	name = "Empty Sandbags"
-	desc = "Contains one box of seven empty sandbags for deployable cover in the field. Sand not included."
+	desc = "Contains one box of thirty empty sandbags for deployable cover in the field. Sand not included."
 	contains = list(/obj/item/storage/box/emptysandbags)
 	cost = 150
 	crate_name = "sandbag crate"
@@ -107,6 +107,13 @@
 	contains = list(/obj/item/storage/pouch/grenade)
 	crate_name = "pouch crate"
 
+/datum/supply_pack/sec_supply/pouch_flare
+	name = "Flare Pouch Crate"
+	desc = "Contains a pouch designed to hold flares, both lighting and signalling."
+	cost = 100
+	contains = list(/obj/item/storage/pouch/flare)
+	crate_name = "pouch crate"
+
 /datum/supply_pack/sec_supply/pouch_squad
 	name = "Communications & Command Pouch Crate"
 	desc = "Contains a medium command pouch for holding various items often used by commanders everywhere."
@@ -118,18 +125,18 @@
 		Misc. weapons / protection
 */
 
-/datum/supply_pack/sec_supply/riotshields
-	name = "Ballistic Shield Crate"
-	desc = "Contains a ballistic shield, effective at holding back hostile fauna, xenofauna, or large crowds."
-	cost = 1000
-	contains = list(/obj/item/shield/riot)
+/datum/supply_pack/sec_supply/heavyshields
+	name = "Heavy Ballistic Shield Crate"
+	desc = "Contains a heavy ballistic shield, very effective at protecting the user from light arms fire. Can struggle against stronger firepower."
+	cost = 1200
+	contains = list(/obj/item/shield/heavy)
 	crate_name = "riot shield crate"
 
-/datum/supply_pack/sec_supply/teleriotshields
+/datum/supply_pack/sec_supply/telescopicshields
 	name = "Telescopic Riot Shield Crate"
-	desc = "Contains a telescopic riot shield, effective at holding back hostile fauna, xenofauna, or large crowds in tight spaces."
+	desc = "Contains a telescopic riot shield, effective at protecting the user in close quarters combat. Assuming a gun isn't involved of course."
 	cost = 750
-	contains = list(/obj/item/shield/riot/tele)
+	contains = list(/obj/item/shield/tele)
 	crate_name = "riot shield crate"
 
 /datum/supply_pack/sec_supply/survknives
@@ -138,6 +145,13 @@
 	cost = 120
 	contains = list(/obj/item/melee/knife/survival)
 	crate_name = "survival knife crate"
+
+/datum/supply_pack/sec_supply/brass_knuckles
+	name = "Brass Knuckles Crate"
+	desc = "Contains one pair of brass knuckles. Shiny, stylish, and swift. More than enough to make a pirate think twice about roughing up the average spacer-gangster."
+	cost = 160
+	contains = list(/obj/item/brass_knuckles)
+	crate_name = "brass knuckles crate"
 
 /datum/supply_pack/sec_supply/machete
 	name = "Stamped Steel Machete Crate"
@@ -153,36 +167,6 @@
 	contains = list(/obj/item/storage/belt/sabre/solgov)
 	crate_name = "solarian ceremonial sabre crate"
 	faction = /datum/faction/solgov
-	faction_discount = 0
-	faction_locked = TRUE
-
-/datum/supply_pack/sec_supply/suns_sabre
-	name = "SUNS Dueling Sabre Crate"
-	desc = "Contains a single dueling sabre, intended for resolving conflicts among students."
-	cost = 750
-	contains = list(/obj/item/storage/belt/sabre/suns)
-	crate_name = "student's sabre crate"
-	faction = /datum/faction/syndicate/suns
-	faction_discount = 0
-	faction_locked = TRUE
-
-/datum/supply_pack/sec_supply/suns_cmo_sabre
-	name = "SUNS Cane Sabre Crate"
-	desc = "Contains a blade sheathed in a cane. "
-	cost = 800
-	contains = list(/obj/item/storage/belt/sabre/suns/cmo)
-	crate_name = "student's sabre crate"
-	faction = /datum/faction/syndicate/suns
-	faction_discount = 0
-	faction_locked = TRUE
-
-/datum/supply_pack/sec_supply/suns_telescopic_sabre
-	name = "SUNS Telescopic Sabre Crate"
-	desc = "Contains a finely crafted telescopic sabre, ideal for those with discerning tastes"
-	cost = 600
-	contains = list(/obj/item/melee/sword/sabre/suns/telescopic)
-	crate_name = "telescopic sabre crate"
-	faction = /datum/faction/syndicate/suns
 	faction_discount = 0
 	faction_locked = TRUE
 
@@ -219,7 +203,7 @@
 	cost = 1500
 	contains = list(/obj/item/melee/energy/flyssa)
 	crate_name = "energy flyssa crate"
-	faction = /datum/faction/syndicate/cybersun
+	faction = /datum/faction/cybersun
 	faction_discount = 0
 	faction_locked = TRUE
 
@@ -229,7 +213,7 @@
 	cost = 1500
 	contains = list(/obj/item/melee/energy/flyssa)
 	crate_name = "energy flyssa crate"
-	faction = /datum/faction/syndicate/hardliners
+	faction = /datum/faction/hardliners
 	faction_discount = -50
 	faction_locked = TRUE
 
@@ -240,16 +224,27 @@
 	contains = list(/obj/item/flamethrower/full)
 	crate_name = "flamethrower crate"
 	crate_type = /obj/structure/closet/crate/secure/weapon
-	faction = /datum/faction/syndicate/ngr
+	faction = /datum/faction/ngr
 	faction_discount = 20
 
 /datum/supply_pack/sec_supply/frag_grenade
 	name = "Frag Grenade Crate"
 	desc = "Contains one fragmentation grenade. Better not let it go off in your hands."
-	cost = 500
+	cost = 250
 	contains = list(/obj/item/grenade/frag)
 	crate_name = "frag grenade crate"
 	crate_type = /obj/structure/closet/crate/secure/weapon
+
+/datum/supply_pack/sec_supply/lorentz_grenade
+	name = "Lorentz Grenade Crate"
+	desc = "Contains one lorentz grenade. Better not let it go off in your hands."
+	cost = 300
+	contains = list(/obj/item/grenade/lorentz)
+	crate_name = "lorentz grenade crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/cybersun
+	faction_discount = 0
+	faction_locked = TRUE
 
 /datum/supply_pack/sec_supply/c4duffel
 	name = "C-4 Demolitions Charge Crate"
@@ -258,8 +253,18 @@
 	contains = list(/obj/item/storage/backpack/duffelbag/syndie/c4)
 	crate_name = "demolitions charge crate"
 	crate_type = /obj/structure/closet/crate/secure/weapon
-	faction = /datum/faction/syndicate/ngr
+	faction = /datum/faction/ngr
 	faction_discount = 10
+
+/datum/supply_pack/sec_supply/goggles
+	name = "Ballistic Goggles"
+	desc = "Contains a pair of ballistic goggles to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/sunglasses/ballistic)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/clip
+	faction_discount = 25
 
 /datum/supply_pack/sec_supply/halberd
 	name = "Energy Halberd Crate"
@@ -289,12 +294,6 @@
 	contains = list(/obj/item/grenade/stingbang)
 	crate_name = "stingbang grenade pack crate"
 
-/datum/supply_pack/sec_supply/baton
-	name = "Stun Baton Crate"
-	desc = "Arm your vessel security with a stun baton. Batteries included."
-	cost = 2500
-	contains = list(/obj/item/melee/baton/loaded)
-	crate_name = "stun baton crate"
 /*
 		Factional
 */
@@ -311,3 +310,149 @@
 	faction_discount = 0
 	faction_locked = TRUE
 
+/datum/supply_pack/sec_supply/goggles/pgf
+	name = "Protective Goggles"
+	desc = "Contains a pair of protective goggles to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/sunglasses/pgf)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/pgf
+	faction_discount = 25
+	faction_locked = TRUE
+
+//cybersun
+
+/datum/supply_pack/tools/cybersun_webbing
+	name = "Cybersun Webbing"
+	desc = "Contains a lightweight multichromatic rigging kit for storage of materials on the fly."
+	cost = 500
+	contains = list(/obj/item/storage/belt/military/cybersun)
+	crate_name = "webbing crate"
+	faction = /datum/faction/cybersun
+	faction_discount = 0
+	faction_locked = TRUE
+
+//hardliner
+
+/datum/supply_pack/tools/webbing/hardliner
+	name = "Hardliner Webbing Crate"
+	desc = "Contains a webbing, with a standard implement of six pockets."
+	cost = 300
+	contains = list(/obj/item/storage/belt/security/webbing/hardliners)
+	crate_name = "webbing crate"
+	faction = /datum/faction/hardliners
+	faction_discount = 0
+	faction_locked = TRUE
+
+/datum/supply_pack/tools/webbing/hardliner/alt
+	name = "Hardliner Drop Pouch Harness Crate"
+	desc = "Contains a drop pouch harness, with a standard implement of six pockets."
+	contains = list(/obj/item/storage/belt/security/webbing/hardliners/alt)
+	crate_name = "drop pouch crate"
+
+/datum/supply_pack/sec_supply/goggles/hardliner
+	name = "Hardliner Security Goggles"
+	desc = "Contains a pair of hardliner security goggles to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/hud/security/sunglasses/hardliners)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/hardliners
+	faction_discount = 25
+	faction_locked = TRUE
+
+//inteq
+
+/datum/supply_pack/tools/webbing/inteq
+	name = "Inteq Webbing Crate"
+	desc = "Contains a webbing, with a standard implement of six pockets."
+	cost = 300
+	contains = list(/obj/item/storage/belt/security/webbing/inteq)
+	crate_name = "webbing crate"
+	faction = /datum/faction/inteq
+	faction_discount = 0
+	faction_locked = TRUE
+
+/datum/supply_pack/tools/webbing/inteq/alt
+	name = "Inteq Drop Pouch Harness Crate"
+	desc = "Contains a drop pouch harness, with a standard implement of six pockets."
+	contains = list(/obj/item/storage/belt/security/webbing/inteq/alt)
+	crate_name = "drop pouch crate"
+
+/datum/supply_pack/sec_supply/goggles/inteq
+	name = "Inteq Ballistic HUD"
+	desc = "Contains an Inteq ballistic HUD to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/hud/security/sunglasses/inteq)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/inteq
+	faction_discount = 25
+	faction_locked = TRUE
+
+//ngr
+
+/datum/supply_pack/tools/webbing/ngr
+	name = "NGR Webbing Crate"
+	desc = "Contains a webbing, with a standard implement of six pockets."
+	cost = 300
+	contains = list(/obj/item/storage/belt/security/webbing/ngr)
+	crate_name = "webbing crate"
+	faction = /datum/faction/ngr
+	faction_discount = 0
+	faction_locked = TRUE
+
+/datum/supply_pack/tools/webbing/ngr/alt
+	name = "NGR Drop Pouch Harness Crate"
+	desc = "Contains a drop pouch harness, with a standard implement of six pockets."
+	contains = list(/obj/item/storage/belt/security/webbing/ngr/alt)
+	crate_name = "drop pouch crate"
+
+/datum/supply_pack/sec_supply/goggles/ngr
+	name = "NGR Modified Mesons"
+	desc = "Contains a pair of NGR modified mesons to protect your eyes against airborne irritants and bright flashes. Not rated for welding."
+	cost = 200
+	contains = list(/obj/item/clothing/glasses/hud/security/sunglasses/ngr)
+	crate_name = "goggles crate"
+	crate_type = /obj/structure/closet/crate/secure/weapon
+	faction = /datum/faction/ngr
+	faction_discount = 25
+	faction_locked = TRUE
+
+//clip
+
+/datum/supply_pack/tools/belt/clip
+	name = "CLIP Chest Rig Crate"
+	desc = "Contains a chest rig, with an implement of seven pockets."
+	cost = 500
+	contains = list(/obj/item/storage/belt/military/clip)
+	crate_name = "chest rig crate"
+	faction = /datum/faction/clip
+	faction_discount = 0
+	faction_locked = TRUE
+
+/datum/supply_pack/tools/belt/clip/alt
+	name = "CLIP Belt Rig Crate"
+	desc = "Contains a belt rig, with an implement of seven pockets."
+	cost = 500
+	contains = list(/obj/item/storage/belt/military/clip/alt)
+	crate_name = "belt rig crate"
+	faction = /datum/faction/clip
+	faction_discount = 0
+	faction_locked = TRUE
+
+//Makosso-Warra
+
+/datum/supply_pack/sec_supply/vigilitas_uniform
+	name = "Vigilitas Security Uniform"
+	desc = "Contains a replacement uniform for Vigilitas Interstellar security staff. Armor set sold separately."
+	cost = 150
+	contains = list(/obj/item/clothing/head/warra/cap/security,
+					/obj/item/clothing/mask/gas/vigilitas,
+					/obj/item/clothing/under/warra/security,
+					/obj/item/clothing/shoes/jackboots,
+					/obj/item/clothing/gloves/color/black)
+	faction = /datum/faction/warra
+	faction_discount = 0
+	faction_locked = TRUE

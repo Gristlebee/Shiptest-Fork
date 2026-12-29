@@ -77,7 +77,7 @@ Behavior that's still missing from this component that original food items had t
 	if(!isatom(parent))
 		return COMPONENT_INCOMPATIBLE
 
-	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(examine))
+	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(examine))
 	RegisterSignal(parent, COMSIG_ATOM_ATTACK_ANIMAL, PROC_REF(use_by_animal))
 	RegisterSignal(parent, COMSIG_ATOM_CHECKPARTS, PROC_REF(on_craft))
 	RegisterSignal(parent, COMSIG_ATOM_CREATEDBY_PROCESSING, PROC_REF(on_processed))
@@ -117,10 +117,12 @@ Behavior that's still missing from this component that original food items had t
 
 	for(var/rid in initial_reagents)
 		var/amount = initial_reagents[rid]
-		if(length(tastes) && (rid == /datum/reagent/consumable/nutriment || rid == /datum/reagent/consumable/nutriment/vitamin))
-			owner.reagents.add_reagent(rid, amount, tastes.Copy())
-		else
-			owner.reagents.add_reagent(rid, amount)
+		if(length(tastes) && ispath(rid, /datum/reagent/consumable/nutriment))
+			var/datum/reagent/consumable/nutriment/nid = rid
+			if(initial(nid.carry_food_tastes))
+				owner.reagents.add_reagent(rid, amount, tastes.Copy())
+				continue
+		owner.reagents.add_reagent(rid, amount)
 
 /datum/component/edible/InheritComponent(
 	datum/component/C,
@@ -206,15 +208,15 @@ Behavior that's still missing from this component that original food items had t
 		if(30 to 80)
 			this_food.name = "grilled [this_food.name]"
 			this_food.desc = "[this_food.desc] It's been grilled."
-			foodtypes |= FRIED
+			foodtypes |= HEAVILY_FRIED
 		if(80 to 100)
 			this_food.name = "heavily grilled [this_food.name]"
 			this_food.desc = "[this_food.desc] It's been heavily grilled."
-			foodtypes |= FRIED
+			foodtypes |= HEAVILY_FRIED
 		if(100 to INFINITY) //grill marks reach max alpha
 			this_food.name = "Powerfully Grilled [this_food.name]"
 			this_food.desc = "A [this_food.name]. Reminds you of your wife, wait, no, it's prettier!"
-			foodtypes |= FRIED
+			foodtypes |= HEAVILY_FRIED
 
 ///Called when food is created through processing (Usually this means it was sliced). We use this to pass the OG items reagents.
 /datum/component/edible/proc/on_processed(datum/source, atom/original_atom, list/chosen_processing_option)
@@ -296,11 +298,29 @@ Behavior that's still missing from this component that original food items had t
 		return FALSE
 	return TRUE
 
+///Checks if a mob is currently eating this food
+/datum/component/edible/proc/isBeingEatenBy(mob/living/feeder)
+	if(DOING_INTERACTION(feeder, DOAFTER_SOURCE_EATING) && feeder.get_active_held_item() == parent)
+		return TRUE
+	return FALSE
+
+///Checks if a mob is currently force-feeding this food
+/datum/component/edible/proc/isBeingForceFedBy(mob/living/feeder)
+	if(DOING_INTERACTION(feeder, DOAFTER_SOURCE_FORCEFEED) && feeder.get_active_held_item() == parent)
+		return TRUE
+	return FALSE
+
+///Checks if a mob is currently eating or force-feeding this food
+/datum/component/edible/proc/isBeingFedBy(mob/living/feeder)
+	if((DOING_INTERACTION(feeder, DOAFTER_SOURCE_EATING) || DOING_INTERACTION(feeder, DOAFTER_SOURCE_FORCEFEED)) && feeder.get_active_held_item() == parent)
+		return TRUE
+	return FALSE
+
 /// Normal time to forcefeed someone something
 #define EAT_TIME_FORCE_FEED (3 SECONDS)
 
 ///All the checks for the act of eating itself and
-/datum/component/edible/proc/TryToEat(mob/living/eater, mob/living/feeder)
+/datum/component/edible/proc/TryToEat(mob/living/eater, mob/living/feeder, called_by_eating_loop = FALSE)
 
 	set waitfor = FALSE // We might end up sleeping here, so we don't want to hold up anything
 
@@ -309,10 +329,13 @@ Behavior that's still missing from this component that original food items had t
 
 	var/atom/owner = parent
 
-	if(feeder.a_intent == INTENT_HARM)
+	if(!called_by_eating_loop && feeder.a_intent == INTENT_HARM && !isBeingFedBy(feeder)) // so you can use harm intent to look around while eating, but still smack people with food if it's not being eaten
 		return
 
 	. = COMPONENT_CANCEL_ATTACK_CHAIN //Point of no return I suppose
+
+	if(!called_by_eating_loop && feeder.a_intent == INTENT_HARM && isBeingFedBy(feeder)) // dont smack people with things we're eating or feeding to someone
+		return
 
 	if(IsFoodGone(owner, feeder))
 		return
@@ -324,7 +347,10 @@ Behavior that's still missing from this component that original food items had t
 	var/time_to_eat = (eater == feeder) ? eat_time : EAT_TIME_FORCE_FEED
 
 	if(eater == feeder)//If you're eating it yourself.
-		if(eat_time && !do_after(feeder, time_to_eat, eater, timed_action_flags = food_flags & FOOD_FINGER_FOOD ? IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE : NONE)) //Gotta pass the minimal eat time
+		if(isBeingForceFedBy(feeder))
+			to_chat(feeder, span_warning("You can't eat [parent], you're already shoving it in someone's mouth!"))
+			return
+		if(eat_time && !do_after(feeder, time_to_eat, eater, timed_action_flags = food_flags & FOOD_FINGER_FOOD ? IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE : NONE, interaction_key = DOAFTER_SOURCE_EATING)) //Gotta pass the minimal eat time
 			return
 		if(IsFoodGone(owner, feeder))
 			return
@@ -341,7 +367,7 @@ Behavior that's still missing from this component that original food items had t
 			eater.visible_message(span_notice("[eater] [eatverb]s \the [parent]."), span_notice("You [eatverb] \the [parent]."))
 		else if(fullness > 500 && fullness < 600)
 			eater.visible_message(span_notice("[eater] unwillingly [eatverb]s a bit of \the [parent]."), span_notice("You unwillingly [eatverb] a bit of \the [parent]."))
-		else if(fullness > (600 * (1 + eater.overeatduration / 2000)))	// The more you eat - the more you can eat
+		else if(fullness > (600 * (1 + eater.overeatduration / (4000 SECONDS)))) // The more you eat - the more you can eat
 			eater.visible_message(span_warning("[eater] cannot force any more of \the [parent] to go down [eater.p_their()] throat!"), span_warning("You cannot force any more of \the [parent] to go down your throat!"))
 			return
 
@@ -353,7 +379,13 @@ Behavior that's still missing from this component that original food items had t
 		if(isbrain(eater))
 			to_chat(feeder, span_warning("[eater] doesn't seem to have a mouth!"))
 			return
-		if(fullness <= (600 * (1 + eater.overeatduration / 1000)))
+		if(isBeingEatenBy(feeder))
+			to_chat(feeder, span_warning("You can't feed [eater] [parent], you're already eating it!"))
+			return
+		if(isBeingForceFedBy(feeder))
+			to_chat(feeder, span_warning("You can't feed [eater] [parent], you're already shoving it in someone's mouth!"))
+			return
+		if(fullness <= (600 * (1 + eater.overeatduration / (2000 SECONDS))))
 			eater.visible_message(
 				span_danger("[feeder] attempts to feed [eater] [parent]."), \
 				span_userdanger("[feeder] attempts to feed you [parent].")
@@ -368,7 +400,7 @@ Behavior that's still missing from this component that original food items had t
 			if(eater.is_blind())
 				to_chat(eater, span_userdanger("You're too full to eat what's being fed to you!"))
 			return
-		if(!do_after(feeder, delay = time_to_eat, target = eater)) //Wait 3 seconds before you can feed
+		if(!do_after(feeder, delay = time_to_eat, target = eater, interaction_key = DOAFTER_SOURCE_FORCEFEED)) //Wait 3 seconds before you can feed
 			return
 		if(IsFoodGone(owner, feeder))
 			return
@@ -384,7 +416,7 @@ Behavior that's still missing from this component that original food items had t
 
 	//If we're not force-feeding, try take another bite
 	if(eater == feeder && eat_time)
-		INVOKE_ASYNC(src, PROC_REF(TryToEat), eater, feeder)
+		INVOKE_ASYNC(src, PROC_REF(TryToEat), eater, feeder, TRUE)
 
 #undef EAT_TIME_FORCE_FEED
 
@@ -403,7 +435,7 @@ Behavior that's still missing from this component that original food items had t
 		return
 	SEND_SIGNAL(parent, COMSIG_FOOD_EATEN, eater, feeder, bitecount, bite_consumption)
 	var/fraction = min(bite_consumption / owner.reagents.total_volume, 1)
-	owner.reagents.trans_to(eater, bite_consumption, transfered_by = feeder, method = INGEST)
+	owner.reagents.trans_to(eater, bite_consumption, transfered_by = feeder, methods = INGEST)
 	bitecount++
 	check_liked(fraction, eater)
 	if(!owner.reagents.total_volume)
@@ -446,7 +478,7 @@ Behavior that's still missing from this component that original food items had t
 	if(!ishuman(eater))
 		return FALSE
 	var/mob/living/carbon/human/human_eater = eater
-	if((foodtypes & BREAKFAST) && world.time - SSticker.round_start_time < STOP_SERVING_BREAKFAST)
+	if((foodtypes & BREAKFAST) && human_eater.has_status_effect(STATUS_EFFECT_BREAKFAST))
 		SEND_SIGNAL(human_eater, COMSIG_ADD_MOOD_EVENT, "breakfast", /datum/mood_event/breakfast)
 	if(HAS_TRAIT(human_eater, TRAIT_AGEUSIA))
 		if(foodtypes & human_eater.dna.species.toxic_food)
@@ -505,7 +537,7 @@ Behavior that's still missing from this component that original food items had t
 		L.manual_emote("nibbles away at \the [parent].")
 	bitecount++
 	. = COMPONENT_CANCEL_ATTACK_CHAIN
-	L.taste(owner.reagents) // why should carbons get all the fun?
+	L.taste_container(owner.reagents) // why should carbons get all the fun?
 	if(bitecount >= 5)
 		var/satisfaction_text = pick("burps from enjoyment.", "yaps for more!", "woofs twice.", "looks at the area where \the [parent] was.")
 		L.manual_emote(satisfaction_text)

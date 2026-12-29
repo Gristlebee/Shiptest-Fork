@@ -22,7 +22,7 @@
 
 	a_intent = "harm"
 
-	var/baton_type = /obj/item/melee/baton
+	var/baton_type = /obj/item/melee/classic_baton
 	var/obj/item/weapon
 	var/mob/living/carbon/target
 	var/oldtarget_name
@@ -55,8 +55,7 @@
 
 /mob/living/simple_animal/bot/secbot/beepsky/jr/Initialize()
 	. = ..()
-	resize = 0.8
-	update_transform()
+	update_transform(0.8)
 
 
 /mob/living/simple_animal/bot/secbot/beepsky/explode()
@@ -102,7 +101,7 @@
 	target = null
 	oldtarget_name = null
 	anchored = FALSE
-	walk_to(src,0)
+	GLOB.move_manager.stop_looping(src)
 	last_found = world.time
 
 /mob/living/simple_animal/bot/secbot/electrocute_act(shock_damage, source, siemens_coeff = 1, flags = NONE)//shocks only make him angry
@@ -298,7 +297,7 @@ Auto Patrol: []"},
 
 		if(BOT_IDLE)		// idle
 
-			walk_to(src,0)
+			GLOB.move_manager.stop_looping(src)
 			look_for_perp()	// see if any criminals are in range
 			if(!mode && auto_patrol)	// still idle, and set to patrol
 				mode = BOT_START_PATROL	// switch to patrol mode
@@ -307,7 +306,7 @@ Auto Patrol: []"},
 
 			// if can't reach perp for long enough, go idle
 			if(frustration >= 8)
-				walk_to(src,0)
+				GLOB.move_manager.stop_looping(src)
 				back_to_idle()
 				return
 
@@ -322,7 +321,7 @@ Auto Patrol: []"},
 
 				else								// not next to perp
 					var/turf/olddist = get_dist(src, target)
-					walk_to(src, target,1,4)
+					GLOB.move_manager.move_to(src, target,1,4)
 					if((get_dist(src, target)) >= (olddist))
 						frustration++
 					else
@@ -430,7 +429,7 @@ Auto Patrol: []"},
 
 /mob/living/simple_animal/bot/secbot/explode()
 
-	walk_to(src,0)
+	GLOB.move_manager.stop_looping(src)
 	visible_message(span_boldannounce("[src] blows apart!"))
 	var/atom/Tsec = drop_location()
 	if(ranged)

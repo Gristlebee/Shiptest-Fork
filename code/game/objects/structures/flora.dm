@@ -48,7 +48,8 @@
 		if(W.get_sharpness() && W.force > 0)
 			playsound(get_turf(src), 'sound/weapons/bladeslice.ogg', 100, FALSE, FALSE)
 			user.visible_message(span_notice("[user] begins to cut down [src] with [W]."),span_notice("You begin to cut down [src] with [W]."), span_hear("You hear the sound of sawing."))
-			if(do_after(user, 1000/W.force, target = src)) //5 seconds with 20 force, 8 seconds with a hatchet, 20 seconds with a shard.
+			var/chopping_force = is_type_in_list(W, list(/obj/item/hatchet, /obj/item/melee/axe)) ? W.force * 2 : W.force //axes now become the deforestator 9000
+			if(do_after(user, 1000/chopping_force, target = src)) //5 seconds with 20 force, 10 seconds with a kitchen knife, 20 seconds with a shard.
 				user.visible_message(span_notice("[user] fells [src] with the [W]."),span_notice("You fell [src] with the [W]."), span_hear("You hear the sound of a tree falling."))
 				playsound(get_turf(src), 'sound/effects/meteorimpact.ogg', 100 , FALSE, FALSE)
 				user.log_message("cut down [src] at [AREACOORD(src)]", LOG_ATTACK)
@@ -445,8 +446,11 @@
 	icon = 'icons/obj/flora/rocks.dmi'
 	resistance_flags = FIRE_PROOF
 	density = TRUE
+	pass_flags_self = LETPASSTHROW
 	max_integrity = 100
 	var/obj/item/stack/mineResult = /obj/item/stack/ore/glass/basalt
+	pass_chance = 50
+	pass_through = TRUE
 
 	hitsound_type = PROJECTILE_HITSOUND_STONE
 
@@ -476,10 +480,32 @@
 		if(BURN)
 			playsound(src.loc, 'sound/items/welder.ogg', 100, TRUE)
 
+
 /obj/structure/flora/rock/pile
 	icon_state = "lavarocks1"
 	base_icon_state = "lavarocks"
 	desc = "A pile of rocks."
+	density = FALSE
+
+/obj/structure/flora/rock/icy
+	name = "icy rock"
+	icon_state = "snowrock_1"
+	density = FALSE
+
+/obj/structure/flora/rock/icy/Initialize()
+	. = ..()
+	icon_state = "snowrock_[rand(1,4)]"
+
+	if(icon_state == "snowrock_1")
+		density = TRUE
+
+/obj/structure/flora/rock/pile/icy
+	name = "icy rocks"
+	icon_state = "snowrock_4"
+
+/obj/structure/flora/rock/pile/icy/Initialize()
+	. = ..()
+	icon_state = "snowrock_4"
 
 //Jungle grass
 
@@ -558,7 +584,7 @@
 	icon_state = "hell_bush"
 	density = FALSE
 	light_color = "#e08300"
-	light_power = 2
+	light_power = 1
 	light_range = 3
 	resistance_flags = LAVA_PROOF
 
@@ -566,37 +592,28 @@
 	name = "thick hellish grass"
 	desc = "A thick patch of grass tinted red."
 	icon = 'icons/obj/flora/hellflora.dmi'
-	light_range = 2
-	light_power = 3
 	resistance_flags = LAVA_PROOF
 	gender = PLURAL
 
 /obj/structure/flora/ausbushes/fullgrass/hell/Initialize()
 	. = ..()
 	icon_state = "fullgrass_[rand(1, 3)]"
-	light_color = pick("#e87800", "#780606")
 
 /obj/structure/flora/ausbushes/sparsegrass/hell
 	name = "sparse hellish grass"
 	desc = "A sparse patch of grass tinted red."
 	icon = 'icons/obj/flora/hellflora.dmi'
-	light_range = 2
-	light_power = 3
 	resistance_flags = LAVA_PROOF
 	gender = PLURAL
 
 /obj/structure/flora/ausbushes/sparsegrass/hell/Initialize()
 	. = ..()
 	icon_state = "sparsegrass_[rand(1, 3)]"
-	light_color = pick("#e87800", "#780606")
 
 /obj/structure/flora/ausbushes/grassybush/hell
 	name = "crimson bush"
 	desc = "A crimson bush, native to lava planets."
 	icon = 'icons/obj/flora/hellflora.dmi'
-	light_color = "#c70404"
-	light_range = 2
-	light_power = 3
 	resistance_flags = LAVA_PROOF
 
 /obj/structure/flora/ausbushes/hell
@@ -604,7 +621,7 @@
 	desc = "Some kind of orange plant that appears to be slowly burning."
 	icon = 'icons/obj/flora/hellflora.dmi'
 	light_range = 2
-	light_power = 1
+	light_power = 0.6
 	resistance_flags = LAVA_PROOF
 
 /obj/structure/flora/ausbushes/hell/Initialize()
@@ -617,34 +634,28 @@
 	name = "hellish fern"
 	desc = "Some kind of orange fern."
 	icon = 'icons/obj/flora/hellflora.dmi'
-	light_range = 2
-	light_power = 1
 	resistance_flags = LAVA_PROOF
 
 /obj/structure/flora/ausbushes/fernybush/hell/Initialize()
 	. = ..()
 	icon_state = "fernybush_[rand(1, 3)]"
-	light_color = pick("#e87800", "#780606")
 
 /obj/structure/flora/ausbushes/genericbush/hell
 	name = "hellish bush"
 	desc = "A small crimson bush."
 	icon = 'icons/obj/flora/hellflora.dmi'
-	light_range = 2
-	light_power = 2
 	resistance_flags = LAVA_PROOF
 
 /obj/structure/flora/ausbushes/genericbush/hell/Initialize()
 	. = ..()
 	icon_state = "genericbush_[rand(1, 4)]"
-	light_color = pick("#e87800", "#780606")
 
 /obj/structure/flora/ausbushes/ywflowers/hell
 	name = "lavablossom"
 	desc = "Some red and orange flowers. They appear to be faintly glowing."
 	icon = 'icons/obj/flora/hellflora.dmi'
 	light_color = "#aba507"
-	light_power = 3
+	light_power = 0.8
 	light_range = 2
 	resistance_flags = LAVA_PROOF
 	gender = PLURAL
@@ -656,7 +667,7 @@
 	icon_state = "basalt1"
 	base_icon_state = "basalt"
 	light_color = "#ab4907"
-	light_power = 3
+	light_power = 1
 	light_range = 2
 
 /obj/structure/flora/rock/pile/lava
@@ -665,6 +676,7 @@
 	icon = 'icons/obj/flora/lavarocks.dmi'
 	icon_state = "lavarocks1"
 	base_icon_state = "lavarocks"
+	density = FALSE
 	gender = PLURAL
 
 /obj/structure/flora/rock/asteroid
@@ -784,6 +796,7 @@
 	icon_state = "redrocks1"
 	base_icon_state = "redrocks"
 	mineResult = /obj/item/stack/ore/glass/rockplanet
+	density = FALSE
 
 /obj/structure/flora/grass/rockplanet
 	name = "cottongrass"
@@ -1036,6 +1049,12 @@
 		/datum/reagent/medicine/soulus = -0.2
 	)
 
+/obj/structure/flora/tree/srm/pine
+	name = "Montagne's Conifer"
+	icon = 'icons/obj/flora/tall_trees.dmi'
+	icon_state = "pine_1"
+	desc = "A hardy, imported conifer tree acting as the centerpiece of the garden. A branch from an Illestren apple tree has been grafted onto it, producing fruits containing bactera native to the planet; often used in recipes withheld by the Saint-Roumain Militia. You could try watering it."
+
 /obj/structure/flora/tree/srm/Initialize()
 	START_PROCESSING(SSobj, src)
 	create_reagents(300, OPENCONTAINER)
@@ -1107,17 +1126,62 @@
 	. = ..()
 
 /obj/structure/flora/rock/crystal
+	name = "crystal growth"
+	desc = "A towering, opaque crystal. You could probably shave something off this."
 	icon_state = "crystal"
 	base_icon_state = "crystal"
-	desc = "A towering, obaque crystal. You could probably shave something off this."
-	icon = 'icons/effects/32x64.dmi'
+	icon = 'icons/obj/flora/crystals.dmi'
 	resistance_flags = FIRE_PROOF
 	density = TRUE
 	max_integrity = 100
-	mineResult = /obj/item/crystal_shard
+	mineResult = /obj/effect/decal/cleanable/glass/strange
 
 	hitsound_type = PROJECTILE_HITSOUND_STONE
 
+	///shaving the rock with a knife gives you this item
+	var/obj/shaving_type = /obj/item/crystal_shard
+	///how much can we shave the rock?
+	var/max_shavings = 3
+	///shaving count on the rock
+	var/shaving_count = 0
+
 /obj/structure/flora/rock/crystal/Initialize()
 	. = ..()
+	max_shavings = rand(src::max_shavings-2, src::max_shavings+2)
 	icon_state = "[base_icon_state]"
+
+/obj/structure/flora/rock/crystal/attackby(obj/item/tool, mob/user, params)
+	if(tool.sharpness && tool.tool_behaviour != TOOL_MINING && user.a_intent != INTENT_HARM)
+		if(shaving_count >= max_shavings)
+			to_chat(user, span_warning("There are no good places to cut [src]."))
+			return
+		playsound(src, 'sound/effects/fuse.ogg')
+		to_chat(user, span_notice("You start shaving a crystal off [src]..."))
+		if(tool.use_tool(src, user, 6 SECONDS, volume=50))
+			new shaving_type(loc)
+			shaving_count++
+			to_chat(user, span_notice("You cut a [shaving_type.name] off of [src]."))
+		return
+	return ..()
+
+/obj/structure/flora/rock/crystal/puce
+	name = "colossal puce crystal"
+	desc = "A towering monolith of pucestral growth. There are so many places to cut a chunk off."
+	icon_state = "puce_crystal"
+	base_icon_state = "puce_crystal"
+	icon = 'icons/obj/flora/crystals.dmi'
+	resistance_flags = FIRE_PROOF
+	density = TRUE
+	max_integrity = 300
+	mineResult = /obj/structure/flora/ash/puce
+
+	hitsound_type = PROJECTILE_HITSOUND_STONE
+
+	///shaving the rock with a knife gives you this item
+	shaving_type = /obj/item/food/grown/ash_flora/puce
+	///how much can we shave the rock?
+	max_shavings = 18
+	///shaving count on the rock
+	shaving_count = 0
+
+

@@ -56,16 +56,16 @@
 		return
 	charging = TRUE
 	revving_charge = TRUE
-	walk(src, 0)
+	GLOB.move_manager.stop_looping(src)
 	setDir(dir)
 	var/obj/effect/temp_visual/decoy/D = new /obj/effect/temp_visual/decoy(loc,src)
 	animate(D, alpha = 0, color = "#5a5858", transform = matrix()*2, time = 3)
 	SLEEP_CHECK_DEATH(delay)
 	revving_charge = FALSE
 	var/movespeed = 0.7
-	walk_towards(src, T, movespeed)
+	GLOB.move_manager.home_onto(src, T, movespeed)
 	SLEEP_CHECK_DEATH(get_dist(src, T) * movespeed)
-	walk(src, 0) // cancel the movement
+	GLOB.move_manager.stop_looping(src) // cancel the movement
 	charging = FALSE
 
 /mob/living/simple_animal/hostile/asteroid/wolf/OpenFire()
@@ -83,7 +83,7 @@
 
 /mob/living/simple_animal/hostile/asteroid/wolf/proc/wall_slam(atom/A)
 	charging = FALSE
-	walk(src, 0)		// Cancel the movement
+	GLOB.move_manager.stop_looping(src)		// Cancel the movement
 	if(ismineralturf(A))
 		var/turf/closed/mineral/M = A
 		if(M.mineralAmt < 7)
@@ -135,3 +135,30 @@
 	if(prob(15))
 		new /mob/living/simple_animal/hostile/asteroid/wolf/alpha(loc)
 		return INITIALIZE_HINT_QDEL
+
+/mob/living/simple_animal/hostile/asteroid/wolf/hound
+	name = "Reisehund"
+	desc = "A mutt breed hailing from Sol, Reisehunds are known for their territorial attitude, large size and loyal nature."
+	faction = list(FACTION_NEUTRAL)
+	maxHealth = 75
+	health = 75
+	icon = 'icons/mob/icemoon/icemoon_monsters_wide.dmi'
+	icon_state = "hound"
+	icon_living = "hound"
+	icon_dead = "hound_dead"
+
+/mob/living/simple_animal/hostile/asteroid/wolf/hound/ramzi
+	desc = "A mutt breed hailing from Sol, Reisehunds are known for their territorial attitude, large size and loyal nature. This one is most certainly not loyal to you."
+	faction = list(FACTION_RAMZI)
+
+/mob/living/simple_animal/hostile/asteroid/wolf/hound/frontie
+	desc = "A mutt breed hailing from Sol, Reisehunds are known for their territorial attitude, large size and loyal nature. This one is most certainly not loyal to you."
+	faction = list(FACTION_FRONTIERSMEN)
+
+/mob/living/simple_animal/hostile/asteroid/wolf/hound/hermit
+	desc = "A mutt breed hailing from Sol, Reisehunds are known for their territorial attitude, large size and loyal nature. This one is most certainly not loyal to you."
+	faction = list(FACTION_ANTAG_HERMITS)
+
+/mob/living/simple_animal/hostile/asteroid/wolf/hound/ngr
+	desc = "A mutt breed hailing from Sol, Reisehunds are known for their territorial attitude, large size and loyal nature. This one wears a collar engraved with the insignia of the New Gorlex Republic."
+	faction = list(FACTION_NGR)

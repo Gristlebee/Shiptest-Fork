@@ -6,15 +6,6 @@
 		Actual tools
 */
 
-/datum/supply_pack/tools/toolbox
-	name = "Tool Crate"
-	desc = "Get some work done. Contains an electrical toolbox, a mechanical toolbox, and a welding helmet."
-	contains = list(/obj/item/storage/toolbox/electrical,
-					/obj/item/storage/toolbox/mechanical,
-					/obj/item/clothing/head/welding)
-	cost = 200
-	crate_name = "toolbox crate"
-
 /datum/supply_pack/tools/engigear
 	name = "Engineering Gear Crate"
 	desc = "Contains one toolbelt and a set of meson goggles."
@@ -22,6 +13,13 @@
 	contains = list(/obj/item/storage/belt/utility,
 					/obj/item/clothing/glasses/meson/engine)
 	crate_name = "engineering gear crate"
+
+/datum/supply_pack/tools/command_radio
+	name = "Command Radio Crate"
+	desc = "Contains a specialty radio that can transmit radio signals at an enhanced volume."
+	contains = list(/obj/item/radio/command)
+	cost = 750
+	crate_name = "radio crate"
 
 /datum/supply_pack/tools/bodycamera
 	name = "Body Camera Crate"
@@ -66,7 +64,33 @@
 		/obj/item/storage/bag/ore,
 		/obj/item/mining_scanner)
 	crate_name = "basic mining crate"
-	faction = /datum/faction/nt/ns_logi
+	faction = /datum/faction/warra/ns_logi
+
+/datum/supply_pack/tools/entrenching
+	name = "Entrenching Tool Crate"
+	desc = "Contains one dual-purpose mining tool, useful as a pickaxe, shovel, and weapon. Fits in your bag."
+	cost = 500
+	contains = list(/obj/item/trench_tool)
+	crate_name = "mining crate"
+	faction = /datum/faction/ngr
+	faction_discount = 20
+
+/datum/supply_pack/tools/entrenching_gezena
+	name = "PGF Entrenching Tool Crate"
+	desc = "Contains one dual-purpose mining tool, useful as a pickaxe, shovel, and weapon. Fits in your bag, and personally manufactured for PGF use."
+	cost = 500
+	contains = list(/obj/item/trench_tool/gezena)
+	crate_name = "mining crate"
+	faction = /datum/faction/pgf
+	faction_locked = TRUE
+	faction_discount = 20
+
+/datum/supply_pack/tools/rcl
+	name = "Rapid Cable Layer Crate"
+	desc = "Contains one rapid cable spool for quick deployment of power lines into the field"
+	cost = 400
+	contains = list(/obj/item/rcl)
+	crate_name = "cable layer crate"
 
 /datum/supply_pack/tools/jackhammer
 	name = "Jackhammer Crate"
@@ -86,7 +110,7 @@
 	name = "Insulated Gloves Crate"
 	desc = "The backbone of modern society. Contains a pair of insulated gloves."
 	cost = 750
-	contains = list(/obj/item/clothing/gloves/color/yellow)
+	contains = list(/obj/item/clothing/gloves/insulated)
 	crate_name = "insulated gloves crate"
 
 /datum/supply_pack/tools/inducer
@@ -95,12 +119,12 @@
 	cost = 750
 	contains = list(/obj/item/inducer)
 	crate_name = "inducer crate"
-	faction = /datum/faction/nt
+	faction = /datum/faction/warra
 
 /datum/supply_pack/tools/jetpack
 	name = "Jetpack Crate"
 	desc = "For when you need to go fast in space."
-	cost = 750
+	cost = 500
 	contains = list(/obj/item/tank/jetpack/carbondioxide)
 	crate_name = "jetpack crate"
 	crate_type = /obj/structure/closet/crate/secure/plasma
@@ -108,13 +132,13 @@
 /datum/supply_pack/tools/jetpack/harness
 	name = "Jetpack Harness Crate"
 	desc = "A compact jetpack harness for those who don't wish to be weighed down by larger traditional jetpacks."
-	cost = 1500
+	cost = 750
 	contains = list(/obj/item/tank/jetpack/oxygen/harness)
 
 /datum/supply_pack/tools/jetpack/suit
 	name = "Hardsuit Jetpack Upgrade Crate"
 	desc = "A standardized jetpack attachment designed for direct integration with hardsuits. For when every gram matters."
-	cost = 2000
+	cost = 1250
 	contains = list(/obj/item/tank/jetpack/suit)
 
 /datum/supply_pack/tools/anglegrinder
@@ -134,6 +158,20 @@
 	contains = list(/obj/item/weldingtool/electric)
 	crate_name = "electric welder crate"
 
+/datum/supply_pack/tools/jaws
+	name = "Jaws of Life"
+	desc = "Contains a one set of Jaws of Life, a heavy duty tool for forcing open doors or precision cutting."
+	cost = 850
+	contains = list(/obj/item/crowbar/power)
+	crate_name = "jaws of life crate"
+
+/datum/supply_pack/tools/power_drill
+	name = "Hand Drill"
+	desc = "Contains a hand drill, complete with with both interchangable screw and bolt bits."
+	cost = 850
+	contains = list(/obj/item/screwdriver/power)
+	crate_name = "hand drill crate"
+
 /datum/supply_pack/tools/welding_goggles
 	name = "Welding Goggles"
 	desc = "Contains a single pair of welding goggles for protecting your eyes."
@@ -145,16 +183,33 @@
 	name = "Plasmacutter Crate"
 	desc = "Contains a plasmacutter, capable of rapidly breaking down hull."
 	cost = 2500
-	contains = list(/obj/item/gun/energy/plasmacutter)
+	contains = list(/obj/item/plasmacutter)
 	crate_name = "plasmacutter crate"
 
 /datum/supply_pack/tools/sledgehammer
 	name = "Sledgehammer Crate"
+	desc = "Contains a Sledgehammer, useful for demolishing any obstacles in your path."
+	cost = 1400
+	contains = list(/obj/item/melee/sledgehammer)
+	crate_name = "sledgehammer crate"
+
+/datum/supply_pack/tools/breachinghammer
+	name = "Breaching Sledgehammer Crate"
 	desc = "Contains a freshly fabricated Breaching Sledgehammer, capable of wrecking hull and flesh with ease."
 	cost = 1500
 	contains = list(/obj/item/melee/sledgehammer/gorlex)
 	crate_name = "sledgehammer crate"
-	faction = /datum/faction/syndicate/ngr
+	faction = /datum/faction/ngr
+	faction_locked = TRUE
+	faction_discount = 0
+
+/datum/supply_pack/tools/breachinghammer_hardliner
+	name = "Breaching Sledgehammer Crate"
+	desc = "Contains a Breaching Sledgehammer obtained through intelligence channels. Capable of wrecking hull and flesh with ease."
+	cost = 1500
+	contains = list(/obj/item/melee/sledgehammer/gorlex)
+	crate_name = "sledgehammer crate"
+	faction = /datum/faction/hardliners
 	faction_locked = TRUE
 	faction_discount = 0
 
@@ -209,3 +264,10 @@
 	crate_name = "foam tank crate"
 	crate_type = /obj/structure/closet/crate/large
 	no_bundle = TRUE
+
+/datum/supply_pack/tools/headlight
+	name = "Headlamp Crate"
+	desc = "Contains a single headlamp, mounts on your head and provides a stable light source."
+	contains = list(/obj/item/clothing/ears/headlamp)
+	cost = 75
+	crate_name = "headlamp crate"

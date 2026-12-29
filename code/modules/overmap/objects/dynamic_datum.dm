@@ -67,6 +67,17 @@
 	///Do we selfloop? If so the borders of the map connect to the other side of the planet. Not recommended.
 	var/selfloop
 
+	///This planet's light range per turf using area lighting.
+	var/light_range = 0
+	///This planet's light power per turf.
+	var/light_power = 0
+	///This planet's light color per turf.
+	var/light_color = COLOR_WHITE
+	///Planet's time of day
+	var/datum/time_of_day/time_of_day
+	///The time of day this planet rolled, for resetting if needed
+	var/datum/time_of_day/rolled_time_of_day
+
 /datum/overmap/dynamic/Initialize(position, datum/overmap_star_system/system_spawned_in, load_now=TRUE, ...)
 	. = ..()
 	SSovermap.dynamic_encounters += src
@@ -84,6 +95,9 @@
 	ruin_turfs = null
 	SSovermap.dynamic_encounters -= src
 	current_overmap.dynamic_encounters -= src
+	for(var/datum/overmap/outpost/target_outpost as anything in SSovermap.outposts)
+		if(target_outpost.mission_system == current_overmap)
+			SEND_SIGNAL(target_outpost, COMSIG_OVERMAP_PLANET_UNLOADED, planet.planet)
 	. = ..()
 	//This NEEDS to be last so any docked ships get deleted properly
 	if(mapzone)
@@ -101,13 +115,21 @@
 		return new /datum/docking_ticket(_docking_error = "[src] cannot be docked to.")
 	else
 		var/dock_to_use = override_dock
+		//if true, we say that we do in fact have free docks, just you cant fit in any of them for whatever reason. hopefully this is less vauge than "X Cannot be docked to."
+		var/alt_message = FALSE
 		if(!override_dock)
 			for(var/obj/docking_port/stationary/dock as anything in reserve_docks)
+				//meant for quick dock, as such we check if we can actually dock here before checking all other docking ports.
+				//This means you can name a docking port with a leading ! like '!Ship Starboard Stern Docking Port' to have priority over other docking ports
 				if(!dock.docked)
+					alt_message = TRUE
+				if(!dock.docked && dock_requester.shuttle_port.check_dock(dock, TRUE, FALSE))
 					dock_to_use = dock
 					break
 
 		if(!dock_to_use)
+			if(alt_message)
+				return new /datum/docking_ticket(_docking_error = "[src] has free docks, however vessel is unable to fit in any. Attempt manual docking for more information. Aborting docking.")
 			return new /datum/docking_ticket(_docking_error = "[src] does not have any free docks. Aborting docking.")
 		return new /datum/docking_ticket(dock_to_use, src, dock_requester)
 
@@ -137,6 +159,7 @@
 	if(_lifespan)
 		lifespan = _lifespan
 	if(!can_reset_dynamic())
+		schedule_unload_retry()
 		return
 	death_time = world.time + lifespan
 	token.countdown = new /obj/effect/countdown/overmap_event(token)
@@ -154,24 +177,48 @@
 	if(preserve_level)
 		return FALSE
 
-	if(length(mapzone?.get_mind_mobs()) || SSlag_switch.measures[DISABLE_PLANETDEL])
+	if(length(mapzone?.get_mind_mobs()) || SSlag_switch.measures[DISABLE_PLANETDEL] || length(get_docked_player_ships()))
 		return FALSE //Dont fuck over stranded people
 
-	for(var/datum/mission/ruin/dynamic_mission in dynamic_missions)
-		if(dynamic_mission.active && !dynamic_mission.bound_left_location)
-			return FALSE //Dont fuck over people trying to complete a mission.
-
 	return TRUE
+
+// something on the planet blocked the unload, so check again later
+/datum/overmap/dynamic/proc/schedule_unload_retry()
+	if(preserve_level || !mapzone)
+		return
+	addtimer(CALLBACK(src, PROC_REF(retry_unload)), 1 MINUTES, TIMER_UNIQUE)
+
+/datum/overmap/dynamic/proc/retry_unload()
+	if(!mapzone || token.countdown)
+		return
+	start_countdown()
 
 /datum/overmap/dynamic/proc/reset_dynamic()
 	QDEL_NULL(token.countdown)
 	STOP_PROCESSING(SSfastprocess, src)
 
 	if(!can_reset_dynamic())
+		schedule_unload_retry()
 		return
 
 	log_shuttle("[src] [REF(src)] UNLOAD")
 	qdel(src)
+
+
+// turns planet type inputted into the shared datum, so it properly inherits list vars
+/proc/resolve_planet_type(planet_type)
+	if(istype(planet_type, /datum/planet_type))
+		return planet_type
+	if(istext(planet_type))
+		return SSmapping.planet_types[planet_type]
+	if(ispath(planet_type, /datum/planet_type))
+		var/datum/planet_type/path = planet_type
+		var/datum/planet_type/shared = SSmapping.planet_types[initial(path.planet)]
+		if(shared?.type == planet_type)
+			return shared
+		// not the type registered under its key, so it gets its own
+		return new planet_type
+	CRASH("resolve_planet_type given [planet_type], which is not a planet type")
 
 /**
  * Chooses a type of level for the dynamic level to use.
@@ -180,7 +227,7 @@
 	if(isnull(probabilities))
 		probabilities = current_overmap.dynamic_probabilities
 	if(!isnull(force_encounter))
-		planet = force_encounter
+		planet = resolve_planet_type(force_encounter)
 	else
 		planet = SSmapping.planet_types[force_encounter ? force_encounter : pick_weight_allow_zero(probabilities)]
 
@@ -196,6 +243,7 @@
 
 
 /datum/overmap/dynamic/proc/set_planet_type(datum/planet_type/planet)
+	src.planet = planet
 	if(!is_type_in_list(planet, list(/datum/planet_type/asteroid, /datum/planet_type/spaceruin)))
 		planet_name = "[gen_planet_name()]"
 		name = "[planet_name] ([planet.name])"
@@ -207,14 +255,39 @@
 	mapgen = planet.mapgen
 	weather_controller_type = planet.weather_controller_type
 	landing_sound = planet.landing_sound
-	preserve_level = planet.preserve_level //it came to me while I was looking at chickens
+	preserve_level = planet.preserve_level
 	selfloop = planet.selfloop
 	interference_power = planet.interference_power
+	light_range = planet.light_range
+	light_power = planet.light_power
+	light_color = planet.light_color
 
-	if(vlevel_height >= 255 && vlevel_width >= 255) //little easter egg
-		planet_name = "LV-[pick(rand(11111,99999))]"
-		token.icon_state = "sector"
-		Rename(planet_name)
+	time_of_day = length(planet.time_of_day_weights) ? pick_weight(planet.time_of_day_weights) : null
+	rolled_time_of_day = time_of_day
+	// power first, it needs the planet's own colour to know how bright its base daylight is
+	light_power = time_of_day_power(time_of_day, light_power, light_color, light_range)
+	light_color = time_of_day_color(time_of_day, light_color)
+	var/rolled_light_range = light_range
+	var/rolled_light_power = light_power
+	var/rolled_light_color = light_color
+
+	//if an admin overidded planet lighting, lets use that instead
+	if(GLOB.override_new_planet_lighting_range)
+		light_range = GLOB.override_new_planet_lighting_range
+	else if(current_overmap?.dynamic_light_range_override)
+		light_range = current_overmap.dynamic_light_range_override
+	if(GLOB.override_new_planet_lighting_power)
+		light_power = GLOB.override_new_planet_lighting_power
+	else if(current_overmap?.dynamic_light_power_override)
+		light_power = current_overmap.dynamic_light_power_override
+	if(GLOB.override_new_planet_lighting_color)
+		light_color = GLOB.override_new_planet_lighting_color
+	else if(current_overmap?.dynamic_light_color_override)
+		light_color = current_overmap.dynamic_light_color_override
+
+	// an override replaced the rolled lighting, so the rolled label would be wrong
+	if(time_of_day && (light_range != rolled_light_range || light_power != rolled_light_power || light_color != rolled_light_color))
+		time_of_day = /datum/time_of_day/anomalous
 
 	alter_token_appearance()
 
@@ -224,6 +297,8 @@
 	token.name = name
 	token_icon_state = planet.icon_state
 	desc = planet.desc
+	if(time_of_day)
+		desc += span_notice("\nLocal time at the landing zone: [initial(time_of_day.name)].")
 	default_color = planet.color
 	var/orestext
 	if(planet.primary_ores)
@@ -253,13 +328,21 @@
 			. += "-"
 			. += "[pick(rand(1,999))]"
 		if(3 to 5)
-			. += "[pick(GLOB.planet_names)]"
+			. += "[pick_planet_name()]"
 		if(5 to 7)
-			. += "[pick(GLOB.planet_names)] \Roman[rand(1,9)]"
+			. += "[pick_planet_name()] \Roman[rand(1,9)]"
 		if(8 to 11)
-			. += "[pick(GLOB.planet_prefixes)] [pick(GLOB.planet_names)]"
+			. += "[pick(GLOB.planet_prefixes)] [pick_planet_name()]"
 		if(12)
-			. += "[capitalize(pick(GLOB.adjectives))] [pick(GLOB.planet_names)]"
+			. += "[capitalize(pick(GLOB.adjectives))] [pick_planet_name()]"
+
+/datum/overmap/dynamic/proc/pick_planet_name()
+	if(!length(GLOB.planet_names))
+		stack_trace("We ran out of planet names! Consider running shorter rounds or expanding the namelist.")
+		GLOB.planet_names = world.file2list("strings/planet_names.txt")
+	var/planet_name = pick(GLOB.planet_names)
+	GLOB.planet_names -= planet_name
+	return planet_name
 
 /**
  * Load a level for a ship that's visiting the level.
@@ -274,7 +357,9 @@
 	loading = TRUE
 	log_shuttle("[src] [REF(src)] LEVEL_INIT")
 
+	start_level_generation_grace() // so mobs don't take damage in case they need to wait for atmos to settle
 	var/list/dynamic_encounter_values = current_overmap.spawn_dynamic_encounter(src, selected_ruin)
+	end_level_generation_grace()
 	if(!length(dynamic_encounter_values))
 		return FALSE
 
@@ -282,7 +367,6 @@
 	reserve_docks = dynamic_encounter_values[2]
 	ruin_turfs = dynamic_encounter_values[3]
 	spawned_ruins = dynamic_encounter_values[4]
-	spawned_mission_pois = dynamic_encounter_values[5]
 
 	var/datum/virtual_level/our_likely_vlevel = mapzone.virtual_levels[1]
 	if(istype(our_likely_vlevel) && selfloop)
@@ -307,22 +391,6 @@
 	for(var/ruin in ruin_turfs)
 		var/turf/ruin_turf = ruin_turfs[ruin]
 		message_admins(span_big("Click here to jump to \"[ruin]\": " + ADMIN_JMP(ruin_turf)))
-
-/datum/overmap/dynamic/ui_data(mob/user)
-	. = ..()
-	.["active_ruin_missions"] = list()
-	.["inactive_ruin_missions"] = list()
-	for(var/datum/mission/ruin/mission as anything in dynamic_missions)
-		if(mission.active)
-			.["active_ruin_missions"] += list(list(
-				"ref" = REF(mission),
-				"name" = mission.name,
-			))
-		else
-			.["inactive_ruin_missions"] += list(list(
-				"ref" = REF(mission),
-				"name" = mission.name,
-			))
 
 /datum/overmap/dynamic/empty
 	name = "Empty Space"
@@ -363,14 +431,17 @@
 	current_event.modify_emptyspace_mapgen(src)
 
 /datum/overmap/dynamic/empty/post_undocked(datum/overmap/ship/controlled/dock_requester)
-	if(length(mapzone?.get_mind_mobs()))
+	if(length(mapzone?.get_mind_mobs()) || length(get_docked_player_ships()))
+		schedule_unload_retry()
 		return //Dont fuck over stranded people? tbh this shouldn't be called on this condition, instead of bandaiding it inside
+
 	log_shuttle("[src] [REF(src)] UNLOAD")
+
 	if(mapzone)
 		mapzone.clear_reservation()
 		QDEL_NULL(mapzone)
-	qdel(src)
 
+	qdel(src)
 
 /datum/overmap/dynamic/proc/set_preservation(preserve)
 	if(!can_preserve)
@@ -394,7 +465,6 @@
 	// THE ONLY REASON IT DIDN'T BEFORE IS BECAUSE THE CODE DIDN'T RESPECT THE FLAG
 	area_flags = HIDDEN_AREA | CAVES_ALLOWED | FLORA_ALLOWED | MOB_SPAWN_ALLOWED
 	flags_1 = CAN_BE_DIRTY_1
-	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 	sound_environment = SOUND_ENVIRONMENT_STONEROOM
 	ambience_index = AMBIENCE_RUINS
 	outdoors = TRUE
@@ -407,19 +477,10 @@
 
 /area/overmap_encounter/planetoid
 	name = "\improper Unknown Planetoid"
+	use_ztrait_lighting = TRUE
 	sound_environment = SOUND_ENVIRONMENT_MOUNTAINS
 	has_gravity = STANDARD_GRAVITY
 	always_unpowered = TRUE
-	//these vars are from atom but do nothing when on an area, should be okay to use
-	light_range = 2
-	light_power = 0.80
-	light_color = "#FFFFFF"
-
-/area/overmap_encounter/planetoid/update_light()
-	for(var/turf/updating_turf as anything in contents)
-		if(!istype(updating_turf))
-			continue
-		SEND_SIGNAL(updating_turf, COMSIG_OVERMAPTURF_UPDATE_LIGHT, light_range, light_power, light_color)
 
 // Used for caves on multi-biome planetoids.
 /area/overmap_encounter/planetoid/cave
@@ -427,8 +488,7 @@
 	sound_environment = SOUND_ENVIRONMENT_CAVE
 	ambience_index = AMBIENCE_SPOOKY
 	allow_weather = FALSE
-	light_range = 0
-	light_power = 0
+	use_ztrait_lighting = FALSE
 
 /area/overmap_encounter/planetoid/cave/explored
 	area_flags = VALID_TERRITORY
@@ -438,9 +498,6 @@
 /area/overmap_encounter/planetoid/lava
 	name = "\improper Volcanic Planetoid"
 	ambience_index = AMBIENCE_MINING
-	light_color = COLOR_LAVAPLANET_LIGHT
-	light_range = 2
-	light_power = 0.6
 
 /area/overmap_encounter/planetoid/lava/explored
 	area_flags = VALID_TERRITORY
@@ -449,9 +506,6 @@
 	name = "\improper Frozen Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_CAVE
 	ambience_index = AMBIENCE_SPOOKY
-	light_color = COLOR_ICEPLANET_LIGHT
-	light_range = 2
-	light_power = 1
 
 /area/overmap_encounter/planetoid/ice/explored
 	area_flags = VALID_TERRITORY
@@ -460,9 +514,6 @@
 	name = "\improper Sandy Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_QUARRY
 	ambience_index = AMBIENCE_MINING
-	light_color = COLOR_SANDPLANET_LIGHT
-	light_range = 2
-	light_power = 0.6
 
 /area/overmap_encounter/planetoid/sand/explored
 	area_flags = VALID_TERRITORY
@@ -471,9 +522,6 @@
 	name = "\improper Jungle Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_FOREST
 	ambience_index = AMBIENCE_AWAY
-	light_range = 2
-	light_power = 1
-	light_color = COLOR_VERY_LIGHT_GRAY
 
 /area/overmap_encounter/planetoid/jungle/explored
 	area_flags = VALID_TERRITORY
@@ -482,9 +530,6 @@
 	name = "\improper Battlefield Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_CITY
 	ambience_index = AMBIENCE_SPOOKY
-	light_color = COLOR_FOGGY_LIGHT
-	light_range = 2
-	light_power = 1
 
 /area/overmap_encounter/planetoid/battlefield/explored
 	area_flags = VALID_TERRITORY
@@ -494,9 +539,6 @@
 	name = "\improper Rocky Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_QUARRY
 	ambience_index = AMBIENCE_AWAY
-	light_color = COLOR_ROCKPLANET_LIGHT
-	light_range = 2
-	light_power = 0.6
 
 /area/overmap_encounter/planetoid/rockplanet/explored
 	area_flags = VALID_TERRITORY
@@ -505,17 +547,11 @@
 	name = "\improper Beach Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_FOREST
 	ambience_index = AMBIENCE_BEACH
-	light_color = COLOR_BEACHPLANET_LIGHT
-	light_range = 2
-	light_power = 0.80
 
 /area/overmap_encounter/planetoid/waterplanet
 	name = "\improper Water Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_FOREST
 	ambience_index = AMBIENCE_MINING
-	light_color = "#09121a"
-	light_range = 2
-	light_power = 1
 
 /area/overmap_encounter/planetoid/beachplanet/explored
 	area_flags = VALID_TERRITORY
@@ -523,61 +559,36 @@
 /area/overmap_encounter/planetoid/wasteplanet
 	name = "\improper Waste Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_HANGAR
-	ambience_index = AMBIENCE_MAINT
-	light_color = COLOR_WASTEPLANET_LIGHT
-	light_range = 2
-	light_power = 0.2
+	ambience_index = AMBIENCE_WASTE
 
 /area/overmap_encounter/planetoid/wasteplanet/explored
 	area_flags = VALID_TERRITORY
-
-/area/overmap_encounter/planetoid/reebe
-	name = "\improper Yellow Space"
-	sound_environment = SOUND_ENVIRONMENT_MOUNTAINS
-	area_flags = HIDDEN_AREA | CAVES_ALLOWED | FLORA_ALLOWED | MOB_SPAWN_ALLOWED //allows jaunters to work
-	ambience_index = AMBIENCE_REEBE
-	light_range = 2
-	light_power = 0.6
-	light_color = COLOR_VERY_LIGHT_GRAY
 
 /area/overmap_encounter/planetoid/desert
 	name = "\improper Desert Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_MOUNTAINS
 	ambience_index = AMBIENCE_DESERT
-	light_range = 2
-	light_power = 0.6
-	light_color = "#ffd2bd"
 
 /area/overmap_encounter/planetoid/shrouded
 	name = "\improper Shrouded Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_MOUNTAINS
 	ambience_index = AMBIENCE_DESERT
-	light_range = 0
-	light_power = 0
+	use_ztrait_lighting = FALSE
 
 /area/overmap_encounter/planetoid/snowball
 	name = "\improper Snowball Dwarf Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_STONE_CORRIDOR
 	ambience_index = AMBIENCE_TUNDRA
-	light_color = "#67769e"
-	light_range = 2
-	light_power = 1
 
 /area/overmap_encounter/planetoid/dustball
 	name = "\improper Dustball Dwarf Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_PLAIN
 	ambience_index = AMBIENCE_DESERT
-	light_color = "#bf9b9b"
-	light_range = 2
-	light_power = 1
 
 /area/overmap_encounter/planetoid/duneball
 	name = "\improper Duneball Dwarf Planetoid"
 	sound_environment = SOUND_ENVIRONMENT_PLAIN
 	ambience_index = AMBIENCE_DESERT
-	light_color = "#be956b"
-	light_range = 2
-	light_power = 1
 
 /area/overmap_encounter/planetoid/waterball
 	name = "\improper Waterball Dwarf Planetoid"
@@ -585,17 +596,11 @@
 	ambience_index = AMBIENCE_MINING
 	lighting_colour_tube = "#8affe2"
 	lighting_colour_bulb = "#8affe2"
-	light_color = "#09121a"
-	light_range = 2
-	light_power = 1
 
 /area/overmap_encounter/planetoid/moon
 	name = "\improper Planetoid Moon"
 	ambience_index = AMBIENCE_SPACE
 	sound_environment = SOUND_AREA_SPACE
-	light_range = 2
-	light_power = 1
-	light_color = "#FFFFFF" // should look liminal, due to moons lighting
 
 /area/overmap_encounter/planetoid/moon/explored
 	area_flags = VALID_TERRITORY
@@ -604,8 +609,7 @@
 	name = "\improper Asteroid Field"
 	sound_environment = SOUND_ENVIRONMENT_QUARRY
 	ambience_index = AMBIENCE_SPACE
-	light_range = 0
-	light_power = 0
+	use_ztrait_lighting = FALSE
 
 /area/overmap_encounter/planetoid/asteroid/explored
 	area_flags = VALID_TERRITORY
@@ -613,8 +617,4 @@
 /area/overmap_encounter/planetoid/gas_giant
 	name = "\improper Gas Giant"
 	sound_environment = SOUND_ENVIRONMENT_MOUNTAINS
-	ambience_index = AMBIENCE_REEBE
 	has_gravity = GAS_GIANT_GRAVITY
-	light_range = 2
-	light_power = 0.6
-	light_color = COLOR_DARK_MODERATE_ORANGE

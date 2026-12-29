@@ -4,7 +4,7 @@
 /obj/item/mod/control/proc/choose_deploy(mob/user)
 	if(!length(mod_parts))
 		return
-	
+
 	var/list/display_names = list()
 	var/list/items = list()
 	var/list/parts = get_parts()
@@ -20,8 +20,8 @@
 		return
 
 	var/part_reference = display_names[pick]
-	var/obj/item/part = locate(part_reference) in parts
-	if(!istype(part) || user.incapacitated())
+	var/obj/item/part = locate(part_reference) in mod_parts
+	if(!istype(part) || user.is_incapacitated())
 		return
 
 	if(active || activating)
@@ -72,7 +72,7 @@
 		span_hear("You hear a mechanical hiss."),
 	)
 	playsound(src, 'sound/mecha/mechmove03.ogg', 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
-	
+
 	// if(deploy)
 	// 	SEND_SIGNAL(src, COMSIG_MOD_DEPLOYED, user)
 	// else
@@ -121,7 +121,7 @@
 			return FALSE
 		to_chat(user, span_warning( "\The [part.name] is already retracted!"))
 		playsound(src, 'sound/machines/scanbuzz.ogg', 25, TRUE, SILENCED_SOUND_EXTRARANGE)
-	
+
 	REMOVE_TRAIT(part, TRAIT_NODROP, MOD_TRAIT)
 	wearer.transferItemToLoc(part, src, force = TRUE)
 

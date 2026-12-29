@@ -145,6 +145,17 @@
 	desc = "A tile in a pure white color."
 	icon_state = "pure_white"
 
+/turf/open/floor/high_contrast
+	name = "high contrast floor"
+	desc = "A tile with a grey checkerboard pattern."
+	icon_state = "high_contrast_default"
+
+/turf/open/floor/high_contrast/lit
+	light_range = 2
+	light_power = 1
+	light_color = COLOR_VERY_LIGHT_GRAY
+	baseturfs = /turf/open/floor/high_contrast/lit
+
 /turf/open/floor/black
 	name = "black floor"
 	icon_state = "black"
@@ -199,10 +210,7 @@
 	desc = "Upon closer examination, it's still dirt."
 	icon = 'icons/turf/planetary/jungle.dmi'
 	icon_state = "dirt"
-	footstep = FOOTSTEP_SAND
-	barefootstep = FOOTSTEP_SAND
-	clawfootstep = FOOTSTEP_SAND
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_SAND
 	tiled_dirt = FALSE
 	var/ore_type = /obj/item/stack/ore/glass
 	var/turfverb = "dig up"
@@ -252,6 +260,24 @@
 	icon = 'icons/turf/floors/junglegrass.dmi'
 	smooth_icon = 'icons/turf/floors/junglegrass.dmi'
 
+/turf/open/floor/grass/ship/jungle/dark
+	name = "jungle grass"
+	desc = "Greener on the other side."
+	icon_state = "grass-255"
+	base_icon_state = "grass"
+	baseturfs = /turf/open/floor/ship/dirt/dark
+	icon = 'icons/turf/floors/darkjunglegrass.dmi'
+	smooth_icon = 'icons/turf/floors/darkjunglegrass.dmi'
+
+/turf/open/floor/grass/ship/jungle/yellow
+	name = "jungle grass"
+	desc = "Greener on the other side."
+	icon_state = "grass-255"
+	base_icon_state = "grass"
+	baseturfs = /turf/open/floor/ship/dirt/dark
+	icon = 'icons/turf/floors/yellowgrass.dmi'
+	smooth_icon = 'icons/turf/floors/yellowgrass.dmi'
+
 /turf/open/floor/grass/ship/smoothplasteel
 	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_FLOOR_GRASS)
 	canSmoothWith = list(SMOOTH_GROUP_CLOSED_TURFS, SMOOTH_GROUP_FLOOR_GRASS, SMOOTH_GROUP_FLOOR_PLASTEEL)
@@ -265,10 +291,7 @@
 	bullet_sizzle = TRUE
 	bullet_bounce_sound = null //needs a splashing sound one day.
 
-	footstep = FOOTSTEP_WATER
-	barefootstep = FOOTSTEP_WATER
-	clawfootstep = FOOTSTEP_WATER
-	heavyfootstep = FOOTSTEP_WATER
+	turf_footstep_type = FOOTSTEP_WATER
 
 	var/datum/reagent/reagent_to_extract = /datum/reagent/water
 	var/extracted_reagent_visible_name = "water"

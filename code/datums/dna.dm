@@ -52,7 +52,8 @@
 	destination.dna.features = features.Copy()
 	destination.dna.real_name = real_name
 	destination.dna.temporary_mutations = temporary_mutations.Copy()
-	destination.flavor_text = destination.dna.features["flavor_text"] //Update the flavor_text to use new dna text
+	//Update the flavor_text to use new dna text
+	destination.set_flavor_text(destination.dna.features["flavor_text"], destination.dna.features["portrait_url"], destination.dna.features["portrait_source"])
 	if(transfer_SE)
 		destination.dna.mutation_index = mutation_index
 		destination.dna.default_mutation_genes = default_mutation_genes
@@ -338,10 +339,17 @@
 			language_holder = new species_holder(src)
 
 /mob/living/carbon/human/set_species(datum/species/mrace, icon_update = TRUE, pref_load = FALSE, robotic = FALSE)
-	robotic ||= fbp
-	..()
+	robotic ||= HAS_TRAIT(src, TRAIT_USE_PROSTHETIC)
+	if(icon_update) // don't rebuild icon until we're done swapping everything
+		hold_icons()
+	try
+		..()
+	catch(var/exception/error)
+		if(icon_update)
+			release_icons()
+		throw error
 	if(icon_update)
-		update_hair()
+		release_icons()
 		update_mutations_overlay()// no lizard with human hulk overlay please.
 	AddComponent(/datum/component/bloodysoles/feet)
 
@@ -356,7 +364,8 @@
 //Do not use force_transfer_mutations for stuff like cloners without some precautions, otherwise some conditional mutations could break (timers, drill hat etc)
 	if(newfeatures)
 		dna.features = newfeatures
-		flavor_text = dna.features["flavor_text"] //Update the flavor_text to use new dna text
+		//Update the flavor_text to use new dna text
+		set_flavor_text(dna.features["flavor_text"], dna.features["portrait_url"], dna.features["portrait_source"])
 
 	if(mrace)
 		var/datum/species/newrace = new mrace.type
@@ -612,7 +621,7 @@
 	dna.remove_all_mutations()
 	dna.stability = 100
 	if(prob(max(70-instability,0)))
-		switch(rand(0,8)) //not complete and utter death
+		switch(rand(0,6)) //not complete and utter death
 			if(0)
 				monkeyize()
 			if(1)
@@ -638,9 +647,6 @@
 					O.Remove(src)
 					visible_message(span_danger("[src] vomits up their [O.name]!"), span_danger("You vomit up your [O.name]")) //no "vomit up your the heart"
 					O.forceMove(drop_location())
-			if(7 to 9)
-				ForceContractDisease(new/datum/disease/gastrolosis())
-				to_chat(src, span_notice("Oh, I actually feel quite alright!"))
 	else
 		switch(rand(0,5))
 			if(0)
@@ -659,7 +665,7 @@
 					else
 						gib()
 				else
-					set_species(/datum/species/dullahan)
+					set_species(/datum/species/human)
 			if(4)
 				visible_message(span_warning("[src]'s skin melts off!"), span_boldwarning("Your skin melts off!"))
 				spawn_gibs()

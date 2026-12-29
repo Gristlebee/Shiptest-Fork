@@ -34,7 +34,18 @@
 
 /obj/item/multitool/examine(mob/user)
 	. = ..()
-	. += span_notice("Its buffer [buffer ? "contains [buffer]." : "is empty."]")
+
+	if(!buffer)
+		. += span_notice("Its buffer is empty.")
+		return
+
+	var/buffer_text = "Its buffer contains [buffer]."
+
+	if(isweakref(buffer))
+		var/datum/weakref/buffer_ref = buffer
+		buffer_text = "Its buffer contains [buffer_ref.resolve()]."
+
+	. += buffer_text
 
 // Syndicate device disguised as a multitool; it will turn red when an AI camera is nearby.
 
@@ -147,7 +158,7 @@
 	name = "Toggle AI detector HUD"
 	check_flags = NONE
 
-/datum/action/item_action/toggle_multitool/Trigger()
+/datum/action/item_action/toggle_multitool/Trigger(trigger_flags)
 	if(!..())
 		return 0
 	if(target)

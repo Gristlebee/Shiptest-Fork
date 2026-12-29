@@ -1,0 +1,65 @@
+{
+	"faction": "/datum/faction/ngr",
+	"prefix": "NGRV",
+	"manufacturer": "Hardline Salvage and Mining",
+	"namelists": [
+		"GORLEX",
+		"NATURAL_AGGRESSIVE",
+		"BEASTS",
+		"WEAPONS"
+	],
+	"map_name": "Kali Andhi-class Destroyer",
+	"map_short_name": "Kali Andhi-class",
+	"description": "Named for a type of dust storm, the Kali Andhi was commissioned in the first few hard-scrabble years of the New Gorlex Republic when the nation was just starting to make itself known on the galactic stage, finally entering full-scale production in 504 FSC as a replacement to the dated Corporate War-era ships that the Second Battlegroup was reliant on for long-range patrol and reclamation missions. With its Gryke-class dropship and powerful thermo-electric generator plant, the Kali is more than suited to the long-endurance missions of the dated post-War conversions it replaced, and this endurance also lends it to escorting freight convoys to and from the Republic's few allies, while its detachment of Operatives is well-equipped for both planetary scouting operations and ship-to-ship combat.",
+	"tags": [
+		"RP Focus",
+		"Combat"
+	],
+	"map_path": "_maps/shuttles/ngr/ngr_kaliandhi.dmm",
+	"map_id": "gorlex_kaliandhi",
+	"token_icon_state": "ship_big_generic",
+	"limit": 1,
+	"starting_funds": 4000,
+	"job_slots": {
+		"Captain": {
+			"outfit": "/datum/outfit/job/syndicate/captain/ngr/stripped",
+			"officer": true,
+			"slots": 1
+		},
+		"Lieutenant": {
+			"outfit": "/datum/outfit/job/syndicate/hos/ngr/stripped",
+			"officer": true,
+			"slots": 1
+		},
+		"Ensign": {
+			"outfit": "/datum/outfit/job/syndicate/head_of_personnel/ngr/stripped",
+			"officer": true,
+			"slots": 1
+		},
+		"Shuttle Pilot": {
+			"outfit": "/datum/outfit/job/syndicate/security/ngr/pilot/skivvies",
+			"slots": 1
+		},
+		"Medical Doctor": {
+			"outfit": "/datum/outfit/job/syndicate/doctor/ngr/stripped",
+			"slots": 1
+		},
+		"Mechanic": {
+			"outfit": "/datum/outfit/job/syndicate/engineer/ngr/stripped",
+			"slots": 1
+		},
+		"Wrecker": {
+			"outfit": "/datum/outfit/job/syndicate/miner/ngr",
+			"slots":1
+		},
+		"Operative": {
+			"outfit": "/datum/outfit/job/syndicate/security/ngr",
+			"slots": 3
+		},
+		"Crewman": {
+			"outfit": "/datum/outfit/job/syndicate/assistant/ngr",
+			"slots": 2
+		}
+	},
+	"enabled": true
+}

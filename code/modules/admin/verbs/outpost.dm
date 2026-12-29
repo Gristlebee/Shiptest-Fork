@@ -1,21 +1,42 @@
 /client/proc/set_next_outpost()
 	set category = "Server"
-	set name = "Set Next Outpost"
+	set name = "Set Next Outpost System"
 
-	var/list/choices = subtypesof(/datum/overmap/outpost)
-	var/chosen = input("Select the outpost type to use next. Some outposts may not be intended for regular play!", "Select Outpost") as null|anything in choices
-	if(!chosen || !ispath(chosen, /datum/overmap/outpost))
+	var/list/choices = subtypesof(/datum/overmap_star_system/safezone)
+	var/chosen = input("Select the main system to use next round. Some systems may not be intended for regular play!", \
+		"Select Outpost" \
+	) as null|anything in choices
+	if(!chosen || !ispath(chosen, /datum/overmap_star_system/safezone))
 		return
 
-	message_admins("[key_name_admin(usr)] is changing the outpost to [chosen]")
 	log_admin("[key_name(usr)] is changing the outpost to [chosen]")
 
-	if(fexists(OUTPOST_OVERRIDE_FILEPATH))
-		fdel(OUTPOST_OVERRIDE_FILEPATH)
-	var/result = text2file("[chosen]", OUTPOST_OVERRIDE_FILEPATH)
+	if(fexists(SAFEZONE_OVERRIDE_FILEPATH))
+		fdel(SAFEZONE_OVERRIDE_FILEPATH)
+	var/result = text2file("[chosen]", SAFEZONE_OVERRIDE_FILEPATH)
 
 	if(result)
-		message_admins("[key_name_admin(usr)] has changed the outpost to [chosen]")
+		message_admins("[key_name_admin(usr)] has set next round's outposts to [chosen]")
+
+/client/proc/set_next_wilderness()
+	set category = "Server"
+	set name = "Set Next Wilderness System"
+
+	var/list/choices = subtypesof(/datum/overmap_star_system/wilderness)
+	var/chosen = input("Select the main system to use next round. Some systems may not be intended for regular play!", \
+		"Select Outpost" \
+	) as null|anything in choices
+	if(!chosen || !ispath(chosen, /datum/overmap_star_system/wilderness))
+		return
+
+	log_admin("[key_name(usr)] is changing the wilderness to [chosen]")
+
+	if(fexists(WILDERNESS_OVERRIDE_FILEPATH))
+		fdel(WILDERNESS_OVERRIDE_FILEPATH)
+	var/result = text2file("[chosen]", WILDERNESS_OVERRIDE_FILEPATH)
+
+	if(result)
+		message_admins("[key_name_admin(usr)] has set next round's wilderness to [chosen]")
 
 /client/proc/spawn_outpost()
 	set name = "Spawn Outpost"

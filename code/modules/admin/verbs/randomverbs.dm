@@ -183,15 +183,15 @@
 		if(MUTE_OOC)
 			mute_string = "OOC"
 			feedback_string = "OOC"
+		if(MUTE_LOOC)
+			mute_string = "LOOC"
+			feedback_string = "LOOC"
 		if(MUTE_PRAY)
 			mute_string = "pray"
 			feedback_string = "Pray"
 		if(MUTE_ADMINHELP)
 			mute_string = "adminhelp, admin PM and ASAY"
 			feedback_string = "Adminhelp"
-		if(MUTE_MENTORHELP)
-			mute_string = "mentorhelp"
-			feedback_string = "Mentorhelp"
 		if(MUTE_DEADCHAT)
 			mute_string = "deadchat and DSAY"
 			feedback_string = "Deadchat"
@@ -373,16 +373,13 @@
 
 	if(!istype(overmap_location)) // Sanity check
 		return
-	var/confirm = alert(src, "Do you want to create a distress signal for [overmap_location.name] [overmap_location.docked_to ? "docked to [overmap_location.docked_to]" : "at ([overmap_location.x], [overmap_location.y])"]?", "Distress Signal", "Yes", "No")
 
-	switch(confirm)
-		if("Yes")
-			var/distress_message = input(src, "Input any information you'd like attached with the distress signal.", "Distress Signal Message")
-			if(distress_message)
-				create_distress_beacon(overmap_location, distress_message)
-			else
-				create_distress_beacon(overmap_location)
-		if("No")
+	var/distress_message = input(src, "Input any information you'd like attached with the distress signal.", "Distress Signal Message")
+	if(tgui_alert(src,"Do you want to create a distress signal for [overmap_location.name] [overmap_location.docked_to ? "docked to [overmap_location.docked_to]" : "at ([overmap_location.x], [overmap_location.y])"]?","Distress Signal",list("Yes","No")) == "Yes")
+		if(distress_message)
+			create_distress_beacon(overmap_location, distress_message)
+		else
+			create_distress_beacon(overmap_location)
 			return
 
 /client/proc/cmd_admin_distress_signal_here()
@@ -404,17 +401,12 @@
 	if(!overmap_location && !istype(overmap_location))
 		return
 
-	var/confirm = alert(src, "Do you want to create a distress signal for [overmap_location.name] [overmap_location.docked_to ? "docked to [overmap_location.docked_to]" : "at ([overmap_location.x], [overmap_location.y])"]?", "Distress Signal", "Yes", "No")
-
-	switch(confirm)
-		if("Yes")
-			var/distress_message = input(src, "Input any information you'd like attached with the distress signal.", "Distress Signal Message")
-			if(distress_message)
-				create_distress_beacon(overmap_location, distress_message)
-			else
-				create_distress_beacon(overmap_location)
-		if("No")
-			return
+	var/distress_message = input(src, "Input any information you'd like attached with the distress signal.", "Distress Signal Message")
+	if(tgui_alert(src,"Do you want to create a distress signal for [overmap_location.name] [overmap_location.docked_to ? "docked to [overmap_location.docked_to]" : "at ([overmap_location.x], [overmap_location.y])"]?","Distress Signal",list("Yes","No"),0) == "Yes")
+		if(distress_message)
+			create_distress_beacon(overmap_location, distress_message)
+		else
+			create_distress_beacon(overmap_location)
 
 /client/proc/cmd_admin_delete(atom/A as obj|mob|turf in world)
 	set category = "Debug"
@@ -821,22 +813,6 @@
 	log_admin("[key_name(usr)] sent \"[input]\" as the Tip of the Round.")
 	BLACKBOX_LOG_ADMIN_VERB("Show Tip")
 
-/client/proc/modify_goals()
-	set category = "Debug"
-	set name = "Modify goals"
-
-	if(!check_rights(R_ADMIN))
-		return
-
-	holder.modify_goals()
-
-/datum/admins/proc/modify_goals()
-	var/dat = ""
-	for(var/datum/station_goal/S in SSticker.mode.station_goals)
-		dat += "[S.name] - <a href='byond://?src=[REF(S)];[HrefToken()];announce=1'>Announce</a> | <a href='byond://?src=[REF(S)];[HrefToken()];remove=1'>Remove</a><br>"
-	dat += "<br><a href='byond://?src=[REF(src)];[HrefToken()];add_station_goal=1'>Add New Goal</a>"
-	usr << browse(dat, "window=goals;size=400x400")
-
 /proc/immerse_player(mob/living/carbon/target, toggle=TRUE, remove=FALSE)
 	var/list/immersion_components = list(/datum/component/manual_breathing, /datum/component/manual_blinking)
 
@@ -938,6 +914,42 @@
 	else
 		message_admins("Click here to jump to the overmap token: [ADMIN_JMP(encounter.token)]")
 	BLACKBOX_LOG_ADMIN_VERB("Spawn Planet/Ruin")
+
+/client/proc/spawn_overmap_json()
+	set name = "Spawn Overmap with JSON"
+	set category = "Event.Spawning"
+	if(!check_rights(R_ADMIN) || !check_rights(R_SPAWN))
+		return
+
+	var/json_file = input(usr, "Choose a star system to load", "Upload Map Template") as null|file
+	if(!json_file)
+		return
+
+	var/list/file_data = json_decode(file2text(json_file))
+	var/list/system_data = file_data["system_info"]
+
+
+	var/datum/overmap_star_system/nova = new /datum/overmap_star_system(FALSE)
+
+	if(!nova)
+		message_admins("Failed to generate Star System!")
+		return
+
+	// set generator to json
+	nova.generator_type = OVERMAP_GENERATOR_JSON
+	nova.json = json_file
+
+	var/system_name = "Untitled"
+	if(system_data["name"])
+		system_name = system_data["name"]
+
+	message_admins("Generating Star System [system_name], this may take some time!")
+	if(nova)
+		nova.setup_system()
+		nova = SSovermap.spawn_new_star_system(nova)
+
+	message_admins(span_big("Overmap [nova.name] successfully generated!"))
+	BLACKBOX_LOG_ADMIN_VERB("Spawn Overmap")
 
 /client/proc/spawn_overmap()
 	set name = "Spawn Overmap"
@@ -1096,6 +1108,7 @@
 		ADMIN_PUNISHMENT_CRACK,
 		ADMIN_PUNISHMENT_BLEED,
 		ADMIN_PUNISHMENT_PERFORATE,
+		ADMIN_PUNISHMENT_LOTTO_CURSE,
 	)
 
 	var/punishment = input("Choose a punishment", "mods kill this guy") as null|anything in sortList(punishment_list)
@@ -1172,8 +1185,14 @@
 				squish_part = C.bodyparts[zone]
 				if(!squish_part)
 					continue
-				var/type_wound = pick(list(/datum/wound/blunt/severe, /datum/wound/blunt/severe, /datum/wound/blunt/moderate))
-				squish_part.force_wound_upwards(type_wound, smited=TRUE)
+				var/severity = pick(list(
+					WOUND_SEVERITY_MODERATE,
+					WOUND_SEVERITY_SEVERE,
+					WOUND_SEVERITY_SEVERE,
+					WOUND_SEVERITY_CRITICAL,
+					WOUND_SEVERITY_CRITICAL,
+				))
+				C.cause_wound_of_type_and_severity(WOUND_BLUNT, squish_part, severity)
 
 		if(ADMIN_PUNISHMENT_BLEED)
 			if(!iscarbon(target))
@@ -1185,12 +1204,14 @@
 				slice_part = C.bodyparts[zone]
 				if(!slice_part)
 					continue
-				var/type_wound = pick(list(/datum/wound/slash/critical, /datum/wound/slash/moderate))
+				var/type_wound = pick(list(/datum/wound/slash/flesh/critical, /datum/wound/slash/flesh/moderate))
 				slice_part.force_wound_upwards(type_wound, smited=TRUE)
-				type_wound = pick(list(/datum/wound/slash/critical, /datum/wound/slash/moderate))
+				type_wound = pick(list(/datum/wound/slash/flesh/critical, /datum/wound/slash/flesh/moderate))
 				slice_part.force_wound_upwards(type_wound, smited=TRUE)
-				type_wound = pick(list(/datum/wound/slash/critical, /datum/wound/slash/moderate))
+				type_wound = pick(list(/datum/wound/slash/flesh/critical, /datum/wound/slash/flesh/moderate))
 				slice_part.force_wound_upwards(type_wound, smited=TRUE)
+		if(ADMIN_PUNISHMENT_LOTTO_CURSE)
+			ADD_TRAIT(target, TRAIT_LOTTO_CURSE, "adminabuse")
 
 		if(ADMIN_PUNISHMENT_PERFORATE)
 			if(!iscarbon(target))
@@ -1402,3 +1423,57 @@
 	else
 		qdel(I)
 		return FALSE
+
+/client/proc/set_all_planetlights()
+	set name = "Set Planetary Lighting on All Planets"
+	set category = "Event.Spawning"
+	if(!check_rights(R_ADMIN) || !check_rights(R_SPAWN))
+		return
+
+	if(tgui_alert(usr, "This will change the lights on all loaded planets, including ones with no players on them. Continue?", "Set Planetary Lighting", list("Yes", "No"), 20 SECONDS) != "Yes")
+		return
+
+	var/datum/overmap_star_system/selected_system
+	var/list/choices = LAZYCOPY(SSovermap.tracked_star_systems)
+	LAZYADD(choices, "All Overmaps")
+	var/chosen = "All Overmaps"
+	if(length(SSovermap.tracked_star_systems) > 1)
+		chosen = tgui_input_list(usr, "Which star system's planets should change?", "Set Planetary Lighting", choices)
+	if(isnull(chosen))
+		return
+	if(chosen != "All Overmaps")
+		selected_system = chosen
+
+	var/new_light_range = input(usr, "Enter light range", "Set Planetary Lighting", 2) as num|null
+	if(isnull(new_light_range))
+		return
+	var/new_light_power = input(usr, "Enter light power", "Set Planetary Lighting", 0.8) as num|null
+	if(isnull(new_light_power))
+		return
+	var/new_light_color = input(usr, "Enter hex color:", "Set Planetary Lighting", COLOR_WHITE) as color|null
+	if(isnull(new_light_color))
+		return
+
+	var/override_new = tgui_alert(usr, "Should all NEWLY generated planets have their lighting overidden by the selection?", "Set Planetary Lighting", list("Yes", "No"))
+	if(!override_new)
+		return
+	if(override_new == "Yes")
+		if(selected_system)
+			selected_system.dynamic_light_color_override = new_light_color
+			selected_system.dynamic_light_power_override = new_light_power
+			selected_system.dynamic_light_range_override = new_light_range
+		else
+			GLOB.override_new_planet_lighting_color = new_light_color
+			GLOB.override_new_planet_lighting_power = new_light_power
+			GLOB.override_new_planet_lighting_range = new_light_range
+
+	for(var/datum/overmap/dynamic/found_planet as anything in SSovermap.dynamic_encounters)
+		if(selected_system && found_planet.current_overmap != selected_system)
+			continue
+		found_planet.update_planet_lighting(new_light_range, new_light_power, new_light_color, found_planet.rolled_time_of_day ? /datum/time_of_day/anomalous : null)
+		CHECK_TICK
+
+	var/where = selected_system ? "all planets in [selected_system.name]" : "all planets in the round"
+	message_admins("[key_name_admin(usr)] set the lighting of [where] to range [new_light_range], power [new_light_power], colour [new_light_color].")
+	log_admin("[key_name(usr)] set the lighting of [where] to range [new_light_range], power [new_light_power], colour [new_light_color].")
+	BLACKBOX_LOG_ADMIN_VERB("Set Planetary Lighting on All Planets")

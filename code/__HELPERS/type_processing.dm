@@ -17,6 +17,7 @@
 			/obj/machinery/portable_atmospherics = "PORT_ATMOS",
 			/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack = "MECHA_MISSILE_RACK",
 			/obj/item/mecha_parts/mecha_equipment = "MECHA_EQUIP",
+			/obj/item/gun = "GUN",
 			/obj/item/organ = "ORGAN",
 			/obj/item = "ITEM",
 			/obj/machinery = "MACHINERY",
@@ -26,6 +27,12 @@
 			/turf/open = "OPEN",
 			/turf/closed = "CLOSED",
 			/turf = "T",
+			/mob/living/basic/human/ramzi = "RAMZI",
+			/mob/living/basic/human/frontier = "FRONTIERSMAN",
+			/mob/living/basic/human/warra = "WARRA",
+			/mob/living/basic/human/hermit = "HERMIT",
+			/mob/living/basic/human = "BASIC_HUMAN",
+			/mob/living/basic = "BASIC",
 			/mob/living/carbon = "CARBON",
 			/mob/living/simple_animal = "SIMPLE",
 			/mob/living = "LIVING",
@@ -58,3 +65,6 @@
 		if(findtext("[key]", filter) || findtext("[value]", filter))
 			matches[key] = value
 	return matches
+
+/proc/return_typenames(type)
+	return splittext("[type]", "/")

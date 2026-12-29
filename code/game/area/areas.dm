@@ -29,11 +29,6 @@
 	/// If a room is too big it doesn't have beauty.
 	var/beauty_threshold = 150
 
-	/// For space, the asteroid, lavaland, etc. Used with blueprints to determine if we are adding a new area (vs editing a station room)
-	var/outdoors = FALSE
-	///Do we allow weather?
-	var/allow_weather = FALSE
-
 	/// Size of the area in open turfs, only calculated for indoors areas.
 	var/areasize = 0
 
@@ -85,8 +80,12 @@
 	/// The current weather active in this area
 	var/datum/weather/active_weather
 
-	/// Whether area is underground, important for weathers which shouldn't affect caves etc.
-	var/underground = FALSE
+	/// Used with blueprints to determine if we are adding a new area (vs editing a station room). Should probably be renamed 'allow_area_creation'
+	var/outdoors = FALSE
+	/// Do we allow weather in this area?
+	var/allow_weather = FALSE
+	/// Whether area is underground, used for weathers which shouldn't or should affect caves.
+	var/allow_underground_specific_weather = FALSE
 
 
 /**
@@ -147,28 +146,27 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	if(!ambientsounds)
 		ambientsounds = GLOB.ambience_assoc[ambience_index]
 
-	if(dynamic_lighting == DYNAMIC_LIGHTING_IFSTARLIGHT)
-		dynamic_lighting = CONFIG_GET(flag/starlight) ? DYNAMIC_LIGHTING_ENABLED : DYNAMIC_LIGHTING_DISABLED
+	if(static_lighting_if_starlight && !CONFIG_GET(flag/starlight))
+		static_lighting = FALSE
+		base_lighting_alpha = 255
 
-	if(!requires_power)
+	if(requires_power)
+		luminosity = 0
+	else
 		power_light = TRUE
 		power_equip = TRUE
 		power_environ = TRUE
 
-		if(dynamic_lighting == DYNAMIC_LIGHTING_FORCED)
-			dynamic_lighting = DYNAMIC_LIGHTING_ENABLED
-		else
-			dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
-			luminosity = TRUE
+		if(static_lighting)
+			luminosity = 0
 
 	. = ..()
 
 	blend_mode = BLEND_MULTIPLY // Putting this in the constructor so that it stops the icons being screwed up in the map editor.
 
-	if(!IS_DYNAMIC_LIGHTING(src))
-		add_overlay(/obj/effect/fullbright)
-
 	reg_in_areas_in_z()
+
+	update_base_lighting()
 
 	return INITIALIZE_HINT_LATELOAD
 
@@ -397,24 +395,13 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 		ModifyFiredoors(FALSE)
 
 /**
- * Close and lock a door passed into this proc
- *
- * Does this need to exist on area? probably not
- */
-/area/proc/close_and_lock_door(obj/machinery/door/DOOR)
-	set waitfor = FALSE
-	DOOR.close()
-	if(DOOR.density)
-		DOOR.lock()
-
-/**
  * Raise a burglar alert for this area
  *
  * Close and locks all doors in the area and alerts silicon mobs of a break in
  *
  * Alarm auto resets after 600 ticks
  */
-/area/proc/burglaralert(obj/trigger)
+/area/proc/burglaralert(obj/trigger, tag)
 	if(always_unpowered) //no burglar alarms in space/asteroid
 		return
 
@@ -422,7 +409,19 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	set_fire_alarm_effect()
 	//Lockdown airlocks
 	for(var/obj/machinery/door/DOOR in src)
-		close_and_lock_door(DOOR)
+		if(tag)
+			var/id
+			if(istype(DOOR, /obj/machinery/door/poddoor))
+				var/obj/machinery/door/poddoor/shutterDOOR = DOOR
+				id = shutterDOOR.id
+			if(istype(DOOR, /obj/machinery/door/airlock))
+				var/obj/machinery/door/airlock/airlockDOOR = DOOR
+				id = airlockDOOR.id_tag
+			if(id == tag)
+				INVOKE_ASYNC(DOOR, TYPE_PROC_REF(/obj/machinery/door, open_and_lock))
+				continue
+
+		INVOKE_ASYNC(DOOR, TYPE_PROC_REF(/obj/machinery/door, close_and_lock))
 
 	for(var/obj/structure/hazard/hazards in src)
 		hazards.alarm()

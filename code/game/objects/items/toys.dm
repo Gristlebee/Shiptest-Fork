@@ -9,7 +9,7 @@
  *		Snap pops
  *		AI core prizes
  *		Toy codex gigas
- * 		Skeleton toys
+ *		Skeleton toys
  *		Cards
  *		Toy nuke
  *		Fake meteor
@@ -17,7 +17,7 @@
  *		Toy big red button
  *		Beach ball
  *		Toy xeno
- *      Kitty toys!
+ *		Kitty toys!
  *		Snowballs
  *		Clockwork Watches
  *		Toy Daggers
@@ -148,7 +148,7 @@
 
 /obj/item/toy/balloon/syndicate
 	name = "syndicate balloon"
-	desc = "There is a tag on the back that reads \"FUK NT!11!\"."
+	desc = "There is a tag on the back that reads \"FUK MW!11!\"."
 	icon_state = "syndballoon"
 	item_state = "syndballoon"
 	random_color = FALSE
@@ -180,7 +180,7 @@
 	icon_state = "singularity_s1"
 
 /*
- * Toy gun: Why isnt this an /obj/item/gun?
+ * Toy gun: Why isnt this an /obj/item/gun? // GOD I FUCKING WONDER
  */
 /obj/item/toy/gun
 	name = "cap gun"
@@ -391,7 +391,7 @@
  */
 /obj/item/melee/duelenergy/saber/toy
 	name = "double-bladed toy sword"
-	desc = "A cheap, plastic replica of TWO energy swords.  Double the fun!"
+	desc = "A cheap, plastic replica of TWO energy swords. Double the fun!"
 	force = 0
 	throwforce = 0
 	throw_speed = 3
@@ -571,7 +571,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 50
 	var/parentdeck = null
-	var/deckstyle = "nanotrasen"
+	var/deckstyle = "warra"
 	var/card_hitsound = null
 	var/card_force = 0
 	var/card_throwforce = 0
@@ -588,8 +588,8 @@
 	name = "deck of cards"
 	desc = "A deck of space-grade playing cards."
 	icon = 'icons/obj/toy.dmi'
-	deckstyle = "nanotrasen"
-	icon_state = "deck_nanotrasen_full"
+	deckstyle = "warra"
+	icon_state = "deck_warra_full"
 	w_class = WEIGHT_CLASS_SMALL
 	var/cooldown = 0
 	var/list/cards = list()
@@ -803,7 +803,7 @@
 	name = "card"
 	desc = "A playing card used to play card games like poker."
 	icon = 'icons/obj/toy.dmi'
-	icon_state = "singlecard_down_nanotrasen"
+	icon_state = "singlecard_down_warra"
 	w_class = WEIGHT_CLASS_TINY
 	var/cardname = null
 	var/flipped = 0
@@ -1017,7 +1017,7 @@
 	desc = "A compact ball of snow. Good for throwing at people."
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "snowball"
-	throwforce = 1 //pelt your enemies to death with lumps of snow
+	w_class = WEIGHT_CLASS_SMALL
 	var/stam_dam = 8
 
 /obj/item/toy/snowball/afterattack(atom/target as mob|obj|turf|area, mob/user)
@@ -1379,6 +1379,7 @@
 	desc = "May you always have a shell in your pocket and sand in your shoes. Whatever that's supposed to mean."
 	icon = 'icons/misc/beach.dmi'
 	icon_state = "shell1"
+	w_class = WEIGHT_CLASS_SMALL
 	var/static/list/possible_colors = list("" =  2, COLOR_PURPLE_GRAY = 1, COLOR_OLIVE = 1, COLOR_PALE_BLUE_GRAY = 1, COLOR_RED_GRAY = 1)
 
 /obj/item/toy/seashell/Initialize()
@@ -1411,9 +1412,24 @@
 	desc = "A Mr. Monstrous brand toy made to imitate a human brain in smell and texture."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "brain-old"
+	w_class = WEIGHT_CLASS_SMALL
 	var/cooldown = 0
 
 /obj/item/toy/braintoy/attack_self(mob/user)
 	if(cooldown <= world.time)
 		cooldown = (world.time + 10)
 		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), src, 'sound/effects/blobattack.ogg', 50, FALSE), 0.5 SECONDS)
+
+/obj/item/toy/stressball
+	name = "stress ball"
+	desc = "A bright green stress ball. Filled with a special compound that glows when you squeeze it, how fun!"
+	icon = 'icons/obj/nuke_tools.dmi'
+	icon_state = "plutonium_core"
+	w_class = WEIGHT_CLASS_SMALL
+	var/cooldown = 0
+
+/obj/item/toy/stressball/attack_self(mob/user)
+	if(cooldown <= world.time)
+		cooldown = (world.time + 10)
+		to_chat(user, span_notice("You give the stress ball a firm squeeze."))
+		flick("plutonium_core_pulse", src)

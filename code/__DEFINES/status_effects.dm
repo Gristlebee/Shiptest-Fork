@@ -55,6 +55,12 @@
 
 #define STATUS_EFFECT_DETERMINED /datum/status_effect/determined //currently in a combat high from being seriously wounded
 
+//currently using a cloaking device of some kind
+#define STATUS_EFFECT_CLOAKED /datum/status_effect/concealed/cloaked
+
+//Using a static-derieved cloak of some variety.
+#define STATUS_EFFECT_STATIC_CLOAK /datum/status_effect/concealed/cloaked/static_cloak
+
 /////////////
 // DEBUFFS //
 /////////////
@@ -151,6 +157,8 @@
 #define STATUS_EFFECT_OFFERING /datum/status_effect/offering // you are offering up an item to people
 
 #define STATUS_EFFECT_SURRENDER /datum/status_effect/surrender // gives an alert to quickly surrender
+
+#define STATUS_EFFECT_BREAKFAST /datum/status_effect/breakfast // you recently woke up and are eligible for the breakfast moodlet
 /////////////
 //  SLIME  //
 /////////////

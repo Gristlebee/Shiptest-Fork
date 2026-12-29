@@ -9,6 +9,7 @@
 	integrity_failure = 0.25
 	obj_flags = parent_type::obj_flags | ELEVATED_SURFACE
 	armor = list("melee" = 20, "bullet" = 10, "laser" = 10, "energy" = 0, "bomb" = 10, "bio" = 0, "rad" = 0, "fire" = 70, "acid" = 60)
+	anchored = TRUE
 
 	var/icon_door = null
 	var/icon_door_override = FALSE //override to have open overlay use icon different to its base's
@@ -123,6 +124,11 @@
 	. = ..()
 	if(wall_mounted)
 		return TRUE
+
+/obj/structure/closet/CanAStarPass(obj/item/card/id/ID, to_dir, atom/movable/requester)
+	if(ai_can_open_closet(requester, src))
+		return TRUE
+	return ..()
 
 /obj/structure/closet/proc/can_open(mob/living/user, force = FALSE)
 	if(force)
@@ -279,7 +285,7 @@
 	return TRUE
 
 /obj/structure/closet/welder_act(mob/living/user, obj/item/tool, modifiers)
-	if(user.a_intent == INTENT_HARM && !LAZYACCESS(modifiers, RIGHT_CLICK))
+	if(user.a_intent == INTENT_HARM)
 		return FALSE
 	if(!tool.tool_start_check(user, amount=0))
 		return FALSE
@@ -310,7 +316,7 @@
 	return FALSE
 
 /obj/structure/closet/wirecutter_act(mob/living/user, obj/item/tool, modifiers)
-	if(user.a_intent != INTENT_HELP && !LAZYACCESS(modifiers, RIGHT_CLICK))
+	if(user.a_intent == INTENT_HARM)
 		return FALSE
 	if(tool.tool_behaviour != cutting_tool)
 		return FALSE
@@ -320,7 +326,7 @@
 	return TRUE
 
 /obj/structure/closet/wrench_act(mob/living/user, obj/item/tool, modifiers)
-	if(user.a_intent != INTENT_HELP && !LAZYACCESS(modifiers, RIGHT_CLICK))
+	if(user.a_intent == INTENT_HARM)
 		return FALSE
 	if(!anchorable)
 		return FALSE
@@ -333,9 +339,12 @@
 		span_italics("You hear a ratchet."))
 	return TRUE
 
-/obj/structure/closet/tool_act(mob/living/user, obj/item/I, tool_type)
+/obj/structure/closet/tool_act(mob/living/user, obj/item/tool, tool_type, params)
 	if(user in src)
 		return FALSE
+	var/list/modifiers = params2list(params)
+	if(opened && !LAZYACCESS(modifiers, RIGHT_CLICK) && user.transferItemToLoc(tool, drop_location()))
+		return TRUE
 	return ..()
 
 /obj/structure/closet/deconstruct_act(mob/living/user, obj/item/tool)
@@ -362,7 +371,7 @@
 /obj/structure/closet/MouseDrop_T(atom/movable/O, mob/living/user)
 	if(!istype(O) || O.anchored || istype(O, /atom/movable/screen))
 		return
-	if(!istype(user) || user.incapacitated() || user.body_position == LYING_DOWN)
+	if(!istype(user) || user.is_incapacitated() || user.body_position == LYING_DOWN)
 		return
 	if(!Adjacent(user) || !user.Adjacent(O))
 		return
@@ -549,15 +558,16 @@
 			if(!locked)
 				open()
 
-/obj/structure/closet/contents_explosion(severity, target)
+/obj/structure/closet/contents_explosion(severity, target,light_dam = EX_LIGHT_BASE_DAM, light_item_dam = EX_LIGHT_BASE_ITEM_DAM, heavy_dam = EX_HEAVY_BASE_DAM, heavy_item_dam = EX_HEAVY_BASE_ITEM_DAM)
 	for(var/atom/A in contents)
+		var/list/to_explode = list(A,light_dam,light_item_dam,heavy_dam,heavy_item_dam)
 		switch(severity)
 			if(EXPLODE_DEVASTATE)
-				SSexplosions.highobj += A
+				SSexplosions.highobj += list(to_explode)
 			if(EXPLODE_HEAVY)
-				SSexplosions.medobj += A
+				SSexplosions.medobj += list(to_explode)
 			if(EXPLODE_LIGHT)
-				SSexplosions.lowobj += A
+				SSexplosions.lowobj += list(to_explode)
 
 /obj/structure/closet/singularity_act()
 	dump_contents()

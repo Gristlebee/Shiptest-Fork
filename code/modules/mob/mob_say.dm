@@ -45,6 +45,18 @@
 
 	QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(src, TYPE_PROC_REF(/mob, emote), "me", 1, message, TRUE), SSspeech_controller)
 
+/mob/verb/subtle_verb(message as text)
+	set name = "Subtle"
+	set category = "IC"
+
+	if(typing_indicator)
+		set_typing_indicator(FALSE)
+	if(GLOB.say_disabled)	//This is here to try to identify lag problems
+		to_chat(usr, "<span class='danger'>Speech is currently admin-disabled.</span>")
+		return
+
+	QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(src, TYPE_PROC_REF(/mob, emote), "subtle", 1, message, TRUE), SSspeech_controller)
+
 ///Speak as a dead person (ghost etc)
 /mob/proc/say_dead(message)
 	var/name = real_name
@@ -52,6 +64,10 @@
 
 	if(GLOB.say_disabled)	//This is here to try to identify lag problems
 		to_chat(usr, span_danger("Speech is currently admin-disabled."))
+		return
+
+	if(!GLOB.deadchat_allowed && !client.holder)
+		to_chat(usr, span_danger("Deadchat is currently muted."))
 		return
 
 	var/jb = is_banned_from(ckey, "Deadchat")
@@ -161,9 +177,9 @@
 		else if(key == ";" && !mods[MODE_HEADSET])
 			mods[MODE_HEADSET] = TRUE
 		else if((key in GLOB.department_radio_prefixes) && length(message) > length(key) + 1 && !mods[RADIO_EXTENSION])
-			mods[RADIO_KEY] = lowertext(message[1 + length(key)])
+			mods[RADIO_KEY] = trimtext(lowertext(message[1 + length(key)] + message[2 + length(key)])) // Allows for two character radio keys
 			mods[RADIO_EXTENSION] = GLOB.department_radio_keys[mods[RADIO_KEY]]
-			chop_to = length(key) + 2
+			chop_to = length(mods[RADIO_KEY]) + 2
 		else if(key == "," && !mods[LANGUAGE_EXTENSION])
 			for(var/ld in GLOB.all_languages)
 				var/datum/language/LD = ld

@@ -22,6 +22,9 @@ Featuring:
 /mob/living/simple_animal/hostile/human/ramzi/mecha_pilot
 	name = "Ramzi Clique Exowarrior"
 	desc = "A highly-trained pilot of the Clique, specialized in Exosuit operations."
+	icon_state = "syndicate"
+	icon_living = "syndicate"
+	faction = list(FACTION_RAMZI)
 	wanted_objects = list()
 	search_objects = 0
 	mob_biotypes = MOB_ORGANIC|MOB_HUMANOID
@@ -46,20 +49,20 @@ Featuring:
 	. = ..()
 	wanted_objects = typecacheof(/obj/mecha/combat, TRUE)
 
-/mob/living/simple_animal/hostile/human/ramzi/mecha_pilot/nanotrasen //nanotrasen are syndies! no it's just a weird path.
-	name = "\improper Nanotrasen Mecha Pilot"
+/mob/living/simple_animal/hostile/human/ramzi/mecha_pilot/warra //makosso-warra are syndies! no it's just a weird path.
+	name = "\improper Makosso-Warra Mecha Pilot"
 	desc = "Death to the Syndicate. This variant comes in MECHA DEATH flavour."
-	icon_living = "nanotrasen"
-	icon_state = "nanotrasen"
-	faction = list("nanotrasen")
+	icon_living = "warra"
+	icon_state = "warra"
+	faction = list("warra")
 	spawn_mecha_type = /obj/mecha/combat/marauder/loaded
 
-/mob/living/simple_animal/hostile/human/ramzi/mecha_pilot/no_mech/nanotrasen
-	name = "\improper Nanotrasen Mecha Pilot"
+/mob/living/simple_animal/hostile/human/ramzi/mecha_pilot/no_mech/warra
+	name = "\improper Makosso-Warra Mecha Pilot"
 	desc = "Death to the Syndicate. This variant comes in MECHA DEATH flavour."
-	icon_living = "nanotrasen"
-	icon_state = "nanotrasen"
-	faction = list("nanotrasen")
+	icon_living = "warra"
+	icon_state = "warra"
+	faction = list("warra")
 
 /mob/living/simple_animal/hostile/human/ramzi/mecha_pilot/Initialize()
 	. = ..()
@@ -113,7 +116,7 @@ Featuring:
 	ranged = 0
 	minimum_distance = 1
 
-	walk(M,0)//end any lingering movement loops, to prevent the haunted mecha bug
+	GLOB.move_manager.stop_looping(src)//end any lingering movement loops, to prevent the haunted mecha bug
 
 //Checks if a mecha is valid for theft
 /mob/living/simple_animal/hostile/human/ramzi/mecha_pilot/proc/is_valid_mecha(obj/mecha/M)
@@ -289,6 +292,6 @@ Featuring:
 
 /mob/living/simple_animal/hostile/human/ramzi/mecha_pilot/Goto(target, delay, minimum_distance)
 	if(mecha)
-		walk_to(mecha, target, minimum_distance, mecha.step_in)
+		GLOB.move_manager.move_to(mecha, target, minimum_distance, mecha.step_in)
 	else
 		..()

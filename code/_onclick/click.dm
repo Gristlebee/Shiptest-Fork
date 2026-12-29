@@ -103,16 +103,28 @@
 		CtrlClickOn(A)
 		return
 
-	if(incapacitated(ignore_restraints = TRUE))
+	if(typing_indicator)
+		set_typing_indicator(FALSE)
+
+	if(is_incapacitated(ignore_restraints = TRUE))
 		return
 
-	face_atom(A)
+	if(A != src)
+		face_atom(A)
+
+	var/obj/item/gun/held_gun = get_active_held_item()
+	if(istype(held_gun) && held_gun.try_buffer_click(src, A, params, modifiers))
+		return
 
 	if(next_move > world.time) // in the year 2000...
 		return
 
 	if(!LAZYACCESS(modifiers, "catcher") && A.IsObscured())
 		return
+
+	if(ismecha(loc))
+		var/obj/mecha/M = loc
+		return M.click_action(A, src, params)
 
 	if(HAS_TRAIT(src, TRAIT_HANDS_BLOCKED))
 		changeNext_move(CLICK_CD_HANDCUFFED)   //Doing shit in cuffs shall be vey slow
@@ -160,26 +172,11 @@
 			if(ismob(A))
 				changeNext_move(CLICK_CD_MELEE)
 			UnarmedAttack(A,1,modifiers)
-	else
-		var/proximity = A.Adjacent(src)
-		if(W)
-			if(LAZYACCESS(modifiers, RIGHT_CLICK))
-				var/after_attack_secondary_result = W.afterattack_secondary(A, src, FALSE, params)
-
-				if(after_attack_secondary_result == SECONDARY_ATTACK_CALL_NORMAL)
-					if(!proximity || !A.attackby(W, src, params))
-						W.afterattack(A, src, proximity, params)
-						RangedAttack(A, params)
-			else
-				W.afterattack(A,src,0,params)
-				if(!proximity || !A.attackby(W, src, params))
-					W.afterattack(A, src, proximity, params)
-					RangedAttack(A, params)
-		else
-			if(LAZYACCESS(modifiers, RIGHT_CLICK))
-				ranged_secondary_attack(A, modifiers)
-			else
-				RangedAttack(A,modifiers)
+	else if(W) //Handle clicking on something out of reach
+		if(!(LAZYACCESS(modifiers, RIGHT_CLICK) && W.afterattack_secondary(A, src, FALSE, params) != SECONDARY_ATTACK_CALL_NORMAL))
+			W.afterattack(A, src, FALSE, params)
+	else if(!(LAZYACCESS(modifiers, RIGHT_CLICK) && ranged_secondary_attack(A, modifiers) != SECONDARY_ATTACK_CALL_NORMAL))
+		RangedAttack(A, modifiers)
 
 /// Is the atom obscured by a PREVENT_CLICK_UNDER_1 object above it
 /atom/proc/IsObscured()
@@ -200,10 +197,6 @@
 			return TRUE
 	return FALSE
 
-/**
- * A backwards depth-limited breadth-first-search to see if the target is
- * logically "in" anything adjacent to us.
- */
 /**
  * A backwards depth-limited breadth-first-search to see if the target is
  * logically "in" anything adjacent to us.
@@ -314,7 +307,15 @@
  * Useful for mobs that have their abilities mapped to right click.
  */
 /mob/proc/ranged_secondary_attack(atom/target, modifiers)
+	var/signal_result = SEND_SIGNAL(src, COMSIG_MOB_ATTACK_RANGED_SECONDARY, target, modifiers)
 
+	if(signal_result & COMPONENT_SECONDARY_CANCEL_ATTACK_CHAIN)
+		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
+
+	if(signal_result & COMPONENT_SECONDARY_CONTINUE_ATTACK_CHAIN)
+		return SECONDARY_ATTACK_CONTINUE_CHAIN
+
+	return SECONDARY_ATTACK_CALL_NORMAL
 
 /**
  * Middle click
@@ -356,7 +357,7 @@
 		ML.pulled(src)
 
 /mob/living/carbon/human/CtrlClick(mob/user)
-	if(ishuman(user) && Adjacent(user) && !user.incapacitated())
+	if(ishuman(user) && Adjacent(user) && !user.is_incapacitated())
 		if(world.time < user.next_move)
 			return FALSE
 		var/mob/living/carbon/human/H = user
@@ -458,6 +459,9 @@
 			modifiers["catcher"] = TRUE
 			click_turf.Click(click_turf, control, list2params(modifiers))
 	. = 1
+
+/atom/movable/screen/click_catcher/MouseMove(location, control, params)
+	return
 
 /// MouseWheelOn
 /mob/proc/MouseWheelOn(atom/A, delta_x, delta_y, params)

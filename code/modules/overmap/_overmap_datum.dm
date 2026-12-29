@@ -13,6 +13,8 @@
 	var/name
 	///A quick description of the event. Should fit into a quick tgui hoverover tip.
 	var/desc
+	///The class of this object, used in place of its name when cloaked or obscured.
+	var/ship_class = "Object"
 	///Extra info that would fit into a sidebar or an extra pane such as. Should fit into a quick tgui hoverover tip.
 	var/extra_info
 	///the color of the event if it isn't overridden by the overmap
@@ -21,6 +23,9 @@
 	var/token_icon_state = "signal_none"
 	/// The character that represents this overmap datum on the overmap in the admin ASCII mode.
 	var/char_rep
+
+	/// the layer override of the token
+	var/layer = 3
 
 	/// The x position of this datum on the overmap. Use [/datum/overmap/proc/move] to change this.
 	VAR_FINAL/x
@@ -55,6 +60,9 @@
 	///How much % of a radio message we scramble of radios nearby/on top of us before sending. Will only scramble 1/5th this value if the radio is an adjacent tile, not 100%. Meant for hazards
 	var/interference_power
 
+	/// The amount of tiles we can see on the overmap. Useless on non-ships
+	var/sensor_range = 4
+
 	/// The current docking ticket of this object, if any
 	var/datum/docking_ticket/current_docking_ticket
 
@@ -65,6 +73,7 @@
 
 /datum/overmap/New(position, datum/overmap_star_system/system_spawned_in, ...)
 	SHOULD_NOT_OVERRIDE(TRUE) // Use [/datum/overmap/proc/Initialize] instead.
+	RegisterSignal(SSdcs, COMSIG_OVERMAP_FINISHED_CREATION, PROC_REF(on_overmaps_loaded))
 	current_overmap = system_spawned_in
 	if(!position)
 		position = current_overmap.get_unused_overmap_square(force = TRUE)
@@ -78,7 +87,8 @@
 		current_overmap = docked_object.current_overmap
 
 	if(!current_overmap)
-		current_overmap = SSovermap.default_system
+		//select the first outpost sector.
+		current_overmap = SSovermap.tracked_star_systems[1]
 		stack_trace("[src.name] has no overmap on load!! This is very bad!! Set the object's overmap to the default overmap of the round!!")
 	current_overmap.overmap_objects |= src
 	SSovermap.overmap_objects |= src
@@ -94,6 +104,8 @@
 	if(!char_rep && name)
 		char_rep = name[1]
 
+	RegisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_CLOAKED), PROC_REF(activate_cloak))
+	RegisterSignal(src, SIGNAL_REMOVETRAIT(TRAIT_CLOAKED), PROC_REF(deactivate_cloak))
 	Initialize(arglist(args))
 
 /datum/overmap/Destroy(force)
@@ -125,6 +137,12 @@
  */
 /datum/overmap/proc/Initialize(position, datum/overmap_star_system/system_spawned_in, ...)
 	PROTECTED_PROC(TRUE)
+	return
+
+/**
+ * This proc is called when SSovermaps has completed all overmap system set-up, to allow for finer manipulation of things.
+ */
+/datum/overmap/proc/on_overmaps_loaded()
 	return
 
 /**
@@ -177,7 +195,7 @@
 	if(new_x == x && new_y == y)
 		return
 	if(!current_overmap)
-		current_overmap = SSovermap.default_system
+		current_overmap = SSovermap.tracked_star_systems[1]
 		CRASH("Overmap datum [src] tried to move() with no valid overmap! What?? Moving to the default sector of SSovermap as a failsafe!")
 	new_x %= current_overmap.size
 	new_y %= current_overmap.size
@@ -286,6 +304,18 @@
 	return
 
 /**
+ * Returns a list of all ships docked to this datum that have been spawned by or had their helm interacted with by a player.
+ */
+/datum/overmap/proc/get_docked_player_ships()
+	var/docked_player_ships = list()
+
+	for(var/datum/overmap/ship/controlled/ship in contents)
+		if(ship.is_player_ship)
+			docked_player_ships += ship
+
+	return docked_player_ships
+
+/**
  * Shows the interaction menu
  * Does not check for distance, that should be handled by the procs being called
  *
@@ -320,7 +350,7 @@
 			return
 		if(INTERACTION_OVERMAP_DOCK)
 			if(docked_to || docking)
-				return "ERROR: Unable to do this currently! Reduce speed or undock!"
+				return "ERROR: Unable to do this while docked! Undock first!"
 
 			var/list/dockables = interact_target.get_dockable_locations(src)
 			if(!dockables.len)
@@ -331,15 +361,15 @@
 			return Dock(interact_target, choice)
 		if(INTERACTION_OVERMAP_QUICKDOCK)
 			if(docked_to || docking)
-				return "ERROR: Unable to do this currently! Undock first!"
+				return "ERROR: Unable to do this while docked! Undock first!"
 			return Dock(interact_target)
 		if(INTERACTION_OVERMAP_HAIL)
 			return do_hail(user, interact_target)
 		if(INTERACTION_OVERMAP_INTERDICTION)
 			if(docked_to || docking)
-				return "ERROR: Unable to do this currently! Reduce speed or undock!"
+				return "ERROR: Unable to do this while docked! Undock first!"
 			if(interact_target.docked_to || interact_target.docking)
-				return "ERROR: Unable to do this currently! Target is docked or docking!"
+				return "ERROR: Unable to do this while target is docked or docking!"
 
 			var/list/dockables = get_dockable_locations(src)
 			if(!dockables.len)
@@ -378,8 +408,14 @@
 	var/input = stripped_input(user, "Please choose a message to hail the target with.", "Hailing Vessel")
 	if(!input)
 		return
-	priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
-	interact_target.relay_message(user,interact_target, input)
+	if(istype(interact_target, /datum/overmap/ship/controlled))
+		var/datum/overmap/ship/controlled/target_vessel = interact_target
+		if(shuttle_port.virtual_z() != target_vessel.shuttle_port.virtual_z()) // if we're docked on the same virtual Z, dont repeat
+			priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
+	else if(docked_to != interact_target.docked_to || (isnull(docked_to) && isnull(interact_target.docked_to))) // if it's not another ship we'll just check the docks.
+		priority_announce("[html_decode(input)]", "Outbound Hail to [interact_target]", 'sound/effects/hail.ogg', sender_override = name, zlevel = shuttle_port.virtual_z())
+
+	interact_target.relay_message(user,interact_target, input, src)
 	deadchat_broadcast(" hailed the <span class='name'>[interact_target.name]</span>: [input]", "<span class='name'>[user.real_name]</span>", user, message_type=DEADCHAT_ANNOUNCEMENT)
 	return
 
@@ -388,8 +424,10 @@
  *
  * * user - The user requesting the options.
  * * requesting_interactor - The overmap datum requesting the options.
+ * * message - the message to be sent to the requesting interactor
+ * * sender - the overmap datum that initiated the message
  */
-/datum/overmap/proc/relay_message(mob/living/user, datum/overmap/requesting_interactor, message)
+/datum/overmap/proc/relay_message(mob/living/user, datum/overmap/requesting_interactor, message, datum/overmap/sender)
 	return FALSE
 
 /**
@@ -397,9 +435,11 @@
  *
  * * user - The user requesting the options.
  * * requesting_interactor - The overmap datum requesting the options.
+ * * message - the message to be sent to the requesting interactor
+ * * sender - the overmap datum that initiated the message
  */
-/datum/overmap/ship/controlled/relay_message(mob/living/user, datum/overmap/requesting_interactor, message)
-	priority_announce("[html_decode(message)]", "Incoming Hail", 'sound/effects/hail.ogg', sender_override = requesting_interactor.name, zlevel = shuttle_port.virtual_z())
+/datum/overmap/ship/controlled/relay_message(mob/living/user, datum/overmap/requesting_interactor, message, datum/overmap/sender)
+	priority_announce("[html_decode(message)]", "Incoming Hail from [sender ? sender : "Unknown Source"]", 'sound/effects/hail.ogg', sender_override = requesting_interactor.name, zlevel = shuttle_port.virtual_z())
 	return
 
 /**
@@ -639,6 +679,9 @@
 	if(!new_system)
 		CRASH("move_overmaps() called with no valid overmap!")
 
+	//very shitty 'fix' to the runtime that happens when you jump to a sector thats larger than the previous one
+	//if you aren't me and want to fix this in a better, the moving between star systems code should be on overmap_move() insteads
+	overmap_move(1, 1)
 	try
 		current_overmap.overmap_container[x][y] -= src
 	catch(var/exception/error)
@@ -652,6 +695,10 @@
 	else
 		var/list/results = current_overmap.get_unused_overmap_square()
 		overmap_move(results["x"], results["y"])
+	for(var/datum/overmap/towed_datum as anything in contents)
+		towed_datum.current_overmap = current_overmap
+		towed_datum.x = x
+		towed_datum.y = y
 	alter_token_appearance()
 
 
@@ -673,6 +720,14 @@
 		token.color = current_overmap.primary_color
 	current_overmap.post_edit_token_state(src)
 
+	token.layer = layer
+
+/datum/overmap/proc/activate_cloak()
+	alter_token_appearance()
+
+/datum/overmap/proc/deactivate_cloak()
+	alter_token_appearance()
+
 /*
  * For use when this datum is just completely fucked with no real solutions.
  *
@@ -681,10 +736,10 @@
  */
 /datum/overmap/proc/fsck()
 	//set the current overmap to the default one. If theres no default overmap shit is truly fucked
-	if(!SSovermap.default_system)
+	if(!SSovermap.tracked_star_systems[1])
 		message_admins(span_userdanger("There is no default overmap set. Consider restarting the round."))
 		CRASH("There is no default overmap set. Consider restarting the round.")
-	current_overmap = SSovermap.default_system
+	current_overmap = SSovermap.tracked_star_systems[1]
 
 	//reset all docking timers
 	dock_time = null
@@ -710,6 +765,7 @@
 	. = ..()
 	VV_DROPDOWN_OPTION("", "---------")
 	VV_DROPDOWN_OPTION(VV_HK_VV_PARENT, "View Variables Of Parent Datum")
+	VV_DROPDOWN_OPTION(VV_HK_UPDATE_PLANET_LIGHT, "Update planet lighting")
 	VV_DROPDOWN_OPTION(VV_HK_UNFSCK_OBJECT, "Unfsck this overmap object | PANIC BUTTON")
 
 /datum/overmap/vv_do_topic(list/href_list)
@@ -726,6 +782,10 @@
 			to_chat(usr, span_bolddanger("fsck() returned nothing, something went very wrong."))
 		catch
 			to_chat(usr, span_bolddanger("fsck() Runtimed. This is very bad check runtimes now."))
+	if(href_list[VV_HK_UPDATE_PLANET_LIGHT])
+		if(!check_rights(R_VAREDIT))
+			return
+		update_planet_lighting_gui()
 
 /datum/overmap/proc/admin_load()
 	return

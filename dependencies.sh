@@ -14,14 +14,14 @@ export RUST_VERSION=1.81.0
 export RUST_G_VERSION=3.6.0
 
 #node version
-export NODE_VERSION=16
-export NODE_VERSION_PRECISE=16.13.0
+export NODE_VERSION=22
+export NODE_VERSION_PRECISE=22.20.0
 
 # SpacemanDMM git tag
 export SPACEMAN_DMM_VERSION=suite-1.8
 
 # Python version for mapmerge and other tools
-export PYTHON_VERSION=3.9.0
+export PYTHON_VERSION=3.10.0
 
 #auxmos repository
 export AUXMOS_REPO=https://github.com/shiptest-ss13/auxmos

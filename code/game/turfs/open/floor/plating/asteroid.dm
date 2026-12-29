@@ -2,16 +2,13 @@
 /**********************Asteroid**************************/
 
 /turf/open/floor/plating/asteroid //floor piece
+	can_emit_planet_daylight = TRUE
 	gender = PLURAL
 	name = "asteroid sand"
 	baseturfs = /turf/open/floor/plating/asteroid
 	icon = 'icons/turf/floors.dmi'
 	icon_state = "asteroid"
-	postdig_icon_change = TRUE
-	footstep = FOOTSTEP_ASTEROID
-	barefootstep = FOOTSTEP_ASTEROID
-	clawfootstep = FOOTSTEP_ASTEROID
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ASTEROID
 	attachment_holes = FALSE
 	/// the icon name to be used: for example, asteroid1 - asteroid12 in the icon file
 	base_icon_state  = "asteroid"
@@ -25,16 +22,20 @@
 	var/obj/item/stack/digResult = /obj/item/stack/ore/glass
 	/// Whether the turf has been dug or not
 	var/dug
-	///do we even use footsteps?
+
+	///does this turf get an overlay when stepped on?
 	var/has_footsteps = FALSE
-	/// footprint var
+	/// entry direction of a footprint overlay
 	var/entered_dirs
-	/// footprint var num 2
+	/// exit direction of a footprint overlay
 	var/exited_dirs
 	/// icon_name used for footsteps
 	var/footstep_icon_state
 	/// smoothed icon in case we use it
 	var/smooth_icon
+
+	/// Whether to change the turf's icon_state to "[base_icon_state]_dug" when its dugged up
+	var/postdig_icon_change = TRUE
 
 	smoothing_groups = list(SMOOTH_GROUP_TURF_OPEN, SMOOTH_GROUP_OPEN_FLOOR)
 	canSmoothWith = list(SMOOTH_GROUP_OPEN_FLOOR, SMOOTH_GROUP_TURF_OPEN)
@@ -53,21 +54,6 @@
 		transform = translation
 		icon = smooth_icon
 
-	var/area/overmap_encounter/selected_area = get_area(src)
-	if(!istype(selected_area))
-		return
-
-	RegisterSignal(src, COMSIG_OVERMAPTURF_UPDATE_LIGHT, PROC_REF(get_light))
-	if(istype(selected_area))
-		light_range = selected_area.light_range
-		light_range = selected_area.light_range
-		light_power = selected_area.light_power
-		update_light()
-
-/turf/open/floor/plating/asteroid/Destroy()
-	. = ..()
-	UnregisterSignal(src, COMSIG_OVERMAPTURF_UPDATE_LIGHT)
-
 /// Drops itemstack when dug and changes icon
 /turf/open/floor/plating/asteroid/proc/getDug(no_dirt)
 	if(dug)
@@ -76,14 +62,13 @@
 		add_overlay("[base_icon_state]_dug")
 
 	if(no_dirt)
-		if(!postdig_icon)
-			icon_state = "[base_icon_state]_dug"
+		icon_state = "[base_icon_state]_dug"
 		dug = TRUE
 		return
 
 	new digResult(src, 5)
 	if(postdig_icon_change)
-		if(!postdig_icon || smoothing_flags)
+		if(smoothing_flags)
 			icon_state = "[base_icon_state]_dug"
 	if(has_footsteps)
 		cut_overlays()
@@ -134,7 +119,7 @@
 
 		else if(istype(W, /obj/item/storage/bag/ore))
 			for(var/obj/item/stack/ore/O in src)
-				SEND_SIGNAL(W, COMSIG_PARENT_ATTACKBY, O)
+				SEND_SIGNAL(W, COMSIG_ATOM_ATTACKBY, O)
 
 		else if(istype(W, /obj/item/stack/sheet/mineral/wood) || istype(W, /obj/item/stack/sheet/mineral/sandstone))
 			if(!dug)
@@ -236,12 +221,6 @@
 /turf/open/floor/burn_tile()
 	return
 
-/turf/open/floor/plating/asteroid/proc/get_light(obj/item/source, target_light, target_power, target_color,)
-	light_range = target_light
-	light_power = target_power
-	light_color = target_color
-	update_light()
-
 /turf/open/floor/plating/asteroid/lowpressure
 	initial_gas_mix = OPENTURF_LOW_PRESSURE
 	baseturfs = /turf/open/floor/plating/asteroid/lowpressure
@@ -261,10 +240,7 @@
 	icon_state = "rock-255"
 	base_icon_state = "rock"
 	layer = STONE_TURF_LAYER
-	footstep = FOOTSTEP_ASTEROID
-	barefootstep = FOOTSTEP_ASTEROID
-	clawfootstep = FOOTSTEP_HARD_CLAW
-	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	turf_footstep_type = FOOTSTEP_ASTEROID
 
 	smoothing_flags = SMOOTH_BITMASK
 	smooth_icon = 'icons/turf/floors/asteroid.dmi'

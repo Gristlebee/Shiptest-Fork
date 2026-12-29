@@ -64,7 +64,9 @@
 	var/lose_patience_timer_id //id for a timer to call LoseTarget(), used to stop mobs fixating on a target they can't reach
 	var/lose_patience_timeout = 300 //30 seconds by default, so there's no major changes to AI behaviour, beyond actually bailing if stuck forever
 
-///When a target is found, will the mob attempt to charge at it's target?
+	///If true, mob will attempt to pathfind to burglar alarms in their area when triggered.
+	var/search_alarms = FALSE
+	///When a target is found, will the mob attempt to charge at it's target?
 	var/charger = FALSE
 	///Tracks if the target is actively charging.
 	var/charge_state = FALSE
@@ -84,13 +86,13 @@
 /mob/living/simple_animal/hostile/Destroy()
 	//We can't use losetarget here because fucking cursed blobs override it to do nothing the motherfuckers
 	GiveTarget(null)
-	walk(src, 0)
+	GLOB.move_manager.stop_looping(src)
 	return ..()
 
-/mob/living/simple_animal/hostile/Life()
+/mob/living/simple_animal/hostile/Life(seconds_per_tick = SSMOBS_DT, times_fired)
 	. = ..()
 	if(!.) //dead
-		walk(src, 0) //stops walking
+		GLOB.move_manager.stop_looping(src) //stops walking
 		return 0
 
 /mob/living/simple_animal/hostile/handle_automated_action()
@@ -143,9 +145,14 @@
 		FindTarget(list(user), 1)
 	return ..()
 
+/mob/living/simple_animal/hostile/attack_basic_mob(mob/living/basic/user, list/modifiers)
+	if(stat == CONSCIOUS && !target && AIStatus != AI_OFF && !client && user)
+		FindTarget(list(user), 1)
+	return ..()
+
 /mob/living/simple_animal/hostile/bullet_act(obj/projectile/P)
-	if(stat == CONSCIOUS && !target && AIStatus != AI_OFF && !client)
-		if(P.firer && get_dist(src, P.firer) <= aggro_vision_range)
+	if(stat == CONSCIOUS && !target && AIStatus != AI_OFF && !client && P.suppressed != SUPPRESSED_EXTREME)
+		if(P.firer && (get_dist(src, P.firer) <= aggro_vision_range))
 			FindTarget(list(P.firer), 1)
 		Goto(P.starting, move_to_delay, 3)
 	return ..()
@@ -219,41 +226,43 @@
 		return FALSE
 
 	if(ismob(the_target)) //Target is in godmode, ignore it.
-		var/mob/M = the_target
-		if(M.status_flags & GODMODE)
+		var/mob/mob_target = the_target
+		if(mob_target.status_flags & GODMODE)
 			return FALSE
 
 	if(see_invisible < the_target.invisibility)//Target's invisible to us, forget it
 		return FALSE
 	if(search_objects < 2)
 		if(isliving(the_target))
-			var/mob/living/L = the_target
-			var/faction_check = faction_check_mob(L)
+			var/mob/living/living_target = the_target
+			if(smoke_blocks_ai_sight(src, living_target, get_dist(src, living_target)))
+				return FALSE
+			var/faction_check = faction_check_mob(living_target)
 			if(robust_searching)
 				if(faction_check && !attack_same)
 					return FALSE
-				if(L.stat > stat_attack)
+				if(living_target.stat > stat_attack)
 					return FALSE
-				if(L in friends)
+				if(living_target in friends)
 					return FALSE
 			else
-				if((faction_check && !attack_same) || L.stat)
+				if((faction_check && !attack_same) || living_target.stat)
 					return FALSE
 			return TRUE
 
 		if(ismecha(the_target))
-			var/obj/mecha/M = the_target
-			if(M.occupant)//Just so we don't attack empty mechs
-				if(CanAttack(M.occupant))
+			var/obj/mecha/mech = the_target
+			if(mech.occupant)//Just so we don't attack empty mechs
+				if(CanAttack(mech.occupant))
 					return TRUE
 
 		if(istype(the_target, /obj/machinery/porta_turret))
-			var/obj/machinery/porta_turret/P = the_target
-			if(!(P.turret_flags & TURRET_FLAG_SHOOT_FAUNA)) //Don't attack turrets that won't shoot us
+			var/obj/machinery/porta_turret/target_turret = the_target
+			if(!(target_turret.turret_flags & TURRET_FLAG_SHOOT_FAUNA)) //Don't attack turrets that won't shoot us
 				return FALSE
-			if(P.machine_stat & BROKEN) //Or turrets that are already broken
+			if(target_turret.machine_stat & BROKEN) //Or turrets that are already broken
 				return FALSE
-			if(faction_check(P.faction, faction)) //Or turrets in the same faction
+			if(faction_check(target_turret.faction, faction)) //Or turrets in the same faction
 				return FALSE
 			return TRUE
 
@@ -291,7 +300,7 @@
 
 /mob/living/simple_animal/hostile/proc/CheckAndAttack()
 	var/atom/target_from = GET_TARGETS_FROM(src)
-	if(target && isturf(target_from.loc) && target.Adjacent(target_from) && !incapacitated())
+	if(target && isturf(target_from.loc) && target.Adjacent(target_from) && !is_incapacitated())
 		AttackingTarget()
 
 /mob/living/simple_animal/hostile/proc/MoveToTarget(list/possible_targets)//Step 5, handle movement between us and our target
@@ -313,15 +322,15 @@
 			enter_charge(target)
 			return TRUE
 		if(!Process_Spacemove()) //Drifting
-			walk(src,0)
+			GLOB.move_manager.stop_looping(src)
 			return 1
 		if(retreat_distance != null) //If we have a retreat distance, check if we need to run from our target
 			if(target_distance <= retreat_distance) //If target's closer than our retreat distance, run
-				walk_away(src,target,retreat_distance,move_to_delay)
+				GLOB.move_manager.move_away(src, target, retreat_distance, move_to_delay)
 			else
-				Goto(target,move_to_delay,minimum_distance) //Otherwise, get to our minimum distance so we chase them
+				Goto(target, move_to_delay, minimum_distance) //Otherwise, get to our minimum distance so we chase them
 		else
-			Goto(target,move_to_delay,minimum_distance)
+			Goto(target, move_to_delay, minimum_distance)
 		if(target)
 			if(isturf(target_from.loc) && target.Adjacent(target_from)) //If they're next to us, attack
 				if(ranged && shoot_point_blank && ranged_cooldown <= world.time)
@@ -339,7 +348,7 @@
 			if(ranged_ignores_vision && ranged_cooldown <= world.time) //we can't see our target... but we can fire at them!
 				OpenFire(target)
 			if((environment_smash & ENVIRONMENT_SMASH_WALLS) || (environment_smash & ENVIRONMENT_SMASH_RWALLS)) //If we're capable of smashing through walls, forget about vision completely after finding our target
-				Goto(target,move_to_delay,minimum_distance)
+				Goto(target, move_to_delay, minimum_distance)
 				FindHidden()
 				return 1
 			else
@@ -353,7 +362,7 @@
 		approaching_target = TRUE
 	else
 		approaching_target = FALSE
-	walk_to(src, target, minimum_distance, delay)
+	GLOB.move_manager.move_to(src, target, minimum_distance, delay, flags = MOVEMENT_LOOP_IGNORE_GLIDE)
 
 /mob/living/simple_animal/hostile/adjustHealth(amount, updating_health = TRUE, forced = FALSE)
 	. = ..()
@@ -397,7 +406,7 @@
 	GiveTarget(null)
 	approaching_target = FALSE
 	in_melee = FALSE
-	walk(src, 0)
+	GLOB.move_manager.stop_looping(src)
 	LoseAggro()
 
 //////////////END HOSTILE MOB TARGETTING AND AGGRESSION////////////
@@ -449,7 +458,8 @@
 	if(casingtype)
 		var/obj/item/ammo_casing/casing = new casingtype(startloc)
 		playsound(src, projectilesound, 100, TRUE)
-		casing.fire_casing(targeted_atom, src, null, null, null, ran_zone(), rand(-spread, spread),  src)
+		casing.fire_casing(targeted_atom, src, null, null, null, null, rand(-spread, spread),  src)
+		casing.on_eject(src)
 	else if(projectiletype)
 		var/obj/projectile/P = new projectiletype(startloc)
 		playsound(src, projectilesound, 100, TRUE)
@@ -705,10 +715,10 @@
 
 /mob/living/simple_animal/hostile/proc/add_target(new_target)
 	if(target)
-		UnregisterSignal(target, COMSIG_PARENT_QDELETING)
+		UnregisterSignal(target, COMSIG_QDELETING)
 	target = new_target
 	if(target)
-		RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(handle_target_del), TRUE)
+		RegisterSignal(target, COMSIG_QDELETING, PROC_REF(handle_target_del), TRUE)
 
 /mob/living/simple_animal/hostile/proc/set_camp_faction(tag)
 	src.faction = list()
@@ -717,25 +727,4 @@
 	src.faction += tag
 
 /mob/living/simple_animal/hostile/proc/fire_line(source, list/turfs, fire_source = "fire breath", ignite_turfs = FALSE, power = 4, flame_color = "red")
-	var/list/hit_list = list()
-	for(var/turf/T in turfs)
-		if(istype(T, /turf/closed))
-			break
-		new /obj/effect/hotspot(T)
-		T.hotspot_expose(700,50,1)
-		if(ignite_turfs)
-			T.ignite_turf(power,flame_color)
-		for(var/mob/living/L in T.contents)
-			if((L in hit_list) || L == source)
-				continue
-			hit_list += L
-			L.adjustFireLoss(20)
-			to_chat(L, span_userdanger("You're hit by [source]'s [fire_source]!"))
-
-		// deals damage to mechs
-		for(var/obj/mecha/M in T.contents)
-			if(M in hit_list)
-				continue
-			hit_list += M
-			M.take_damage(45, BRUTE, "melee", 1)
-		sleep(1.5)
+	spray_fire_line(source, turfs, fire_source, ignite_turfs, power, flame_color)

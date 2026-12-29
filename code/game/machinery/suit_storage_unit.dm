@@ -259,7 +259,7 @@ LOCKED_SSU_HELPER(independent/mining/eva)
 
 /obj/machinery/suit_storage_unit/independent/pilot
 	suit_type = /obj/item/clothing/suit/space/pilot
-	helmet_type = /obj/item/clothing/head/helmet/space/pilot/random
+	helmet_type = /obj/item/clothing/head/helmet/space/pilot
 	mask_type = /obj/item/clothing/mask/breath
 
 /obj/machinery/suit_storage_unit/minutemen
@@ -713,7 +713,7 @@ LOCKED_SSU_HELPER(minutemen/pilot)
 				return
 			storage = I
 
-		visible_message(span_notice("[user] inserts [I] into [src]"), span_notice("You load [I] into [src]."))
+		visible_message(span_notice("[user] inserts [I] into [src]."), span_notice("You load [I] into [src]."))
 		update_appearance()
 		return
 

@@ -28,6 +28,7 @@ type ApplicationData = {
   ref: string;
   key: string;
   name: string;
+  job: string;
   text: string;
   status: string;
 };
@@ -77,7 +78,7 @@ const ShipOwnerContent = (_, context: any) => {
       buttons={
         <Tabs>
           <Tabs.Tab selected={tab === 1} onClick={() => setTab(1)}>
-            Ship, Applications
+            Ship Applications
           </Tabs.Tab>
           <Tabs.Tab selected={tab === 2} onClick={() => setTab(2)}>
             Ship Owner Options
@@ -124,6 +125,7 @@ const ShipOwnerContent = (_, context: any) => {
             <Table.Row header>
               <Table.Cell>CKey</Table.Cell>
               <Table.Cell>Character Name</Table.Cell>
+              <Table.Cell>Applied For</Table.Cell>
               <Table.Cell>Message</Table.Cell>
               <Table.Cell>Status</Table.Cell>
             </Table.Row>
@@ -131,6 +133,7 @@ const ShipOwnerContent = (_, context: any) => {
               <Table.Row key={app.ref}>
                 <Table.Cell>{app.key}</Table.Cell>
                 <Table.Cell>{app.name}</Table.Cell>
+                <Table.Cell>{app.job}</Table.Cell>
                 <Table.Cell>{app.text}</Table.Cell>
                 <Table.Cell>
                   {(app.status === 'pending' && (

@@ -27,7 +27,7 @@
 	parent_ship = null
 	. = ..()
 
-/datum/action/ship_owner/Trigger()
+/datum/action/ship_owner/Trigger(trigger_flags)
 	. = ..()
 	if(!.)
 		return FALSE
@@ -54,7 +54,7 @@
 		if(FALSE)
 			background_icon_state = ACTION_BUTTON_DEFAULT_BACKGROUND
 			button_icon_state = "ship_owner_0"
-	UpdateButtonIcon()
+	UpdateButtons()
 
 /datum/action/ship_owner/ui_state(mob/user)
 	return GLOB.always_state
@@ -105,6 +105,9 @@
 	.["applications"] = list()
 	for(var/a_key as anything in parent_ship.applications)
 		var/datum/ship_application/app = parent_ship.applications[a_key]
+		// don't show unfinished applications
+		if(app.status == SHIP_APPLICATION_UNFINISHED || app.status == SHIP_APPLICATION_CANCELLED)
+			continue
 		if(app.status == SHIP_APPLICATION_PENDING)
 			.["pending"] = TRUE
 		.["applications"] += list(list(
@@ -112,6 +115,7 @@
 			ref = REF(app),
 			key = (app.show_key ? app.app_key : "<Empty>"),
 			name = app.app_name,
+			job = app.app_job,
 			text = app.app_msg,
 			status = app.status
 		))
@@ -168,10 +172,10 @@
 			return TRUE
 
 		if("memo")
-			var/memo_result = sanitize(stripped_multiline_input(
+			var/memo_result = sanitize_simple(stripped_multiline_input(
 				user, "Enter a message for prospective players joining your ship. This information could include your goals for the outing, or details about the way your ship may play.",
-				"Ship Memo", parent_ship.memo
-			))
+				"Ship Memo", html_decode(parent_ship.memo)
+			), repl_chars = list("\n" = " ", "\t" = " "))
 			// stripped_multiline_input returns an empty string if people press Cancel, but
 			// we don't want to delete the current memo if people press Cancel unwittingly.
 			if(memo_result && length(memo_result))

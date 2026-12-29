@@ -81,15 +81,6 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	// Log all hrefs
 	log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][href]")
 
-	// Mentor Msg
-	if(href_list["mentor_msg"])
-		if(CONFIG_GET(flag/mentors_mobname_only))
-			var/mob/M = locate(href_list["mentor_msg"])
-			cmd_mentor_pm(M,null)
-		else
-			cmd_mentor_pm(href_list["mentor_msg"],null)
-		return
-
 	//byond bug ID:2256651
 	if (asset_cache_job && (asset_cache_job in completed_asset_jobs))
 		to_chat(src, span_danger("An error has been detected in how your client is receiving resources. Attempting to correct.... (If you keep seeing these messages you might want to close byond and reconnect)"))
@@ -219,8 +210,7 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	GLOB.clients += src
 	GLOB.directory[ckey] = src
 
-	if(byond_version >= 516)
-		winset(src, null, list("browser-options" = "find,refresh,byondstorage"))
+	winset(src, null, list("browser-options" = "find,refresh"))
 
 	// Instantiate stat panel
 	stat_panel = new(src, "statbrowser")
@@ -258,11 +248,6 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		if(isnull(address) || (address in localhost_addresses))
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
-
-	//Mentor Authorisation
-	var/datum/mentors/mentor = GLOB.mentor_datums[ckey]
-	if(mentor)
-		mentor.associate(src)
 
 	//preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
 	prefs = GLOB.preferences_datums[ckey]
@@ -354,6 +339,8 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	)
 	addtimer(CALLBACK(src, PROC_REF(check_panel_loaded)), 30 SECONDS)
 
+	INVOKE_ASYNC(src, PROC_REF(acquire_dpi))
+
 	// Initialize tgui panel
 	tgui_panel.initialize()
 
@@ -414,9 +401,6 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		if(memo_message)
 			to_chat(src, memo_message)
 		adminGreet()
-
-	if(mentor && !holder) //WS Edit - Mentors
-		mentor_memo_output("Show") //WS End
 
 	if (mob && reconnecting)
 		var/stealth_admin = mob.client?.holder?.fakekey
@@ -483,9 +467,9 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	view_size = new(src, getScreenSize(prefs.widescreenpref))
 	view_size.resetFormat()
 	view_size.setZoomMode()
-	fit_viewport()
 	Master.UpdateTickRate()
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_CLIENT_CONNECT, src)
+	fully_created = TRUE
 
 //////////////
 //DISCONNECT//
@@ -872,7 +856,7 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if(dragged && button_clicked != dragged)
 		return
 
-	if (object && object == middragatom && button_clicked == LEFT_CLICK)
+	if (object && IS_WEAKREF_OF(object, middle_drag_atom_ref) && LAZYACCESS(modifiers, LEFT_CLICK))
 		ab = max(0, 5 SECONDS-(world.time-middragtime)*0.1)
 
 	var/mcl = CONFIG_GET(number/minute_click_limit)
@@ -928,6 +912,9 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		winset(src, null, "input.focus=false")
 	else
 		winset(src, null, "input.focus=true")
+
+	SEND_SIGNAL(src, COMSIG_CLIENT_CLICK, object, location, control, params, usr)
+
 	..()
 
 /client/proc/add_verbs_from_config()
@@ -1033,6 +1020,8 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 					winset(src, "default-[REF(key)]", "parent=default;name=[key];command=looc")
 				if("Me")
 					winset(src, "default-[REF(key)]", "parent=default;name=[key];command=me")
+				if("Subtle")
+					winset(src, "default-[REF(key)]", "parent=default;name=[key];command=subtle")
 				if("Whisper")
 					winset(src, "default-[REF(key)]", "parent=default;name=[key];command=whisper")
 
@@ -1046,12 +1035,13 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if (isliving(mob))
 		var/mob/living/M = mob
 		M.update_damage_hud()
-	if (prefs.auto_fit_viewport)
-		addtimer(CALLBACK(src, VERB_REF(fit_viewport), 1 SECONDS)) //Delayed to avoid wingets from Login calls.
+	attempt_auto_fit_viewport()
 
 /client/proc/generate_clickcatcher()
 	if(!void)
 		void = new()
+
+	if(!(void in screen))
 		screen += void
 
 /client/proc/apply_clickcatcher()
@@ -1113,6 +1103,29 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if(stat_panel.is_ready())
 		return
 	to_chat(src, span_userdanger("Statpanel failed to load, click <a href='byond://?src=[REF(src)];reload_statbrowser=1'>here</a> to reload the panel "))
+
+/// reads the client's display scale from their skin
+/client/proc/acquire_dpi()
+	if(byond_version < 516)
+		return
+	window_scaling = text2num(winget(src, null, "dpi")) || 1
+	// The lobby menu opens before the scale is known, so reopen it at the right size
+	var/mob/dead/new_player/lobby_player = mob
+	if(window_scaling != 1 && istype(lobby_player) && winexists(src, "playersetup"))
+		src << browse(null, "window=playersetup")
+		lobby_player.new_player_panel()
+
+/// browser window size for this client, scaled up if they match their display scale
+/client/proc/scaled_browser_size(width, height)
+	if(prefs?.ui_scale)
+		return "[round(width * window_scaling)]x[round(height * window_scaling)]"
+	return "[width]x[height]"
+
+/// style tag that undoes display scaling for clients who opted out of it
+/client/proc/browser_zoom_style()
+	if(prefs?.ui_scale || window_scaling == 1)
+		return ""
+	return "<style>body {zoom: [100 / window_scaling]%;}</style>"
 
 /**
  * Initializes dropdown menus on client

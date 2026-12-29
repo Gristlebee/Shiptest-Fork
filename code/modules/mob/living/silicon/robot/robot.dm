@@ -498,7 +498,7 @@
 	return ..()
 
 /mob/living/silicon/robot/execute_mode()
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 	var/obj/item/W = get_active_held_item()
 	if(W)
@@ -746,7 +746,7 @@
 						<b>You are armed with robust engineering tools to aid you in your mission: help the operatives secure the nuclear authentication disk. \
 						Your destination tagger will allow you to stealthily traverse the disposal network across the station \
 						Your welder will allow you to repair the operatives' exosuits, but also yourself and your fellow cyborgs \
-						Your cyborg chameleon projector allows you to assume the appearance and registered name of a Nanotrasen engineering borg, and undertake covert actions on the station \
+						Your cyborg chameleon projector allows you to assume the appearance and registered name of a Makosso-Warra engineering borg, and undertake covert actions on the station \
 						Be aware that almost any physical contact or incidental damage will break your camouflage \
 						<i>Help the operatives secure the disk at all costs!</i></b>"
 	set_module = /obj/item/robot_module/saboteur
@@ -878,9 +878,8 @@
 		hud_used.update_robot_modules_display()
 
 	if (hasExpanded)
-		resize = 0.5
 		hasExpanded = FALSE
-		update_transform()
+		update_transform(0.5)
 	logevent("Chassis configuration has been reset.")
 	module.transform_to(/obj/item/robot_module)
 
@@ -1007,7 +1006,7 @@
 	icon_icon = 'icons/mob/actions/actions_AI.dmi'
 	button_icon_state = "ai_core"
 
-/datum/action/innate/undeployment/Trigger()
+/datum/action/innate/undeployment/Trigger(trigger_flags)
 	if(!..())
 		return FALSE
 	var/mob/living/silicon/robot/R = owner
@@ -1062,7 +1061,7 @@
 			return
 	if(stat)
 		return
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 	if(module)
 		if(!module.allow_riding)
@@ -1071,7 +1070,7 @@
 	M.visible_message(span_boldwarning("[M] is being loaded onto [src]!"))//if you have better flavor text for this by all means change it
 	if(!do_after(src, 5, target = M))
 		return
-	if(iscarbon(M) && !M.incapacitated() && !riding_datum.equip_buckle_inhands(M, 1))
+	if(iscarbon(M) && !M.is_incapacitated() && !riding_datum.equip_buckle_inhands(M, 1))
 		if(M.usable_hands == 0)
 			M.visible_message(span_boldwarning("[M] can't climb onto [src] because [M.p_they()] don't have any usable arms!"))
 		else

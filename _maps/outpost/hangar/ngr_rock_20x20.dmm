@@ -1,10 +1,52 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/indestructible/rock/rockplanet,
+/area/hangar/agni)
+"ab" = (
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 5
+	},
+/obj/effect/turf_decal/trimline/opaque/bar/line{
+	dir = 1
+	},
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
+"ac" = (
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
+"ad" = (
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 1
+	},
+/obj/effect/turf_decal/trimline/opaque/bar/corner{
+	dir = 1
+	},
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
+"ae" = (
+/turf/closed/indestructible/plastitanium/nodiagnonal,
+/area/hangar/agni)
+"af" = (
+/obj/effect/turf_decal/techfloor{
+	dir = 8
+	},
+/obj/structure/rack,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 4
+	},
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "al" = (
 /obj/machinery/conveyor/auto/outpost{
 	dir = 6;
 	verted = -1
 	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "aZ" = (
 /turf/closed/indestructible/rock/rockplanet,
@@ -16,61 +58,15 @@
 /obj/effect/turf_decal/trimline/opaque/bar/line{
 	dir = 8
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
-"dH" = (
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 9
-	},
-/obj/effect/turf_decal/trimline/opaque/bar/line{
-	dir = 8
-	},
-/turf/open/floor/plasteel/tech,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "dL" = (
 /obj/effect/turf_decal/arrows{
 	dir = 1
 	},
-/turf/open/floor/plasteel/tech{
-	planetary_atmos = 1
-	},
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "eo" = (
-/obj/effect/decal/fakelattice,
-/turf/open/floor/plasteel/stairs/mid{
-	dir = 1;
-	color = "#2e2e2e"
-	},
-/area/hangar)
-"ev" = (
-/obj/structure/flora/tree/cactus,
-/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit,
-/area/hangar)
-"eV" = (
-/obj/machinery/conveyor/auto/outpost{
-	dir = 8
-	},
-/obj/structure/railing/thin,
-/turf/open/floor/plasteel/tech,
-/area/hangar)
-"fm" = (
-/obj/structure/plasticflaps/outpost,
-/obj/machinery/conveyor/auto/outpost{
-	dir = 8
-	},
-/turf/open/floor/plasteel/tech,
-/area/hangar)
-"fS" = (
-/obj/effect/landmark/outpost/elevator_machine,
-/obj/structure/lattice/catwalk,
-/obj/machinery/door/airlock/grunge,
-/turf/open/floor/engine,
-/area/hangar)
-"hI" = (
-/obj/structure/sign/departments/cargo,
-/turf/closed/indestructible/plastitanium/nodiagnonal,
-/area/hangar)
-"ih" = (
 /obj/effect/turf_decal/techfloor{
 	dir = 8
 	},
@@ -80,40 +76,67 @@
 /obj/item/clothing/suit/hooded/wintercoat,
 /obj/item/clothing/suit/hooded/wintercoat,
 /obj/item/clothing/suit/hooded/wintercoat,
-/turf/open/floor/hangar/plasteel/dark,
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 4
+	},
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
+"ev" = (
+/obj/structure/flora/tree/cactus,
+/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
+"eV" = (
+/obj/machinery/conveyor/auto/outpost{
+	dir = 8
+	},
+/obj/structure/railing/thin,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar)
+"fm" = (
+/obj/structure/plasticflaps/outpost,
+/obj/machinery/conveyor/auto/outpost{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar)
+"fS" = (
+/obj/effect/turf_decal/techfloor{
+	dir = 1;
+	layer = 2.04
+	},
+/obj/effect/turf_decal/techfloor,
+/obj/machinery/door/airlock/grunge,
+/obj/effect/landmark/outpost/elevator_machine,
+/turf/open/floor/plasteel/tech/grid,
+/area/hangar)
+"hI" = (
+/obj/structure/sign/departments/cargo,
+/turf/closed/indestructible/plastitanium/nodiagnonal,
+/area/hangar)
+"ih" = (
+/obj/effect/turf_decal/corner/opaque/tan{
+	dir = 10
+	},
+/obj/effect/turf_decal/trimline/opaque/bar/line,
+/obj/effect/landmark/outpost/shaft_number,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "iM" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/light/floor/hangar,
 /turf/open/floor/hangar,
-/area/hangar)
-"jc" = (
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 6
-	},
-/obj/effect/turf_decal/trimline/opaque/bar/line{
-	dir = 4
-	},
-/turf/open/floor/plasteel/tech,
-/area/hangar)
+/area/hangar/agni)
 "jW" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 10
 	},
 /obj/effect/turf_decal/trimline/opaque/bar/line,
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
-"lg" = (
-/turf/open/floor/plasteel/tech,
-/area/hangar)
-"lh" = (
-/obj/structure/flora/rock/pile/rockplanet,
-/turf/open/floor/plating/asteroid/snow/safe/lit,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "mg" = (
 /obj/structure/flora/grass/rockplanet/dead,
-/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "mm" = (
 /turf/closed/indestructible/plastitanium/nodiagnonal,
 /area/hangar)
@@ -123,16 +146,7 @@
 	dir = 5;
 	verted = -1
 	},
-/turf/open/floor/plasteel/tech,
-/area/hangar)
-"mW" = (
-/obj/effect/turf_decal/corner/opaque/tan/three_quarters{
-	dir = 8
-	},
-/obj/effect/turf_decal/trimline/opaque/bar/line{
-	dir = 5
-	},
-/turf/open/floor/hangar/plasteel/dark,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "mY" = (
 /turf/open/floor/plasteel/elevatorshaft{
@@ -143,14 +157,17 @@
 /obj/machinery/conveyor/auto/outpost{
 	dir = 8
 	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "nd" = (
 /obj/effect/turf_decal/techfloor{
-	dir = 1
+	dir = 8
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/obj/effect/turf_decal/borderfloorblack{
+	dir = 4
+	},
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "ny" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 6
@@ -164,36 +181,44 @@
 	pixel_y = -5;
 	desc = "A direction sign, pointing out which way the Cargo Delivery Chute is."
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "nA" = (
 /obj/effect/turf_decal/industrial/outline/red,
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "nE" = (
-/obj/effect/turf_decal/techfloor/corner{
-	dir = 4
+/obj/effect/turf_decal/borderfloorblack{
+	layer = 2.030
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "nX" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 9
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "oy" = (
-/obj/effect/turf_decal/techfloor/corner{
-	dir = 1
+/obj/effect/landmark/outpost/elevator_machine,
+/obj/machinery/elevator_call_button{
+	pixel_y = 25
 	},
-/turf/open/floor/hangar/plasteel/dark,
+/obj/effect/turf_decal/techfloor{
+	dir = 4
+	},
+/obj/effect/turf_decal/borderfloorblack{
+	layer = 2.030;
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "oC" = (
 /obj/machinery/conveyor/auto/outpost{
 	dir = 10
 	},
 /obj/structure/railing/thin,
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "oP" = (
 /obj/machinery/light/dim/directional/north,
@@ -201,7 +226,7 @@
 	dir = 8
 	},
 /obj/structure/railing/thin/corner,
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "oR" = (
 /obj/effect/turf_decal/corner/opaque/tan{
@@ -210,12 +235,12 @@
 /obj/effect/turf_decal/trimline/opaque/bar/line{
 	dir = 1
 	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "pm" = (
 /obj/machinery/conveyor/auto/outpost,
 /obj/structure/plasticflaps/outpost,
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "qO" = (
 /obj/machinery/disposal/deliveryChute{
@@ -224,7 +249,7 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "qV" = (
 /obj/structure/disposalpipe/segment{
@@ -241,8 +266,8 @@
 	pixel_x = 0;
 	pixel_y = 0
 	},
-/turf/open/floor/plasteel/tech,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "rI" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 4
@@ -250,7 +275,7 @@
 /obj/effect/turf_decal/trimline/opaque/bar/corner{
 	dir = 4
 	},
-/turf/open/floor/hangar/plasteel/dark,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "rJ" = (
 /turf/open/floor/plasteel/stairs/mid{
@@ -259,19 +284,19 @@
 	},
 /area/hangar)
 "rS" = (
-/obj/effect/turf_decal/corner/opaque/tan/three_quarters{
-	dir = 1
+/obj/effect/turf_decal/techfloor{
+	dir = 4
 	},
-/obj/effect/turf_decal/trimline/opaque/bar/line{
-	dir = 10
+/obj/effect/turf_decal/borderfloorblack{
+	layer = 2.030;
+	dir = 8
 	},
-/obj/effect/landmark/outpost/shaft_number,
-/turf/open/floor/plasteel/tech,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "rX" = (
 /obj/machinery/conveyor/auto/outpost,
 /obj/effect/landmark/outpost/hangar_crate_spawner,
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "sV" = (
 /obj/effect/turf_decal/corner/opaque/tan/three_quarters{
@@ -280,20 +305,17 @@
 /obj/effect/turf_decal/trimline/opaque/bar/filled/shrink_cw{
 	layer = 2.032
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
-"sX" = (
-/turf/open/floor/plating/asteroid/snow/safe/lit,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "tz" = (
-/turf/open/floor/hangar/plasteel/dark,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "tS" = (
 /turf/open/floor/hangar,
-/area/hangar)
+/area/hangar/agni)
 "vu" = (
-/turf/open/floor/plating/asteroid/rockplanet/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "vz" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 5
@@ -302,21 +324,16 @@
 	dir = 1
 	},
 /obj/machinery/light/floor/hangar,
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "xt" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/hangar,
-/area/hangar)
-"xQ" = (
-/turf/open/floor/plasteel/tech{
-	planetary_atmos = 1
-	},
-/area/hangar)
+/area/hangar/agni)
 "xW" = (
 /obj/structure/flora/rock/rockplanet,
-/turf/open/floor/plating/asteroid/rockplanet/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "yK" = (
 /obj/machinery/light/floor/hangar,
 /obj/effect/turf_decal/corner/opaque/tan{
@@ -325,59 +342,39 @@
 /obj/effect/turf_decal/trimline/opaque/bar/line{
 	dir = 4
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "yN" = (
 /obj/effect/turf_decal/industrial/hatch/red,
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "ze" = (
 /obj/effect/turf_decal/trimline/opaque/yellow/warning{
 	dir = 4
 	},
-/turf/open/floor/plasteel/tech{
-	planetary_atmos = 1
-	},
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "zv" = (
 /obj/effect/landmark/outpost/hangar_dock,
 /turf/open/floor/hangar,
-/area/hangar)
+/area/hangar/agni)
 "Ap" = (
 /obj/effect/turf_decal/corner/opaque/tan/three_quarters,
 /obj/effect/turf_decal/trimline/opaque/bar/line{
 	dir = 6
 	},
-/turf/open/floor/plasteel/tech,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "AD" = (
 /obj/structure/flora/rock/pile/rockplanet,
-/turf/open/floor/plating/asteroid/rockplanet/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "Br" = (
 /obj/effect/turf_decal/trimline/opaque/yellow/warning{
 	dir = 8
 	},
-/turf/open/floor/plasteel/tech{
-	planetary_atmos = 1
-	},
-/area/hangar)
-"Bv" = (
-/obj/effect/turf_decal/corner/opaque/tan{
-	dir = 5
-	},
-/obj/effect/turf_decal/trimline/opaque/bar/line{
-	dir = 1
-	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
-"BS" = (
-/obj/effect/turf_decal/corner/opaque/tan/three_quarters,
-/obj/effect/turf_decal/trimline/opaque/bar/line{
-	dir = 6
-	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "BY" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 1
@@ -385,14 +382,14 @@
 /obj/effect/turf_decal/trimline/opaque/bar/corner{
 	dir = 1
 	},
-/turf/open/floor/hangar/plasteel/dark,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "Cb" = (
 /obj/structure/marker_beacon{
 	picked_color = "Teal"
 	},
 /turf/open/floor/hangar,
-/area/hangar)
+/area/hangar/agni)
 "Dd" = (
 /obj/machinery/door/poddoor/ert,
 /turf/open/floor/plasteel/elevatorshaft{
@@ -401,12 +398,12 @@
 /area/hangar)
 "Ih" = (
 /obj/structure/chair/bench/red/directional/south,
-/turf/open/floor/hangar/plasteel/dark,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "Jo" = (
 /obj/structure/flora/grass/rockplanet/dead,
-/turf/open/floor/plating/asteroid/rockplanet/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "KV" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 4
@@ -417,15 +414,15 @@
 /obj/structure/disposaloutlet{
 	dir = 1
 	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "MF" = (
 /obj/effect/turf_decal/industrial/loading/stripes/red,
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "MP" = (
-/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "Oh" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 6
@@ -433,30 +430,26 @@
 /obj/effect/turf_decal/trimline/opaque/bar/line{
 	dir = 4
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "Ow" = (
 /obj/structure/flora/rock/rockplanet,
-/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "PN" = (
 /obj/machinery/light/floor/hangar,
-/turf/open/floor/plasteel/tech{
-	planetary_atmos = 1
-	},
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "Qz" = (
 /obj/structure/chair/bench/red/directional/south,
 /obj/structure/sign/poster/contraband/random{
 	pixel_y = 32
 	},
-/turf/open/floor/hangar/plasteel/dark,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "QI" = (
-/obj/effect/decal/fakelattice,
-/turf/open/floor/plasteel/elevatorshaft{
-	planetary_atmos = 1
-	},
+/obj/machinery/door/poddoor/ert,
+/turf/closed/indestructible/plastitanium/nodiagnonal,
 /area/hangar)
 "Su" = (
 /obj/effect/turf_decal/corner/opaque/tan/three_quarters{
@@ -465,28 +458,23 @@
 /obj/effect/turf_decal/trimline/opaque/bar/line{
 	dir = 5
 	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "SF" = (
-/obj/effect/turf_decal/techfloor{
-	dir = 4
-	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/obj/effect/turf_decal/borderfloorblack,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "Tl" = (
-/obj/effect/landmark/outpost/elevator_machine,
-/obj/machinery/elevator_call_button{
-	pixel_y = 25
-	},
 /obj/effect/turf_decal/techfloor{
-	dir = 4
+	dir = 1
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/obj/effect/turf_decal/borderfloorblack,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "Uc" = (
 /obj/structure/flora/rock/pile/rockplanet,
-/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/cracked/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "Uv" = (
 /obj/effect/landmark/outpost/elevator,
 /turf/open/floor/plasteel/elevatorshaft{
@@ -500,18 +488,21 @@
 /obj/effect/turf_decal/trimline/opaque/bar/line{
 	dir = 9
 	},
-/turf/open/floor/plasteel/tech,
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
 /area/hangar)
 "Wl" = (
-/obj/effect/turf_decal/techfloor{
-	dir = 8
+/obj/effect/turf_decal/corner/opaque/tan/three_quarters{
+	dir = 1
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/obj/effect/turf_decal/trimline/opaque/bar/line{
+	dir = 10
+	},
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "XF" = (
 /obj/structure/flora/tree/cactus,
-/turf/open/floor/plating/asteroid/rockplanet/safe/lit,
-/area/hangar)
+/turf/open/floor/plating/asteroid/rockplanet/safe/lit/ngr_outpost_outside,
+/area/hangar/agni)
 "XM" = (
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 8
@@ -519,16 +510,16 @@
 /obj/effect/turf_decal/trimline/opaque/bar/corner{
 	dir = 8
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "YS" = (
 /obj/machinery/light/floor/hangar,
 /obj/effect/turf_decal/corner/opaque/tan{
 	dir = 10
 	},
 /obj/effect/turf_decal/trimline/opaque/bar/line,
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 "Ze" = (
 /obj/effect/turf_decal/corner/opaque/tan/three_quarters{
 	dir = 4
@@ -536,142 +527,142 @@
 /obj/effect/turf_decal/trimline/opaque/bar/filled/shrink_ccw{
 	dir = 1
 	},
-/turf/open/floor/hangar/plasteel/dark,
-/area/hangar)
+/turf/open/floor/plasteel/tech/ngr_outpost_outside,
+/area/hangar/agni)
 
 (1,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (2,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (3,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (4,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 Ze
 nX
 sV
@@ -698,63 +689,63 @@ Br
 Ze
 nX
 sV
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
 "}
 (5,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-Bv
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
 xt
 jW
-xQ
-xQ
+ac
+ac
 dL
-xQ
+ac
 PN
-xQ
-xQ
+ac
+ac
 dL
-xQ
-xQ
-xQ
-xQ
+ac
+ac
+ac
+ac
 dL
-xQ
+ac
 PN
-xQ
-xQ
+ac
+ac
 dL
-xQ
-xQ
-Bv
+ac
+ac
+ab
 xt
 jW
-sX
-aZ
-aZ
-aZ
+MP
+aa
+aa
+aa
 "}
 (6,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-Bv
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
 xt
 jW
 ze
@@ -777,25 +768,25 @@ ze
 ze
 ze
 ze
-Bv
+ab
 xt
 jW
 mg
-aZ
-aZ
-aZ
+aa
+aa
+aa
 "}
 (7,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-lh
-Bv
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+Uc
+ab
 xt
 jW
 tS
@@ -818,25 +809,25 @@ tS
 tS
 tS
 zv
-Bv
+ab
 xt
 jW
 MP
-aZ
-aZ
-aZ
+aa
+aa
+aa
 "}
 (8,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 MP
-Bv
+ab
 xt
 jW
 tS
@@ -859,25 +850,25 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
 xW
-aZ
-aZ
-aZ
+aa
+aa
+aa
 "}
 (9,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 mg
-Bv
+ab
 xt
 jW
 Cb
@@ -900,25 +891,25 @@ tS
 tS
 tS
 Cb
-Bv
+ab
 xt
 jW
-sX
-aZ
-aZ
-aZ
+MP
+aa
+aa
+aa
 "}
 (10,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 MP
-Bv
+ab
 xt
 jW
 tS
@@ -941,25 +932,25 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
-sX
-sX
-aZ
-aZ
+MP
+MP
+aa
+aa
 "}
 (11,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-sX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+MP
 vu
-Bv
+ab
 xt
 YS
 tS
@@ -986,21 +977,21 @@ vz
 xt
 jW
 vu
-sX
-aZ
-aZ
+MP
+aa
+aa
 "}
 (12,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-sX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+MP
 vu
-Bv
+ab
 xt
 jW
 tS
@@ -1023,25 +1014,25 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
 vu
-sX
-aZ
-aZ
+MP
+aa
+aa
 "}
 (13,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-sX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+MP
 XF
-Bv
+ab
 xt
 jW
 tS
@@ -1064,25 +1055,25 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
 Jo
 AD
-aZ
-aZ
+aa
+aa
 "}
 (14,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-sX
+aa
+aa
+aa
+aa
+aa
+aa
+MP
 mg
 MP
-Bv
+ab
 xt
 jW
 Cb
@@ -1105,25 +1096,25 @@ tS
 tS
 tS
 Cb
-Bv
+ab
 xt
 jW
 vu
 MP
-sX
-aZ
+MP
+aa
 "}
 (15,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-lh
+aa
+aa
+aa
+aa
+aa
+aa
+Uc
 vu
 MP
-Bv
+ab
 xt
 jW
 tS
@@ -1146,25 +1137,25 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
 vu
 XF
-sX
-aZ
+MP
+aa
 "}
 (16,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 Ow
-Bv
+ab
 xt
 jW
 tS
@@ -1187,25 +1178,25 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
 vu
 MP
-sX
-aZ
+MP
+aa
 "}
 (17,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-sX
-Bv
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+MP
+ab
 xt
 jW
 tS
@@ -1228,25 +1219,25 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
 vu
 mg
-lh
-aZ
+Uc
+aa
 "}
 (18,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-Bv
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
 xt
 jW
 tS
@@ -1269,20 +1260,20 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
 MP
-sX
-aZ
-aZ
+MP
+aa
+aa
 "}
 (19,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 aZ
 aZ
 mm
@@ -1310,20 +1301,20 @@ tS
 tS
 tS
 Cb
-Bv
+ab
 xt
 jW
 mg
-aZ
-aZ
-aZ
+aa
+aa
+aa
 "}
 (20,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 aZ
 aZ
 mm
@@ -1351,25 +1342,25 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
 Jo
-aZ
-aZ
-aZ
+aa
+aa
+aa
 "}
 (21,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 aZ
 aZ
 mm
 nc
-lg
+tz
 xt
 YS
 tS
@@ -1395,22 +1386,22 @@ tS
 vz
 xt
 jW
-sX
-aZ
-aZ
-aZ
+MP
+aa
+aa
+aa
 "}
 (22,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 aZ
 aZ
 mm
 oP
-lg
+tz
 xt
 jW
 tS
@@ -1433,20 +1424,20 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
-sX
-aZ
-aZ
-aZ
+MP
+aa
+aa
+aa
 "}
 (23,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 mm
 mm
 mm
@@ -1474,20 +1465,20 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
 "}
 (24,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 mm
 mo
 pm
@@ -1515,25 +1506,25 @@ tS
 tS
 tS
 Cb
-Bv
+ab
 xt
 jW
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
 "}
 (25,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 mm
 fm
 mm
 hI
-lg
+tz
 xt
 jW
 tS
@@ -1556,20 +1547,20 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
 "}
 (26,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 mm
 al
 KV
@@ -1597,26 +1588,26 @@ tS
 tS
 tS
 tS
-Bv
+ab
 xt
 jW
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
 "}
 (27,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 mm
 mm
 qV
 mm
 Qz
-tz
+ac
 XM
 bL
 bL
@@ -1638,26 +1629,26 @@ bL
 bL
 bL
 bL
-BY
+ad
 xt
 jW
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
 "}
 (28,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 mm
 rX
 qO
 mm
 rI
-tz
+ac
 xt
 xt
 xt
@@ -1682,28 +1673,26 @@ xt
 xt
 xt
 jW
-sX
-aZ
-aZ
-aZ
+MP
+aa
+aa
+aa
 "}
 (29,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
 mm
 mm
 mm
 mm
-mW
+Su
 Oh
 Oh
 Oh
 yK
-Oh
-Oh
 Oh
 ny
 Oh
@@ -1718,179 +1707,181 @@ Oh
 Oh
 Oh
 Oh
+Oh
+Oh
 yK
 Oh
 Oh
 Oh
-BS
+Ap
 Jo
-aZ
-aZ
-aZ
+aa
+aa
+aa
 "}
 (30,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-mm
-mg
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+aa
+MP
+MP
+MP
+MP
+SF
+xt
+nE
+MP
 MP
 vu
 vu
-Jo
-MP
-MP
-aZ
-aZ
-aZ
-aZ
-sX
+vu
+vu
 mg
 vu
 vu
 vu
 MP
 Uc
-sX
-aZ
-aZ
+MP
+aa
+aa
 "}
 (31,1,1) = {"
-aZ
-aZ
-aZ
-mm
-aZ
-aZ
-mm
-aZ
-aZ
-mm
-aZ
-aZ
-mm
-aZ
-aZ
-mm
-mm
-mm
-mm
-mm
-Tl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+MP
+MP
+vu
 SF
-SF
+xt
 nE
 MP
-aZ
-aZ
-aZ
-aZ
-sX
-sX
+MP
+MP
+MP
+aa
+MP
+MP
 ev
 Ow
 Jo
-sX
-aZ
-aZ
-aZ
-aZ
+MP
+aa
+aa
+aa
+aa
 "}
 (32,1,1) = {"
 aZ
 aZ
 aZ
-Dd
-mY
-mY
-rJ
-mY
-mY
-rJ
-mY
-mY
-rJ
-mY
-mY
-Dd
-mY
-mY
-Uv
-fS
-Ve
-dH
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+oy
 rS
-nd
-mg
+rS
+rS
+rS
+MP
+MP
 vu
-aZ
-aZ
-aZ
-aZ
-sX
-sX
-sX
-sX
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+MP
+MP
+MP
+MP
+aa
+aa
+aa
+aa
+aa
 "}
 (33,1,1) = {"
 aZ
 aZ
 aZ
-Dd
 QI
-QI
-eo
-QI
-QI
-eo
-QI
-QI
-eo
-QI
-QI
+mY
+mY
+rJ
+mY
+mY
+rJ
+mY
+mY
+rJ
 mm
 mY
 mY
 mY
-fS
-oR
-iM
-qY
-nd
+mY
+Uv
+mm
+Ve
+bL
+bL
+bL
+Wl
+Tl
 vu
-XF
-aZ
-aZ
-aZ
-aZ
-aZ
-sX
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+MP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (34,1,1) = {"
 aZ
@@ -1906,276 +1897,358 @@ rJ
 mY
 mY
 rJ
+mm
 mY
 mY
-Dd
 mY
 mY
 mY
 fS
-Su
-jc
-Ap
-nd
+oR
+xt
+xt
+xt
+ih
+Tl
 vu
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (35,1,1) = {"
 aZ
 aZ
 aZ
+Dd
+mY
+mY
+rJ
+mY
+mY
+rJ
+mY
+mY
+rJ
 mm
-aZ
-aZ
-mm
-aZ
-aZ
-mm
-aZ
-aZ
-mm
-aZ
-aZ
-mm
-mm
-mm
-mm
-mm
-ih
-ih
-Wl
-oy
-MP
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+mY
+mY
+mY
+mY
+mY
+fS
+oR
+iM
+xt
+iM
+jW
+Tl
+XF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (36,1,1) = {"
 aZ
 aZ
 aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-xW
-Uc
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+Dd
+mY
+mY
+rJ
+mY
+mY
+rJ
+mY
+mY
+rJ
+mm
+mY
+mY
+mY
+mY
+mY
+fS
+oR
+xt
+xt
+xt
+qY
+Tl
+MP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (37,1,1) = {"
 aZ
 aZ
 aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+QI
+mY
+mY
+rJ
+mY
+mY
+rJ
+mY
+mY
+rJ
+mm
+mY
+mY
+mY
+mY
+mY
+mm
+Su
+Oh
+Oh
+Oh
+Ap
+Tl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (38,1,1) = {"
 aZ
 aZ
 aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+mm
+eo
+af
+nd
+nd
+nd
+MP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (39,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+xW
+Uc
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}
 (40,1,1) = {"
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
-aZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(41,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(42,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 "}

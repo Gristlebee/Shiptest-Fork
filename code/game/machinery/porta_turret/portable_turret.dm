@@ -4,6 +4,7 @@
 	icon_state = "standard_stun"
 	density = TRUE
 	desc = "A turret that shoots at its enemies."
+	power_flags = POWER_ALLOW_WIRE | POWER_ALLOW_AREA
 	use_power = IDLE_POWER_USE
 	idle_power_usage = IDLE_DRAW_LOW
 	active_power_usage = ACTIVE_DRAW_HIGH
@@ -35,11 +36,11 @@
 	/// Stun mode projectile type
 	var/stun_projectile = /obj/projectile/beam/disabler
 	/// Sound of stun projectile
-	var/stun_projectile_sound = 'sound/weapons/plasma_cutter.ogg'
+	var/stun_projectile_sound = 'sound/weapons/melee/plasmacutter/plasma_cutter.ogg'
 	/// Lethal mode projectile type
 	var/lethal_projectile = /obj/projectile/beam/laser
 	/// Sound of lethal projectile
-	var/lethal_projectile_sound = 'sound/weapons/plasma_cutter.ogg'
+	var/lethal_projectile_sound = 'sound/weapons/melee/plasmacutter/plasma_cutter.ogg'
 
 	/// Power needed per shot
 	var/reqpower = 500
@@ -97,6 +98,7 @@
 
 /obj/machinery/porta_turret/Initialize()
 	. = ..()
+	GLOB.porta_turrets += src
 	if(!reaction_time)
 		reaction_time = shot_delay
 
@@ -108,6 +110,7 @@
 	spark_system.attach(src)
 
 /obj/machinery/porta_turret/Destroy()
+	GLOB.porta_turrets -= src
 	targets.Cut()
 	targets = null
 
@@ -576,13 +579,21 @@
 				our_turf = closer
 		else
 			var/target_dir = get_dir(our_turf, target)
-			for(var/d in list(0, -45, 45))
-				var/turf/closer = get_step(our_turf, turn(target_dir, d))
+			for(var/turn_angle in list(0, -45, 45))
+				var/turf/closer = get_step(our_turf, turn(target_dir, turn_angle))
 				if(istype(closer) && !closer.is_blocked_turf() && our_turf.Adjacent(closer))
 					our_turf = closer
 					break
 
 	if(!can_see(our_turf, target, scan_range))
+		return FALSE
+	if(!manual_control && smoke_blocks_ai_sight(our_turf, target, get_dist(our_turf, target)))
+		return FALSE
+
+	var/what_we_are_gonna_hit = get_firing_line_object(our_turf, target, lethal ? lethal_projectile : stun_projectile)
+	if (ismob(what_we_are_gonna_hit) && in_faction(what_we_are_gonna_hit)) // No friendly fire
+		return FALSE
+	else if(!(turret_flags & TURRET_FLAG_SHOOT_WALLS) && iswallturf(what_we_are_gonna_hit))
 		return FALSE
 
 	setDir(get_dir(our_turf, target))
@@ -628,17 +639,18 @@
 	shot.firer = src
 	shot.fired_from = src
 	shot.fire()
+	return shot
 
 /obj/machinery/porta_turret/proc/set_target(atom/movable/target = null)
 	if(current_target)
-		UnregisterSignal(current_target, COMSIG_PARENT_QDELETING)
+		UnregisterSignal(current_target, COMSIG_QDELETING)
 
 	retaliating = FALSE
 	current_target = target
 	target_beam.set_target(target)
 
 	if(current_target)
-		RegisterSignal(target, COMSIG_PARENT_QDELETING, PROC_REF(set_target))
+		RegisterSignal(target, COMSIG_QDELETING, PROC_REF(set_target))
 
 /obj/machinery/porta_turret/proc/set_state(on, new_lethal, new_flags)
 	if(!isnull(new_flags))

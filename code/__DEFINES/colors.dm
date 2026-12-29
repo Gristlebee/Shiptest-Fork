@@ -173,7 +173,7 @@
 
 /// Color used for default blood
 #define COLOR_BLOOD "#CC0000"
-
+#define COLOR_BLOOD_XENO "#05EE05"
 
 /*Planetary color defines*/
 
@@ -183,6 +183,6 @@
 #define COLOR_JUNGLEPLANET_LIGHT "#b39981"
 #define COLOR_ROCKPLANET_LIGHT "#db9e9f"
 #define COLOR_SANDPLANET_LIGHT "#EEEEEE" //EEEEEEEEEE
-#define COLOR_WASTEPLANET_LIGHT "#FA644B"
+#define COLOR_WASTEPLANET_LIGHT "#6957aa"
 #define COLOR_FOGGY_LIGHT "#849abf"
 #define COLOR_DESERTPLANET_LIGHT "#ffd2bd"

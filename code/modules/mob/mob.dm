@@ -192,8 +192,8 @@
  * * ignored_mob (optional) doesn't show any message to a given mob if TRUE.
  */
 /atom/proc/visible_message(message, self_message, blind_message, vision_distance = DEFAULT_MESSAGE_RANGE, list/ignored_mobs, visible_message_flags = NONE, separation = " ")
-	var/turf/T = get_turf(src)
-	if(!T)
+	var/turf/source_turf = get_turf(src)
+	if(!source_turf)
 		return
 
 	if(!islist(ignored_mobs))
@@ -204,36 +204,40 @@
 	if(self_message)
 		hearers -= src
 
-	for(var/mob/M in hearers)
-		if(!M.client)
+	for(var/mob/listener in hearers)
+		if(!listener.client)
 			continue
 
 		var/msg = message
 
 		//This entire if/else chain could be in two lines but isn't for readibilties sake.
-		if(M.see_invisible < invisibility)//if src is invisible to M
+		if(listener.see_invisible < invisibility)//if src is invisible to listener
 			msg = blind_message
-		else if(T != loc && T != src) //if src is inside something and not a turf.
+		else if(source_turf != loc && source_turf != src) //if src is inside something and not a turf.
 			msg = blind_message
-		else if(T.lighting_object && T.lighting_object.invisibility <= M.see_invisible && T.is_softly_lit()) //if it is too dark.
+		else if(source_turf.lighting_object && source_turf.lighting_object.invisibility <= listener.see_invisible && source_turf.is_softly_lit()) //if it is too dark.
 			msg = blind_message
 		else if(visible_message_flags & EMOTE_MESSAGE)
 			var/shown_name = name
-			if(M.mind?.guestbook && ishuman(src))
+			if(ishuman(src))
 				var/mob/living/carbon/human/human_source = src
-				var/known_name = M.mind.guestbook.get_known_name(M, src, human_source.get_face_name())
-				if(known_name)
-					shown_name = known_name
+				if(isobserver(listener))
+					shown_name = human_source.real_name
+				else if(listener.mind?.guestbook)
+					var/face_name = human_source.get_face_name()
+					var/known_name = listener.mind.guestbook.get_known_name(listener, src, face_name)
+					if(known_name)
+						shown_name = known_name
 
 			msg = span_emote("<b>[shown_name]</b>[separation][message]")
 
 		if(!msg)
 			continue
 
-		if(visible_message_flags & EMOTE_MESSAGE && runechat_prefs_check(M, visible_message_flags))
-			M.create_chat_message(src, raw_message = message, runechat_flags = visible_message_flags)
+		if(visible_message_flags & EMOTE_MESSAGE && runechat_prefs_check(listener, visible_message_flags))
+			listener.create_chat_message(src, raw_message = message, runechat_flags = visible_message_flags)
 
-		M.show_message(msg, MSG_VISUAL, blind_message, MSG_AUDIBLE)
+		listener.show_message(msg, MSG_VISUAL, blind_message, MSG_AUDIBLE)
 
 
 ///Adds the functionality to self_message.
@@ -323,7 +327,7 @@
 	return null
 
 ///Is the mob incapacitated
-/mob/proc/incapacitated(ignore_restraints = FALSE, ignore_grab = FALSE, check_immobilized = FALSE)
+/mob/proc/is_incapacitated(ignore_restraints = FALSE, ignore_grab = FALSE, check_immobilized = FALSE)
 	return
 
 /**
@@ -490,7 +494,8 @@
 	if(is_blind() && !blind_examine_check(examinify)) //blind people see things differently (through touch)
 		return
 
-	face_atom(examinify)
+	if(examinify != src)
+		face_atom(examinify)
 
 	var/list/result
 	if(client)
@@ -498,7 +503,7 @@
 		if(isnull(client.recent_examines[examinify]) || client.recent_examines[examinify] < world.time)
 			result = examinify.examine(src)
 			client.recent_examines[examinify] = world.time + EXAMINE_MORE_TIME // set the value to when the examine cooldown ends
-			RegisterSignal(examinify, COMSIG_PARENT_QDELETING, PROC_REF(clear_from_recent_examines), override=TRUE) // to flush the value if deleted early
+			RegisterSignal(examinify, COMSIG_QDELETING, PROC_REF(clear_from_recent_examines), override=TRUE) // to flush the value if deleted early
 			addtimer(CALLBACK(src, PROC_REF(clear_from_recent_examines), examinify), EXAMINE_MORE_TIME)
 			handle_eye_contact(examinify)
 		else
@@ -524,7 +529,7 @@
 
 /mob/living/blind_examine_check(atom/examined_thing)
 	//need to be next to something and awake
-	if(!in_range(examined_thing, src) || incapacitated())
+	if(!in_range(examined_thing, src) || is_incapacitated())
 		to_chat(src, span_warning("Something is there, but you can't see it!"))
 		return FALSE
 	//also neeed an empty hand, and you can only initiate as many examines as you have hands
@@ -565,7 +570,7 @@
 
 	if(!client)
 		return
-	UnregisterSignal(A, COMSIG_PARENT_QDELETING)
+	UnregisterSignal(A, COMSIG_QDELETING)
 	LAZYREMOVE(client.recent_examines, A)
 
 /**
@@ -653,7 +658,7 @@
 	if(ismecha(loc))
 		return
 
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 
 	var/obj/item/I = get_active_held_item()
@@ -673,7 +678,7 @@
 		var/obj/mecha/mech = loc
 		return mech.handle_unique_action(src)
 
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 
 	var/obj/item/I = get_active_held_item()
@@ -713,7 +718,7 @@
 
 	if(ismecha(loc))
 		return
-	if(incapacitated())
+	if(is_incapacitated())
 		return
 
 	var/obj/item/I = get_active_held_item()
@@ -784,6 +789,9 @@
 	set name = "Respawn"
 	set category = "OOC"
 
+	return_to_lobby()
+
+/mob/proc/return_to_lobby()
 	if ((stat != DEAD || !(SSticker)) || !isobserver(usr))
 		to_chat(usr, span_boldnotice("You must be dead to use this!"))
 		return
@@ -828,15 +836,15 @@
 		log_game("[key_name(usr)] AM failed due to disconnect.")
 		return
 
-	var/mob/dead/new_player/M = new /mob/dead/new_player()
+	var/mob/dead/new_player/lobby_mob = new /mob/dead/new_player()
 	if(!client)
 		log_game("[key_name(usr)] AM failed due to disconnect.")
-		qdel(M)
+		qdel(lobby_mob)
 		return
 
-	M.key = key
-//	M.Login()	//wat
-	return
+	lobby_mob.key = key
+//	lobby_mob.Login()	//wat
+	return lobby_mob
 
 
 /**
@@ -874,12 +882,6 @@
 		var/t1 = text("window=[href_list["mach_close"]]")
 		unset_machine()
 		src << browse(null, t1)
-
-	if(href_list["flavor_more"])
-		var/datum/browser/popup = new(usr, "[name]'s flavor text", "[name]'s Flavor Text (expanded)", 500, 200)
-		popup.set_content(text("<HTML><HEAD><TITLE>[]</TITLE></HEAD><BODY><TT>[]</TT></BODY></HTML>", "[name]'s flavor text (expanded)", replacetext(flavor_text, "\n", "<BR>")))
-		popup.open()
-		return
 
 	if(user != src)
 		if(href_list["item"] && user.canUseTopic(src, BE_CLOSE, NO_DEXTERITY))
@@ -1132,25 +1134,6 @@
 			return FALSE
 	return ..()
 
-///Call back post buckle to a mob to offset your visual height
-/mob/post_buckle_mob(mob/living/M)
-	var/height = M.get_mob_buckling_height(src)
-	M.pixel_y = initial(M.pixel_y) + height
-	if(M.layer <= layer) //make sure they stay above our current layer
-		M.layer = layer + 0.1
-///Call back post unbuckle from a mob, (reset your visual height here)
-/mob/post_unbuckle_mob(mob/living/M)
-	M.layer = initial(M.layer)
-	M.pixel_y = initial(M.pixel_y)
-
-///returns the height in pixel the mob should have when buckled to another mob.
-/mob/proc/get_mob_buckling_height(mob/seat)
-	if(isliving(seat))
-		var/mob/living/L = seat
-		if(L.mob_size <= MOB_SIZE_SMALL) //being on top of a small mob doesn't put you very high.
-			return 0
-	return 9
-
 ///can the mob be buckled to something by default?
 /mob/proc/can_buckle()
 	return 1
@@ -1390,6 +1373,8 @@
 	VV_DROPDOWN_OPTION(VV_HK_DIRECT_CONTROL, "Assume Direct Control")
 	VV_DROPDOWN_OPTION(VV_HK_GIVE_DIRECT_CONTROL, "Give Direct Control")
 	VV_DROPDOWN_OPTION(VV_HK_OFFER_GHOSTS, "Offer Control to Ghosts")
+	if(istype(ai_controller, /datum/ai_controller/basic_controller))
+		VV_DROPDOWN_OPTION(VV_HK_AI_SET_HOME, "Set AI Home")
 
 /mob/vv_do_topic(list/href_list)
 	. = ..()
@@ -1441,6 +1426,12 @@
 		if(!check_rights(NONE))
 			return
 		offer_control(src)
+	if(href_list[VV_HK_AI_SET_HOME])
+		if(!check_rights(R_DEBUG))
+			return
+		var/datum/ai_controller/basic_controller/basic_controller = ai_controller
+		if(istype(basic_controller))
+			basic_controller.admin_set_home(usr)
 
 /**
  * extra var handling for the logging var
@@ -1487,9 +1478,9 @@
 /mob/proc/set_stat(new_stat)
 	if(new_stat == stat)
 		return
-	SEND_SIGNAL(src, COMSIG_MOB_STATCHANGE, new_stat)
 	. = stat
 	stat = new_stat
+	SEND_SIGNAL(src, COMSIG_MOB_STATCHANGE, new_stat, .)
 
 /// Used for typing indicator, relevant on /living level
 /mob/proc/set_typing_indicator(state)
@@ -1537,10 +1528,10 @@
 
 /mob/proc/set_active_storage(new_active_storage)
 	if(active_storage)
-		UnregisterSignal(active_storage, COMSIG_PARENT_QDELETING)
+		UnregisterSignal(active_storage, COMSIG_QDELETING)
 	active_storage = new_active_storage
 	if(active_storage)
-		RegisterSignal(active_storage, COMSIG_PARENT_QDELETING, PROC_REF(active_storage_deleted))
+		RegisterSignal(active_storage, COMSIG_QDELETING, PROC_REF(active_storage_deleted))
 
 /mob/proc/active_storage_deleted(datum/source)
 	SIGNAL_HANDLER

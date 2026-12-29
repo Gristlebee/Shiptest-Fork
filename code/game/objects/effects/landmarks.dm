@@ -347,10 +347,6 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark/start/new_player)
 	name = "Emergency response team briefing officer spawn"
 	icon_state = "ert_brief_spawn"
 
-/obj/effect/landmark/salesman
-	name = "Salesman spawn"
-	icon_state = "ert_spawn"
-
 //ninja energy nets teleport victims here
 /obj/effect/landmark/holding_facility
 	name = "Holding Facility"
@@ -463,6 +459,8 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark/start/new_player)
 			dock_x = template.height - template.port_y_offset
 			dock_y = template.port_x_offset - 1
 	var/obj/docking_port/stationary/dock = new(locate(x + offset_x + dock_x, y + offset_y + dock_y, z), dock_holder)
+	if(name != "subship dock") //if you bothered to name it
+		dock.name = name
 	dock.roundstart_template = subship_template
 	dock.outpost_special_dock_perms = outpost_docker
 	dock.load_template_on_initialize = load_on_init

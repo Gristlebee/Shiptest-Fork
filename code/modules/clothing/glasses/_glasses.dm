@@ -69,15 +69,30 @@
 
 /obj/item/clothing/glasses/meson
 	name = "optical meson scanner"
-	desc = "Used by engineering and mining staff to see basic structural and terrain layouts through walls, regardless of lighting conditions."
+	desc = "A form of protective eyeware common in the mining industry. Alongside the usual impact protection, it provides greater visibilty in low-light environments and a limited ability to analyze the mineral content of rocks."
 	icon_state = "mesongoggles"
 	item_state = "meson"
 	darkness_view = 2
-	vision_flags = SEE_TURFS
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	glass_colour_type = /datum/client_colour/glass_colour/lightgreen
 	flags_cover = GLASSESCOVERSEYES | SEALS_EYES
 
+/obj/item/clothing/glasses/meson/Initialize()
+	. = ..()
+	START_PROCESSING(SSobj, src)
+
+/obj/item/clothing/glasses/meson/Destroy()
+	STOP_PROCESSING(SSobj, src)
+	return ..()
+
+/obj/item/clothing/glasses/meson/process(seconds_per_tick)
+	if(!ishuman(loc))
+		return
+	var/mob/living/carbon/human/user = loc
+	if(user.glasses != src)
+		return
+	var/turf/where_we_are = get_turf(src)
+	mineral_scan_pulse(where_we_are, 5)
 
 /obj/item/clothing/glasses/meson/night
 	name = "night vision meson scanner"
@@ -127,9 +142,12 @@
 	darkness_view = 8
 	flash_protect = FLASH_PROTECTION_SENSITIVE
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE
-	glass_colour_type = /datum/client_colour/glass_colour/green
 	supports_variations = VOX_VARIATION
 	flags_cover = GLASSESCOVERSEYES | SEALS_EYES
+	unique_reskin = list(
+		"mono-eye" = "night",
+		"bino-eye" = "nightalt",
+	)
 
 /obj/item/clothing/glasses/eyepatch
 	name = "eyepatch"
@@ -140,11 +158,42 @@
 
 /obj/item/clothing/glasses/eyepatch/AltClick(mob/user)
 	. = ..()
+	flip_eyepatch(user)
+
+/obj/item/clothing/glasses/eyepatch/proc/flip_eyepatch(mob/user)
 	flipped = !flipped
-	to_chat(user, span_notice("You shift the eyepatch to cover the [flipped == 0 ? "right" : "left"] eye."))
+	if(user)
+		to_chat(user, span_notice("You shift the eyepatch to cover the [flipped == 0 ? "right" : "left"] eye."))
 	icon_state = "eyepatch-[flipped]"
 	item_state = "eyepatch-[flipped]"
 	update_appearance()
+	if (!ismob(loc))
+		return
+	var/mob/wearer = loc
+	wearer.update_inv_glasses()
+	if (!ishuman(user))
+		return
+	var/mob/living/carbon/human/human_wearer = user
+	if (human_wearer.get_eye_scars() & (flipped ? RIGHT_EYE_SCAR : LEFT_EYE_SCAR))
+		tint = INFINITY
+	else
+		tint = initial(tint)
+	human_wearer.update_tint()
+
+/obj/item/clothing/glasses/eyepatch/equipped(mob/living/user, slot)
+	if (!ishuman(user))
+		return ..()
+	var/mob/living/carbon/human/human_user = user
+	// lol lmao
+	if (human_user.get_eye_scars() & (flipped ? RIGHT_EYE_SCAR : LEFT_EYE_SCAR))
+		tint = INFINITY
+	else
+		tint = initial(tint)
+	return ..()
+
+/obj/item/clothing/glasses/eyepatch/dropped(mob/living/user)
+	. = ..()
+	tint = initial(tint)
 
 /obj/item/clothing/glasses/eyepatch/examine(mob/user)
 	. = ..()
@@ -205,6 +254,17 @@
 	desc = "More expensive, more fragile and much less practical, but oh so fashionable."
 	icon_state = "thin_glasses"
 
+/obj/item/clothing/glasses/regular/pincher
+	name = "pincher glasses"
+	desc = "Armless glasses that clip onto the face of the wearer. Perfect for old timey professors and those without ears."
+	icon_state = "glasses_pincher"
+	item_state = "glasses_pincher"
+
+/obj/item/clothing/glasses/regular/pincher/thin
+	name = "thin pincher glasses"
+	desc = "Armless glasses that clip onto the face of the wearer. These ones are thinner and much more stylish."
+	icon_state = "glasses_pincher_thin"
+
 //Here lies green glasses, so ugly they died. RIP
 
 /obj/item/clothing/glasses/sunglasses
@@ -256,6 +316,7 @@
 	desc = "Protects the eyes from bright flashes; approved by the mad scientist association."
 	icon_state = "welding-g"
 	item_state = "welding-g"
+	alternate_worn_layer = FACEMASK_LAYER
 	actions_types = list(/datum/action/item_action/toggle)
 	flash_protect = FLASH_PROTECTION_WELDER
 	custom_materials = list(/datum/material/iron = 250)

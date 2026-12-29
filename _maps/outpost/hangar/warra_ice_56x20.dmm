@@ -1,0 +1,4963 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/indestructible/rock/schist,
+/area/hangar/yebiri_outdoors)
+"ab" = (
+/turf/closed/indestructible/titanium/nodiagnonal,
+/area/hangar/yebiri_outdoors)
+"ad" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"ae" = (
+/turf/open/floor/plating/asteroid/icerock/temperate,
+/area/hangar/yebiri_outdoors)
+"af" = (
+/obj/effect/landmark/outpost/hangar_dock,
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"ag" = (
+/turf/closed/indestructible/titanium/nodiagnonal,
+/area/hangar)
+"ai" = (
+/obj/effect/decal/fakelattice,
+/obj/effect/decal/cleanable/dirt{
+	color = "#808080"
+	},
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"aj" = (
+/obj/structure/window/reinforced/fulltile/shuttle/indestructible,
+/obj/structure/grille,
+/turf/open/floor/plating,
+/area/hangar)
+"al" = (
+/turf/closed/indestructible/rock/schist,
+/area/hangar)
+"an" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/landmark/outpost/shaft_number,
+/turf/open/floor/plasteel/patterned{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"ap" = (
+/obj/structure/flora/grass/green,
+/turf/open/floor/plating/asteroid/snow/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"as" = (
+/obj/structure/catwalk/over/plated_catwalk,
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"ax" = (
+/obj/machinery/light/floor,
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"ay" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white,
+/obj/structure/railing{
+	layer = 4.1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"aB" = (
+/obj/effect/decal/fakelattice,
+/obj/effect/decal/cleanable/dirt{
+	color = "#808080"
+	},
+/obj/effect/decal/cleanable/dirt{
+	color = "#808080"
+	},
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"aE" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/machinery/light/floor,
+/turf/open/floor/plasteel/patterned/cargo_one{
+	light_color = "#1B1D2E";
+	light_range = 2
+	},
+/area/hangar/yebiri_outdoors)
+"aG" = (
+/turf/open/floor/plating/asteroid/snow/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"aI" = (
+/obj/structure/flora/tree/dead,
+/turf/open/floor/plating/asteroid/snow/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"aM" = (
+/obj/structure/flora/grass/both,
+/obj/structure/flora/grass/both,
+/turf/open/floor/plating/asteroid/snow/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"aN" = (
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"aW" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 5
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/plasteel/patterned{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"aX" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"bq" = (
+/obj/effect/turf_decal/industrial/hatch/yellow,
+/obj/machinery/vending/coffee,
+/obj/effect/decal/cleanable/wrapping,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/plasteel/dark,
+/area/hangar)
+"cY" = (
+/obj/effect/turf_decal/borderfloor/corner,
+/obj/effect/turf_decal/siding/white{
+	dir = 9
+	},
+/obj/structure/railing{
+	dir = 9
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"dM" = (
+/obj/machinery/door/airlock{
+	dir = 4
+	},
+/obj/effect/turf_decal/industrial/warning/fulltile,
+/obj/machinery/door/firedoor/border_only{
+	dir = 4
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"eo" = (
+/obj/structure/sign/directions/supply{
+	dir = 1;
+	pixel_x = 32;
+	pixel_y = -5;
+	desc = "A direction sign, pointing out which way the Cargo Delivery Chute is."
+	},
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/plating/asteroid/snow/no_smooth/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"ez" = (
+/obj/effect/turf_decal/industrial/traffic{
+	dir = 1
+	},
+/obj/effect/turf_decal/industrial/traffic,
+/obj/machinery/door/poddoor/ert,
+/turf/open/floor/plasteel/patterned/brushed{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"fp" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/plating/asteroid/snow/no_smooth/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"fC" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"fP" = (
+/obj/machinery/conveyor/auto/outpost{
+	dir = 8
+	},
+/obj/machinery/holosign/random{
+	pixel_y = 30
+	},
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar)
+"gQ" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 9
+	},
+/obj/effect/turf_decal/siding/white,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"iY" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"jg" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/chair{
+	dir = 4
+	},
+/obj/structure/sign/departments/cargo/warra{
+	pixel_y = 29
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/hangar/yebiri_outdoors)
+"jk" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/plasteel/patterned{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"jJ" = (
+/obj/effect/decal/fakelattice,
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"kc" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/chair{
+	dir = 4
+	},
+/obj/item/cigbutt{
+	pixel_x = 3;
+	pixel_y = 13
+	},
+/turf/open/floor/plasteel/tech/grid,
+/area/hangar/yebiri_outdoors)
+"kj" = (
+/obj/effect/turf_decal/industrial/caution,
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"kt" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/effect/turf_decal/borderfloor,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"ll" = (
+/obj/effect/decal/fakelattice,
+/obj/effect/decal/cleanable/sprayweb{
+	color = "#808080";
+	name = "web"
+	},
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"lD" = (
+/obj/machinery/conveyor/auto/outpost,
+/obj/structure/plasticflaps/outpost,
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"lT" = (
+/obj/structure/railing/corner{
+	dir = 1
+	},
+/turf/open/floor/plating/asteroid/snow/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"mu" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 9
+	},
+/obj/effect/turf_decal/siding/white/corner,
+/obj/structure/railing/corner{
+	layer = 4.1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"mX" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/effect/turf_decal/industrial/warning{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"oo" = (
+/obj/machinery/light/dim/directional/north,
+/obj/machinery/conveyor/auto/outpost{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar)
+"oq" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/machinery/light/small/directional/east{
+	pixel_y = -8
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"oy" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white/corner{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing/corner{
+	dir = 8;
+	layer = 4.1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"oO" = (
+/obj/structure/railing/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/borderfloor,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"pb" = (
+/obj/structure/catwalk/over/plated_catwalk,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"pC" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 10
+	},
+/obj/effect/turf_decal/siding/white/corner{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"pD" = (
+/obj/effect/turf_decal/industrial/traffic{
+	dir = 4
+	},
+/obj/effect/turf_decal/industrial/traffic{
+	dir = 8
+	},
+/obj/machinery/door/airlock{
+	dir = 8
+	},
+/obj/effect/landmark/outpost/elevator_machine,
+/turf/open/floor/plasteel/patterned/brushed{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"pM" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/machinery/light/floor,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/cargo_one{
+	light_color = "#1B1D2E";
+	light_range = 2
+	},
+/area/hangar/yebiri_outdoors)
+"qq" = (
+/obj/effect/decal/fakelattice,
+/obj/effect/decal/cleanable/dirt{
+	color = "#808080"
+	},
+/obj/effect/decal/cleanable/glass{
+	dir = 8;
+	color = "#808080"
+	},
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"qH" = (
+/obj/effect/decal/cleanable/oil/streak,
+/obj/effect/turf_decal/arrows,
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"sp" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 9
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"sE" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white/corner,
+/obj/structure/railing/corner,
+/obj/machinery/light/small/directional/east{
+	pixel_y = -8
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"sN" = (
+/obj/effect/decal/fakelattice,
+/obj/effect/decal/cleanable/oil,
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"tM" = (
+/obj/effect/turf_decal/arrows,
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"tZ" = (
+/obj/effect/turf_decal/industrial/warning,
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"uc" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/white/corner{
+	dir = 4
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"uy" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"vh" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/effect/turf_decal/industrial/warning{
+	dir = 8
+	},
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"vl" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 6
+	},
+/obj/effect/turf_decal/siding/white/corner{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"vM" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"wc" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/effect/turf_decal/industrial/warning,
+/obj/effect/decal/cleanable/ash,
+/turf/open/floor/plasteel/tech/grid,
+/area/hangar/yebiri_outdoors)
+"wd" = (
+/obj/machinery/conveyor/auto/outpost{
+	dir = 10
+	},
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar)
+"wx" = (
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"wz" = (
+/obj/structure/plasticflaps/outpost,
+/obj/machinery/conveyor/auto/outpost{
+	dir = 5;
+	verted = -1
+	},
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"wL" = (
+/obj/structure/sign/departments/cargo/warra,
+/turf/closed/indestructible/titanium/nodiagnonal,
+/area/hangar/yebiri_outdoors)
+"xf" = (
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/asteroid/snow/no_smooth/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"xj" = (
+/obj/structure/plasticflaps/outpost,
+/obj/machinery/conveyor/auto/outpost{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"xt" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"xy" = (
+/obj/effect/decal/fakelattice{
+	layer = 2.010
+	},
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"xE" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/effect/turf_decal/industrial/warning{
+	dir = 4
+	},
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"xT" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/obj/effect/turf_decal/borderfloor{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"zi" = (
+/obj/effect/turf_decal/industrial/hatch/yellow,
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar)
+"zG" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing{
+	layer = 4.1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Ag" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/machinery/light/floor,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/cargo_one{
+	light_color = "#1B1D2E";
+	light_range = 2
+	},
+/area/hangar/yebiri_outdoors)
+"Bh" = (
+/obj/machinery/door/airlock/outpost,
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"Bw" = (
+/obj/effect/turf_decal/industrial/loading,
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"BB" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/obj/effect/turf_decal/borderfloor/corner{
+	dir = 4
+	},
+/obj/structure/railing{
+	layer = 4.1;
+	dir = 10
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Cs" = (
+/obj/structure/catwalk/over/plated_catwalk,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Cv" = (
+/obj/structure/closet/crate/bin,
+/obj/effect/turf_decal/industrial/outline/yellow,
+/obj/machinery/light/small/directional/east{
+	pixel_y = 8
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/newscaster/security_unit/directional/east{
+	pixel_y = -6
+	},
+/turf/open/floor/plasteel/dark,
+/area/hangar)
+"Dk" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Dt" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/closed/indestructible/titanium/nodiagnonal,
+/area/hangar)
+"Eg" = (
+/obj/effect/decal/fakelattice,
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"EC" = (
+/obj/machinery/disposal/deliveryChute{
+	dir = 1
+	},
+/obj/structure/disposalpipe/trunk{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"Fs" = (
+/obj/structure/flora/rock/pile/icy,
+/turf/open/floor/plating/asteroid/snow/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Fu" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 6
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/landmark/outpost/hangar_numbers,
+/turf/open/floor/plasteel/patterned{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"GL" = (
+/obj/effect/turf_decal/borderfloor/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 5
+	},
+/obj/structure/railing{
+	dir = 5
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Ho" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/effect/turf_decal/industrial/warning{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Hr" = (
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"HC" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 5
+	},
+/obj/effect/turf_decal/siding/white/corner{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Iy" = (
+/obj/structure/flora/grass/green,
+/turf/open/floor/plating/asteroid/snow/no_smooth/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Jh" = (
+/obj/effect/decal/fakelattice,
+/obj/effect/decal/cleanable/dirt{
+	color = "#808080"
+	},
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"KH" = (
+/obj/structure/flora/grass/both,
+/turf/open/floor/plating/asteroid/snow/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"LI" = (
+/turf/open/floor/plating/asteroid/snow/no_smooth/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Ms" = (
+/obj/effect/turf_decal/corner/opaque/neutral,
+/obj/effect/turf_decal/siding/white,
+/obj/structure/railing{
+	layer = 4.1
+	},
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"MB" = (
+/obj/effect/decal/fakelattice,
+/obj/effect/decal/cleanable/greenglow{
+	color = "#808080"
+	},
+/obj/effect/decal/cleanable/dirt{
+	color = "#808080"
+	},
+/obj/effect/decal/cleanable/dirt{
+	color = "#808080"
+	},
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"NE" = (
+/obj/structure/flora/tree/pine,
+/turf/open/floor/plating/asteroid/snow/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"OC" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing{
+	layer = 4.1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"OZ" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Pk" = (
+/obj/structure/railing{
+	dir = 9;
+	layer = 2.8
+	},
+/turf/open/floor/plating/asteroid/snow/no_smooth/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Pu" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"PW" = (
+/obj/effect/turf_decal/borderfloor/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 6
+	},
+/obj/structure/railing{
+	layer = 4.1;
+	dir = 6
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"QY" = (
+/obj/structure/flora/grass/both,
+/turf/open/floor/plating/asteroid/snow/no_smooth/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Rl" = (
+/obj/structure/catwalk/over/plated_catwalk,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Rs" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"RC" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"RI" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Sk" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 9
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/plasteel/patterned{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"SC" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"SS" = (
+/obj/effect/decal/fakelattice,
+/obj/effect/decal/cleanable/dirt{
+	color = "#808080"
+	},
+/obj/effect/decal/cleanable/sprayweb{
+	color = "#808080";
+	name = "web"
+	},
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"Tj" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/effect/turf_decal/industrial/warning{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Uo" = (
+/obj/structure/chair{
+	dir = 1
+	},
+/obj/effect/turf_decal/borderfloor{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/white,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/brushed{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"UB" = (
+/obj/machinery/conveyor/auto/outpost{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar)
+"UD" = (
+/obj/machinery/conveyor/auto/outpost,
+/obj/effect/landmark/outpost/hangar_crate_spawner,
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"UF" = (
+/obj/effect/turf_decal/industrial/outline/yellow,
+/turf/open/floor/plasteel/tech/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"UJ" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Vo" = (
+/obj/structure/disposalpipe/trunk{
+	dir = 4
+	},
+/obj/machinery/conveyor/auto/outpost{
+	dir = 1
+	},
+/obj/structure/disposaloutlet{
+	dir = 1
+	},
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"VH" = (
+/obj/effect/turf_decal/corner/opaque/neutral,
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/obj/structure/rack,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/suit/hooded/wintercoat{
+	pixel_y = 3
+	},
+/obj/item/clothing/suit/hooded/wintercoat{
+	pixel_y = 3
+	},
+/obj/item/clothing/suit/hooded/wintercoat{
+	pixel_y = 6
+	},
+/obj/item/clothing/suit/hooded/wintercoat{
+	pixel_y = 6
+	},
+/obj/structure/railing{
+	layer = 4.1;
+	dir = 10
+	},
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"VX" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 10
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"WP" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/light/dim/directional/west,
+/turf/open/floor/plasteel/patterned{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"WQ" = (
+/obj/effect/decal/fakelattice{
+	layer = 2.010
+	},
+/obj/effect/landmark/outpost/elevator{
+	shaft = "1"
+	},
+/turf/open/floor/plasteel/elevatorshaft{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"XB" = (
+/obj/effect/turf_decal/borderfloor,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"XO" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 6
+	},
+/obj/effect/turf_decal/corner/opaque/neutral,
+/obj/structure/rack,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/suit/hooded/wintercoat,
+/obj/item/clothing/suit/hooded/wintercoat{
+	pixel_y = 3
+	},
+/obj/item/clothing/suit/hooded/wintercoat{
+	pixel_y = 3
+	},
+/obj/item/clothing/suit/hooded/wintercoat{
+	pixel_y = 6
+	},
+/obj/item/clothing/suit/hooded/wintercoat{
+	pixel_y = 6
+	},
+/obj/structure/railing{
+	layer = 4.1;
+	dir = 6
+	},
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"XU" = (
+/obj/structure/chair{
+	dir = 1
+	},
+/obj/effect/turf_decal/borderfloor{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/white,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/machinery/light/small/directional/east{
+	pixel_y = -8
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/elevator_call_button{
+	dir = 8;
+	pixel_x = 25;
+	pixel_y = 6
+	},
+/obj/effect/landmark/outpost/elevator_machine{
+	shaft = "1"
+	},
+/turf/open/floor/plasteel/patterned/brushed{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"Yd" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"YB" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/plasteel/patterned{
+	planetary_atmos = 1
+	},
+/area/hangar)
+"YK" = (
+/obj/effect/turf_decal/borderfloor/full,
+/obj/effect/turf_decal/industrial/warning{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"YS" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/structure/catwalk/over/plated_catwalk,
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"YT" = (
+/obj/structure/catwalk/over/plated_catwalk,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/hangar/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"Zz" = (
+/obj/machinery/conveyor/auto/outpost{
+	dir = 6;
+	verted = -1
+	},
+/turf/open/floor/plasteel/tech,
+/area/hangar)
+"ZK" = (
+/obj/effect/turf_decal/borderfloor{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+"ZZ" = (
+/obj/effect/turf_decal/borderfloor,
+/obj/effect/turf_decal/siding/white{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/plasteel/patterned/brushed/warra_outpost/lit,
+/area/hangar/yebiri_outdoors)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aG
+aG
+aa
+aa
+aa
+ae
+aG
+aG
+aG
+aG
+aG
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aa
+aa
+Fs
+aG
+aG
+aG
+aG
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aG
+aG
+aG
+aI
+aG
+KH
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+KH
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aG
+aG
+aG
+aG
+KH
+aG
+aG
+aG
+KH
+aG
+aG
+aG
+KH
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+ap
+aG
+aG
+aG
+aG
+NE
+aG
+aG
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+aa
+aa
+aa
+aa
+aG
+aG
+aG
+NE
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+ap
+aG
+aG
+aG
+KH
+aG
+aG
+Fs
+aG
+KH
+aG
+aG
+aG
+aG
+aG
+NE
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+Fs
+aG
+ae
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+aa
+aa
+aa
+aG
+KH
+aG
+aG
+aG
+aG
+aG
+aG
+KH
+aG
+aG
+ap
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+KH
+aG
+aG
+aG
+aG
+aG
+NE
+aG
+aG
+aG
+aG
+aG
+aa
+aa
+aa
+"}
+(10,1,1) = {"
+aa
+aa
+ae
+aG
+aG
+aG
+aG
+aG
+NE
+aG
+aG
+aG
+aG
+Fs
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+KH
+aG
+ap
+aG
+aG
+aG
+aG
+aI
+aG
+aG
+aG
+aG
+aG
+aG
+NE
+aG
+ae
+aa
+aa
+"}
+(11,1,1) = {"
+aa
+aa
+ae
+aG
+aG
+NE
+aG
+aG
+aG
+aG
+aG
+aG
+ap
+aG
+aG
+aG
+KH
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+KH
+aG
+aG
+aG
+KH
+aG
+aG
+aG
+aG
+KH
+aG
+aG
+ae
+aa
+aa
+"}
+(12,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+aG
+LI
+QY
+LI
+LI
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+LI
+LI
+LI
+LI
+aG
+KH
+aG
+aa
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+aa
+aa
+aG
+KH
+aG
+LI
+cY
+ZK
+ad
+YK
+YK
+vh
+vh
+vh
+YK
+YK
+YK
+YK
+YK
+YK
+YK
+Tj
+YK
+YK
+YK
+YK
+vh
+vh
+YK
+sp
+xT
+BB
+LI
+aG
+aG
+aG
+aa
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+aG
+QY
+iY
+aE
+as
+xE
+xE
+xE
+mX
+mX
+mX
+mX
+mX
+Ho
+mX
+xE
+xE
+xE
+xE
+xE
+mX
+mX
+mX
+mX
+mX
+YS
+Ag
+ay
+LI
+aG
+NE
+aG
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+NE
+LI
+Dk
+Cs
+gQ
+aN
+aN
+ax
+aN
+aN
+aN
+aN
+ax
+aN
+aN
+aN
+aN
+ax
+aN
+aN
+aN
+aN
+ax
+aN
+af
+VX
+Cs
+ay
+LI
+ap
+aG
+KH
+aa
+aa
+aa
+"}
+(16,1,1) = {"
+aa
+aa
+aa
+ap
+aG
+ap
+LI
+UJ
+Cs
+Rs
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+zG
+Iy
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(17,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+aG
+xf
+UJ
+Cs
+aX
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+Cs
+zG
+LI
+NE
+aG
+aa
+aa
+aa
+aa
+"}
+(18,1,1) = {"
+aa
+aa
+aa
+ae
+NE
+aG
+QY
+UJ
+Cs
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+pb
+zG
+QY
+aG
+aG
+ae
+aa
+aa
+aa
+"}
+(19,1,1) = {"
+aa
+aa
+aa
+aa
+KH
+aG
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+Cs
+ay
+LI
+aG
+aG
+NE
+aa
+aa
+aa
+"}
+(20,1,1) = {"
+aa
+aa
+aa
+aa
+aG
+aG
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+QY
+aG
+ap
+aG
+aa
+aa
+aa
+"}
+(21,1,1) = {"
+aa
+aa
+aa
+aa
+aG
+aG
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+LI
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(22,1,1) = {"
+aa
+aa
+aa
+aa
+aG
+NE
+QY
+UJ
+Rl
+OZ
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+as
+zG
+LI
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(23,1,1) = {"
+aa
+aa
+ae
+aG
+KH
+aG
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+LI
+NE
+KH
+aa
+aa
+aa
+aa
+"}
+(24,1,1) = {"
+aa
+aa
+aa
+ap
+aG
+KH
+LI
+Dk
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+QY
+aG
+aG
+aG
+aa
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aa
+aa
+aG
+NE
+aG
+LI
+Dk
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+LI
+aG
+NE
+aG
+aa
+aa
+aa
+"}
+(26,1,1) = {"
+aa
+aa
+aa
+Fs
+aG
+aG
+xf
+Dk
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+as
+zG
+Iy
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(27,1,1) = {"
+aa
+aa
+aa
+aG
+ap
+KH
+LI
+Dk
+as
+OZ
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+Cs
+zG
+LI
+KH
+Fs
+ae
+aa
+aa
+aa
+"}
+(28,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+aG
+QY
+Dk
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(29,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+ap
+LI
+UJ
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+QY
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(30,1,1) = {"
+aa
+aa
+ae
+aG
+KH
+aG
+xf
+UJ
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+zG
+LI
+aG
+KH
+aG
+aa
+aa
+aa
+"}
+(31,1,1) = {"
+aa
+aa
+ae
+KH
+aG
+aG
+QY
+UJ
+as
+Rs
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+aG
+NE
+aG
+aa
+aa
+aa
+"}
+(32,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+NE
+LI
+UJ
+Cs
+Rs
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+Rl
+zG
+LI
+aG
+aG
+aG
+ae
+aa
+aa
+"}
+(33,1,1) = {"
+aa
+aa
+aa
+aa
+aG
+ap
+LI
+UJ
+Cs
+aX
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Cs
+zG
+Iy
+aG
+KH
+aG
+aa
+aa
+aa
+"}
+(34,1,1) = {"
+aa
+aa
+aa
+aa
+KH
+aG
+Iy
+UJ
+Cs
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+pb
+zG
+LI
+NE
+aG
+aG
+aa
+aa
+aa
+"}
+(35,1,1) = {"
+aa
+aa
+aa
+aa
+aG
+aG
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+Cs
+ay
+LI
+aG
+ap
+aG
+aa
+aa
+aa
+"}
+(36,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aG
+Iy
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+LI
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(37,1,1) = {"
+aa
+aa
+aa
+aa
+ae
+NE
+LI
+UJ
+Rl
+OZ
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+as
+zG
+LI
+KH
+aG
+aa
+aa
+aa
+aa
+"}
+(38,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aG
+QY
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+LI
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(39,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ap
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+LI
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(40,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+Fs
+LI
+Dk
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+LI
+NE
+aa
+aa
+aa
+aa
+aa
+"}
+(41,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+LI
+Dk
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+as
+zG
+LI
+ap
+ae
+aa
+aa
+aa
+aa
+"}
+(42,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+LI
+Dk
+as
+OZ
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+vM
+as
+zG
+QY
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(43,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+KH
+LI
+Dk
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Cs
+zG
+LI
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(44,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aG
+Iy
+Dk
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+NE
+aa
+aa
+aa
+aa
+aa
+"}
+(45,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aG
+xf
+UJ
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(46,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aG
+LI
+UJ
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+zG
+LI
+KH
+aG
+aa
+aa
+aa
+aa
+"}
+(47,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+KH
+LI
+UJ
+as
+Rs
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+Rl
+ay
+LI
+aG
+aG
+ae
+aa
+aa
+aa
+"}
+(48,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aG
+LI
+UJ
+Rl
+Rs
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+aG
+ap
+Fs
+ag
+ag
+ag
+"}
+(49,1,1) = {"
+aa
+aa
+aa
+aa
+ae
+ap
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ZZ
+Cs
+ay
+LI
+aG
+NE
+aG
+ag
+Hr
+ag
+"}
+(50,1,1) = {"
+ag
+ag
+ag
+ag
+aG
+aG
+KH
+SC
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+OZ
+aG
+aG
+aG
+aG
+Bh
+Hr
+ag
+"}
+(51,1,1) = {"
+ag
+Hr
+Hr
+ag
+aG
+NE
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+QY
+aG
+aG
+aG
+ag
+ag
+ag
+"}
+(52,1,1) = {"
+ag
+Hr
+Hr
+ag
+aG
+aG
+LI
+UJ
+Rl
+OZ
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+as
+ay
+xf
+aG
+KH
+aa
+aa
+aa
+aa
+"}
+(53,1,1) = {"
+ag
+Hr
+Hr
+Bh
+aG
+aG
+xf
+Dk
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+aG
+aG
+aa
+aa
+aa
+aa
+"}
+(54,1,1) = {"
+ag
+Hr
+Hr
+ag
+KH
+aG
+LI
+UJ
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+zG
+LI
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(55,1,1) = {"
+ag
+ag
+ag
+ag
+aG
+ap
+LI
+Dk
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+Rl
+ay
+QY
+aG
+ae
+aa
+aa
+aa
+aa
+"}
+(56,1,1) = {"
+aa
+aa
+aa
+aa
+aG
+NE
+Iy
+UJ
+Cs
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+NE
+aa
+aa
+aa
+aa
+aa
+"}
+(57,1,1) = {"
+aa
+aa
+aa
+aa
+aG
+aG
+LI
+UJ
+pb
+OZ
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+Cs
+ay
+LI
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(58,1,1) = {"
+aa
+aa
+aa
+Fs
+aG
+KH
+LI
+UJ
+YT
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Cs
+ay
+LI
+KH
+aa
+aa
+aa
+aa
+aa
+"}
+(59,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+aG
+QY
+UJ
+Cs
+Rs
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Cs
+ay
+LI
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(60,1,1) = {"
+aa
+aa
+aa
+aG
+NE
+aG
+LI
+UJ
+Cs
+Rs
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Cs
+zG
+Iy
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(61,1,1) = {"
+aa
+aa
+ae
+aG
+aG
+aG
+xf
+Dk
+Rl
+Rs
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+OC
+LI
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(62,1,1) = {"
+aa
+aa
+ae
+aG
+KH
+aG
+LI
+UJ
+Rl
+OZ
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+Cs
+OC
+QY
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(63,1,1) = {"
+aa
+aa
+ae
+aG
+aG
+aG
+LI
+UJ
+Rl
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+as
+ay
+xf
+aG
+ae
+aa
+aa
+aa
+aa
+"}
+(64,1,1) = {"
+aa
+aa
+aa
+LI
+QY
+LI
+LI
+kt
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+Rl
+ay
+LI
+aG
+ae
+aa
+aa
+aa
+aa
+"}
+(65,1,1) = {"
+al
+al
+ag
+ag
+jg
+kc
+wc
+oO
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+vM
+Rl
+ay
+LI
+KH
+aa
+aa
+aa
+aa
+aa
+"}
+(66,1,1) = {"
+al
+al
+ag
+zi
+Bw
+wx
+tZ
+XB
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+NE
+aa
+aa
+aa
+aa
+aa
+"}
+(67,1,1) = {"
+al
+al
+ag
+fP
+kj
+wx
+tZ
+XB
+as
+OZ
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Cs
+ay
+LI
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(68,1,1) = {"
+al
+al
+ag
+oo
+qH
+UF
+tZ
+XB
+Rl
+Rs
+ax
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+ax
+SC
+Cs
+ay
+QY
+Fs
+aa
+aa
+aa
+aa
+aa
+"}
+(69,1,1) = {"
+ag
+ag
+ag
+UB
+tM
+UF
+tZ
+XB
+Rl
+Rs
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+aN
+SC
+Rl
+ay
+LI
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(70,1,1) = {"
+ag
+wz
+lD
+wd
+Pk
+fp
+wL
+uc
+as
+Rs
+aN
+aN
+ax
+aN
+aN
+aN
+aN
+ax
+aN
+aN
+aN
+aN
+ax
+aN
+aN
+aN
+aN
+ax
+aN
+aN
+SC
+as
+ay
+Iy
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(71,1,1) = {"
+ag
+xj
+ag
+ag
+lT
+Iy
+LI
+Yd
+as
+HC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+RC
+vl
+as
+ay
+QY
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(72,1,1) = {"
+ag
+Zz
+Vo
+ag
+KH
+aG
+LI
+UJ
+aE
+as
+Cs
+Rl
+Rl
+Rl
+as
+Cs
+Cs
+Rl
+Rl
+as
+pM
+as
+Rl
+as
+as
+as
+Cs
+Cs
+Rl
+as
+as
+pM
+zG
+LI
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(73,1,1) = {"
+ag
+ag
+Dt
+ag
+aG
+NE
+LI
+GL
+xt
+xt
+xt
+Pu
+uy
+xt
+xt
+xt
+xt
+uy
+uy
+pC
+Cs
+mu
+Pu
+xt
+xt
+xt
+xt
+xt
+RI
+uy
+uy
+uy
+PW
+LI
+KH
+aa
+aa
+aa
+aa
+aa
+"}
+(74,1,1) = {"
+ag
+UD
+EC
+ag
+aG
+aG
+LI
+LI
+LI
+LI
+LI
+aG
+LI
+LI
+eo
+Iy
+LI
+LI
+QY
+UJ
+Rl
+zG
+LI
+LI
+LI
+QY
+LI
+LI
+aG
+Iy
+LI
+LI
+LI
+xf
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(75,1,1) = {"
+ag
+ag
+ag
+ag
+aG
+KH
+aG
+ap
+aG
+KH
+aG
+aG
+NE
+KH
+ab
+aG
+aG
+NE
+LI
+UJ
+Rl
+oy
+VH
+QY
+aG
+aG
+aG
+KH
+aG
+NE
+aG
+aG
+KH
+aG
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(76,1,1) = {"
+aa
+aa
+aa
+aG
+NE
+aG
+aG
+aI
+aG
+aG
+aG
+ap
+aG
+aG
+aG
+KH
+aG
+aG
+LI
+UJ
+Cs
+fC
+Ms
+LI
+aG
+NE
+aG
+KH
+aG
+aG
+aG
+aG
+aG
+aG
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(77,1,1) = {"
+aa
+aa
+aa
+aG
+aG
+aG
+aG
+aG
+NE
+aG
+aG
+aG
+aG
+aG
+aI
+aG
+aG
+ap
+LI
+oq
+Rl
+sE
+XO
+LI
+aG
+KH
+aG
+aG
+aG
+KH
+aG
+KH
+aG
+aG
+NE
+aa
+aa
+aa
+aa
+aa
+"}
+(78,1,1) = {"
+aa
+aa
+aa
+ae
+aG
+aG
+NE
+KH
+aG
+aG
+aG
+NE
+aG
+aG
+aG
+aG
+aa
+ag
+ag
+ag
+dM
+ag
+ag
+ag
+ag
+aG
+KH
+aG
+aG
+aG
+NE
+aG
+aG
+aG
+aG
+aa
+aa
+aa
+aa
+aa
+"}
+(79,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aG
+aG
+aG
+KH
+aG
+aG
+KH
+aG
+aa
+ae
+aa
+ag
+bq
+Sk
+YB
+WP
+an
+Uo
+ag
+aG
+aG
+aG
+aG
+aG
+aG
+aM
+aG
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(80,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+Fs
+aG
+aG
+KH
+aG
+aG
+aa
+aa
+aa
+aa
+ag
+Cv
+aW
+jk
+jk
+Fu
+XU
+ag
+aa
+aG
+KH
+aG
+KH
+aG
+aG
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(81,1,1) = {"
+ag
+ag
+ag
+ag
+ag
+ag
+ag
+ag
+aj
+aj
+aj
+aj
+ag
+ag
+ag
+ag
+ag
+ag
+ag
+pD
+pD
+pD
+pD
+ag
+ag
+ag
+ag
+aj
+aj
+aj
+aj
+ag
+ag
+ag
+ag
+ag
+ag
+ag
+ag
+ag
+"}
+(82,1,1) = {"
+ag
+jJ
+jJ
+jJ
+ez
+ll
+aB
+aB
+ai
+ai
+MB
+ai
+aB
+SS
+ai
+jJ
+ai
+ai
+ez
+xy
+xy
+xy
+WQ
+ez
+aB
+aB
+ai
+jJ
+ai
+ai
+MB
+ai
+aB
+SS
+ai
+ez
+jJ
+ai
+aB
+ag
+"}
+(83,1,1) = {"
+ag
+jJ
+jJ
+jJ
+ez
+jJ
+aB
+aB
+aB
+ai
+jJ
+sN
+aB
+ai
+ai
+jJ
+qq
+ai
+ez
+xy
+xy
+xy
+xy
+ez
+aB
+aB
+ai
+jJ
+qq
+ai
+jJ
+sN
+aB
+ai
+qq
+ez
+jJ
+jJ
+aB
+ag
+"}
+(84,1,1) = {"
+ag
+jJ
+jJ
+jJ
+ez
+jJ
+ll
+jJ
+ai
+jJ
+jJ
+ai
+aB
+aB
+ai
+jJ
+jJ
+jJ
+ez
+xy
+xy
+xy
+xy
+ez
+ai
+aB
+jJ
+jJ
+ai
+aB
+aB
+ai
+aB
+aB
+jJ
+ez
+jJ
+ai
+aB
+ag
+"}
+(85,1,1) = {"
+ag
+jJ
+jJ
+jJ
+ez
+jJ
+jJ
+jJ
+jJ
+jJ
+jJ
+jJ
+jJ
+jJ
+jJ
+jJ
+jJ
+jJ
+ez
+xy
+xy
+xy
+xy
+ez
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ez
+ai
+ai
+ai
+ag
+"}
+(86,1,1) = {"
+ag
+jJ
+jJ
+jJ
+ez
+jJ
+jJ
+jJ
+Eg
+jJ
+jJ
+jJ
+jJ
+jJ
+Eg
+jJ
+jJ
+jJ
+ez
+xy
+xy
+xy
+xy
+ez
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+Jh
+ai
+ai
+ai
+ez
+ai
+ai
+ai
+ag
+"}
+(87,1,1) = {"
+ag
+ag
+ag
+ag
+ag
+al
+al
+al
+ag
+al
+al
+al
+al
+al
+ag
+al
+al
+al
+ag
+ag
+ag
+ag
+ag
+ag
+al
+al
+al
+al
+al
+al
+al
+ag
+al
+al
+al
+ag
+ag
+ag
+ag
+ag
+"}
+(88,1,1) = {"
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+"}
+(89,1,1) = {"
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+"}
+(90,1,1) = {"
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+"}
+(91,1,1) = {"
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+al
+"}

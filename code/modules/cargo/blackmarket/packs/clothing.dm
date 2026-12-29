@@ -124,7 +124,7 @@
 	item = /obj/item/storage/backpack/duffelbag/sec
 
 	cost_min = 100
-	cost_max = 400
+	cost_max = 200
 	stock_min = 4
 	stock_max = 6
 	availability_prob = 80
@@ -223,7 +223,7 @@
 
 /datum/blackmarket_item/clothing/gezena_armor/spawn_item(loc)
 	var/obj/item/storage/backpack/duffelbag/sec/B = ..()
-	B.name = "Armor Set Box"
+	B.name = "Armor Set Duffel"
 	B.desc = "A beat up looking duffel with a frayed embroided nametag."
 	new /obj/item/clothing/suit/armor/gezena/marine(B)
 	new /obj/item/clothing/head/helmet/gezena(B)
@@ -232,7 +232,7 @@
 	return B
 
 /datum/blackmarket_item/clothing/full_spacesuit_set
-	name = "\improper Nanotrasen Branded Spacesuit Set"
+	name = "\improper Makosso-Warra Branded Spacesuit Set"
 	desc = "A few boxes of \"Old Style\" space suits fell off the back of a space truck."
 	item = /obj/item/storage/backpack/duffelbag
 
@@ -244,7 +244,7 @@
 /datum/blackmarket_item/clothing/full_spacesuit_set/spawn_item(loc)
 	var/obj/item/storage/backpack/duffelbag/B = ..()
 	B.name = "Spacesuit Duffelbag"
-	B.desc = "It has a NT logo on it."
+	B.desc = "It has a Makosso-Warra logo on it."
 	new /obj/item/clothing/suit/space(B)
 	new /obj/item/clothing/head/helmet/space(B)
 	return B
@@ -254,8 +254,8 @@
 	desc = "An armored syndicate softsuit, popular among the ACLF operatives who were too broke to get an actual hardsuit."
 	item = /obj/item/storage/backpack/duffelbag/syndie
 
-	cost_min = 750
-	cost_max = 2500
+	cost_min = 500
+	cost_max = 1500
 	stock_max = 3
 	availability_prob = 50
 
@@ -263,7 +263,7 @@
 	var/obj/item/storage/backpack/duffelbag/syndie/B = ..()
 	B.name = "Spacesuit Duffelbag"
 	B.desc = "It has a Coalition logo stamped on the front."
-	var/suit_color = pick(list("white_red", "blue", "beige", "worn", "worn_surplus", "yellow", "surplus"))
+	var/suit_color = pick(list("white_red", "beige", "worn", "worn_surplus", "yellow", "surplus"))
 
 	switch(suit_color)
 		if("white_red")
@@ -310,7 +310,7 @@
 
 /datum/blackmarket_item/clothing/ablative_coat
 	name = "Ablative Trenchcoat"
-	desc = "An fullbody ablative trenchcoat and hood designed to massively disperse the impact of laser weaponry. Will not protect against bullets, knives, or mean words about your choice of outfit."
+	desc = "An full body ablative trenchcoat and hood designed to massively disperse the impact of laser weaponry. Will not protect against bullets, knives, or mean words about your choice of outfit."
 	item = /obj/item/clothing/suit/hooded/ablative
 
 	cost_min = 1000
@@ -323,8 +323,8 @@
 	desc = "A discarded combat medic hardsuit, found in the ruins of a carpet bombed xeno hive. Definitely used, but as sturdy as an anchor."
 	item = /obj/item/clothing/suit/space/hardsuit/combatmedic
 
-	cost_min = 1000
-	cost_max = 2500
+	cost_min = 750
+	cost_max = 1750
 	stock_max = 3
 	availability_prob = 30
 
@@ -347,6 +347,26 @@
 	cost_max = 2000
 	stock_max = 3
 	availability_prob = 40
+
+/datum/blackmarket_item/clothing/old_blood_red
+	name = "Damaged Blood-Red Hardsuit"
+	desc = "Don't even know where we got this thing, but it is so damaged beyond repair I just gotta get rid of it. We'll give it to ya cheap, isn't even EVA-worthy."
+	item = /obj/item/clothing/suit/space/hardsuit/syndi/old
+
+	cost_min = 800
+	cost_max = 1500
+	stock_max = 1
+	availability_prob = 40
+
+/datum/blackmarket_item/clothing/stealth_hardsuit
+	name = "INF-95 Tactical Hardsuit"
+	desc = "My friend recently died, bummer right? Well not actually, because I went through his garage and looted tons'a shit! Turns out, he's had this ANTIQUE ICW HARDSUIT sitting about! I dont even know jack about it, but it weighs like nothing and has night vision to boot."
+	item = /obj/item/clothing/suit/space/hardsuit/stealth
+
+	cost_min = 4000
+	cost_max = 5500
+	stock_max = 1
+	availability_prob = 20
 
 /datum/blackmarket_item/clothing/thermal_eyepatch
 	name = "Thermal Eyepatch"
@@ -378,15 +398,4 @@
 	cost_max = 2000
 	stock_max = 3
 	availability_prob = 30
-	spawn_weighting = FALSE
-
-/datum/blackmarket_item/clothing/krav_gloves
-	name = "Krav Maga Gloves"
-	desc = "Go for the throat! These special gloves will let you perform advanced Krav Maga techniques like a pro without any of the usual hurdles like \"talent\", \"training\", or \"hard work\"."
-	item = /obj/item/clothing/gloves/krav_maga/sec
-
-	cost_min = 1000
-	cost_max = 2000
-	stock = 1
-	availability_prob = 15
 	spawn_weighting = FALSE

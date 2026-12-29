@@ -30,12 +30,8 @@
 	var/heal_burn
 	/// How much we reduce bleeding per application on cut wounds
 	var/stop_bleeding
-	/// How much sanitization to apply to burn wounds on application
-	var/sanitization
 	/// How much we add to flesh_healing for burn wounds on application
 	var/flesh_regeneration
-	/// This is a multiplier used to speed up burn recoveries
-	var/burn_cleanliness_bonus
 
 /obj/item/stack/medical/attack(mob/living/patient, mob/user)
 	. = ..()
@@ -43,7 +39,7 @@
 
 /// In which we print the message that we're starting to heal someone, then we try healing them. Does the do_after whether or not it can actually succeed on a targeted mob
 /obj/item/stack/medical/proc/try_heal(mob/living/patient, mob/user, silent = FALSE)
-	if(!patient.can_inject(user, TRUE))
+	if(!patient.can_inject(user))
 		return
 
 	if(patient == user)
@@ -53,7 +49,7 @@
 				span_notice("[user] starts to apply [src] on [user.p_them()]self..."),
 				span_notice("You begin applying [src] on yourself..."),
 			)
-		if(!do_after(user, self_delay, patient, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, can_inject), user, TRUE)))
+		if(!do_after(user, self_delay, patient, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, can_inject), user)))
 			return
 
 	else if(other_delay)
@@ -63,7 +59,7 @@
 				span_notice("[user] starts to apply [src] on [patient]."),
 				span_notice("You begin applying [src] on [patient]..."),
 			)
-		if(!do_after(user, other_delay, patient, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, can_inject), user, TRUE)))
+		if(!do_after(user, other_delay, patient, extra_checks = CALLBACK(patient, TYPE_PROC_REF(/mob/living, can_inject), user)))
 			return
 
 	if(heal(patient, user))
@@ -74,8 +70,6 @@
 			try_heal(patient, user, TRUE)
 
 /obj/item/stack/medical/proc/heal(mob/living/patient, mob/user)
-	if(patient.stat == DEAD)
-		to_chat(user, span_warning("[patient] is dead! You can not help [patient.p_them()]."))
 
 	if(isanimal(patient) && heal_brute) // only brute can heal
 		var/mob/living/simple_animal/critter = patient
@@ -132,14 +126,20 @@
 	singular_name = "bruise pack"
 	desc = "A therapeutic gel pack and bandages designed to treat blunt-force trauma."
 	icon_state = "brutepack"
+	amount = 12
+	max_amount = 12
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
 	apply_sounds = list('sound/effects/rip1.ogg', 'sound/effects/rip2.ogg')
 	self_delay = 2 SECONDS
 	other_delay = 1.5 SECONDS
-	heal_brute = 10
-	grind_results = list(/datum/reagent/medicine/indomide = 10)
+	repeating = TRUE
+	heal_brute = 15
+	grind_results = list(/datum/reagent/medicine/indomide = 5)
 	merge_type = /obj/item/stack/medical/bruise_pack
+
+/obj/item/stack/medical/bruise_pack/six
+	amount = 6
 
 /obj/item/stack/medical/gauze
 	name = "medical gauze"
@@ -154,7 +154,6 @@
 	amount = 6
 	grind_results = list(/datum/reagent/cellulose = 2)
 	custom_price = 50
-	burn_cleanliness_bonus = 0.35
 	merge_type = /obj/item/stack/medical/gauze
 	var/gauze_type = /datum/bodypart_aid/gauze
 
@@ -219,7 +218,6 @@
 	desc = "A roll of cloth roughly cut from something that does a decent job of stabilizing wounds, but less efficiently so than real medical gauze."
 	self_delay = 2.5 SECONDS
 	other_delay = 2 SECONDS
-	burn_cleanliness_bonus = 0.7
 	merge_type = /obj/item/stack/medical/gauze/improvised
 	gauze_type = /datum/bodypart_aid/gauze/improvised
 
@@ -247,7 +245,7 @@
 	repeating = TRUE
 	heal_brute = 10
 	stop_bleeding = 0.8
-	grind_results = list(/datum/reagent/medicine/spaceacillin = 2)
+	grind_results = list(/datum/reagent/medicine/antibiotic = 2)
 	merge_type = /obj/item/stack/medical/suture
 
 /obj/item/stack/medical/suture/five
@@ -255,7 +253,7 @@
 
 /obj/item/stack/medical/ointment
 	name = "ointment"
-	desc = "Basic burn ointment, rated effective for second degree burns with proper bandaging, though it's still an effective stabilizer for worse burns. Not terribly good at outright healing burns though."
+	desc = "Burn ointment, intended to stabilize burns and stimulate healing in severe burns in conjuction with bandages. Not terribly effective at clearing up surface burns, however."
 	gender = PLURAL
 	singular_name = "ointment"
 	icon_state = "ointment"
@@ -267,8 +265,7 @@
 	other_delay = 1.5 SECONDS
 
 	heal_burn = 5
-	flesh_regeneration = 2.5
-	sanitization = 0.25
+	flesh_regeneration = 6
 	// grind_results = list(/datum/reagent/medicine/C2/lenturi = 10)
 	merge_type = /obj/item/stack/medical/ointment
 
@@ -284,11 +281,10 @@
 	heal_burn = 10
 	max_amount = 15
 	repeating = TRUE
-	sanitization = 0.75
 	flesh_regeneration = 3
 
 	var/is_open = TRUE ///This var determines if the sterile packaging of the mesh has been opened.
-	grind_results = list(/datum/reagent/medicine/spaceacillin = 2)
+	grind_results = list(/datum/reagent/medicine/antibiotic = 2)
 	merge_type = /obj/item/stack/medical/mesh
 
 /obj/item/stack/medical/mesh/Initialize(mapload, new_amount, merge = TRUE, list/mat_override=null, mat_amt=1)
@@ -339,7 +335,6 @@
 	gender = PLURAL
 	icon_state = "aloe_mesh"
 	heal_burn = 15
-	sanitization = 1.25
 	flesh_regeneration = 3.5
 	grind_results = list(/datum/reagent/consumable/aloejuice = 1)
 	merge_type = /obj/item/stack/medical/mesh/advanced

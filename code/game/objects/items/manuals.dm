@@ -95,10 +95,10 @@
 				<li>Secure the mainboard with a screwdriver.</li>
 				<li>Install the peripherals control module (Not included. Use supplied datadisk to create one).</li>
 				<li>Secure the peripherals control module with a screwdriver</li>
-				<li>Install the internal armor plating (Not included due to Nanotrasen regulations. Can be made using 5 metal sheets.)</li>
+				<li>Install the internal armor plating (Not included due to Makosso-Warra regulations. Can be made using 5 metal sheets.)</li>
 				<li>Secure the internal armor plating with a wrench</li>
 				<li>Weld the internal armor plating to the chassis</li>
-				<li>Install the external reinforced armor plating (Not included due to Nanotrasen regulations. Can be made using 5 reinforced metal sheets.)</li>
+				<li>Install the external reinforced armor plating (Not included due to Makosso-Warra regulations. Can be made using 5 reinforced metal sheets.)</li>
 				<li>Secure the external reinforced armor plating with a wrench</li>
 				<li>Weld the external reinforced armor plating to the chassis</li>
 				<li></li>
@@ -108,13 +108,13 @@
 				<li>Internal armor is plasteel for additional strength.</li>
 				<li>External armor must be installed in 2 parts, totaling 10 sheets.</li>
 				<li>Completed exosuit is more resiliant against fire, and is a bit more durable overall</li>
-				<li>Nanotrasen is determined to the safety of its <s>investments</s> employees.</li>
+				<li>Makosso-Warra is determined to the safety of its <s>investments</s> employees.</li>
 				</ol>
 				</body>
 				</html>
 
 				<h2>Operation</h2>
-				Please consult the Nanotrasen compendium "Robotics for Dummies".
+				Please consult the Makosso-Warra compendium "Robotics for Dummies".
 			"}
 
 /obj/item/book/manual/chef_recipes
@@ -168,7 +168,7 @@
 				Put ingredients on table, then click and drag the table onto yourself to see what recipes you can prepare.
 
 				<h2>Microwave:</h2>
-				Use it to cook or boil food ingredients (meats, doughs, egg, spaghetti, donkpocket, etc...).
+				Use it to cook or boil food ingredients (meats, doughs, egg, spaghetti, shoalpocket, etc...).
 				It can cook multiple items at once.
 
 				<h2>Processor:</h2>
@@ -211,7 +211,7 @@
 			<body>
 			Nuclear Explosives 101:<br>
 			Hello and thank you for choosing the Syndicate for your nuclear information needs.<br>
-			Today's crash course will deal with the operation of a Fusion Class Nanotrasen made Nuclear Device.<br>
+			Today's crash course will deal with the operation of a Fusion Class Makosso-Warra made Nuclear Device.<br>
 			First and foremost, DO NOT TOUCH ANYTHING UNTIL THE BOMB IS IN PLACE.<br>
 			Pressing any button on the compacted bomb will cause it to extend and bolt itself into place.<br>
 			If this is done to unbolt it one must completely log in which at this time may not be possible.<br>
@@ -223,7 +223,7 @@
 			<li>Press the E button to log onto the device.</li>
 			You now have activated the device. To deactivate the buttons at anytime for example when you've already prepped the bomb for detonation	remove the auth disk OR press the R on the keypad.<br>
 			Now the bomb CAN ONLY be detonated using the timer. Manual detonation is not an option.<br>
-			Note: Nanotrasen is a pain in the neck.<br>
+			Note: Makosso-Warra is a pain in the neck.<br>
 			Toggle off the SAFETY.<br>
 			Note: You wouldn't believe how many Syndicate Operatives with doctorates have forgotten this step.<br>
 			So use the - - and + + to set a det time between 5 seconds and 10 minutes.<br>
@@ -234,7 +234,7 @@
 			Toggle off the anchor, move it, and re-anchor.<br><br>
 			Good luck. Remember the order:<br>
 			<b>Disk, Code, Safety, Timer, Disk, RUN!</b><br>
-			Intelligence Analysts believe that normal Nanotrasen procedure is for the Captain to secure the nuclear authorisation disk.<br>
+			Intelligence Analysts believe that normal Makosso-Warra procedure is for the Captain to secure the nuclear authorisation disk.<br>
 			Good luck!
 			</body>
 			</html>"}
@@ -367,12 +367,12 @@
 	title = "You and Helm Consoles: The Bold Helmsman's Manual"
 	page_link = "Guide_to_the_Overmap"
 
-/obj/item/book/manual/wiki/ghetto_chemistry
-	name = "Ghetto Chemistry Textbook"
+/obj/item/book/manual/wiki/sourcing_reagents
+	name = "Chemicals and You - Sourcing Reagents"
 	icon_state = "chemistrybook"
 	author = "GREMLIN"
-	title = "Less Legal Chemistry Textbook"
-	page_link = "Guide_to_Ghetto_Chemistry"
+	title = "Field Chemistry Textbook"
+	page_link = "Guide_to_Sourcing_Reagents"
 
 /obj/item/book/manual/wiki/cooking
 	name = "Cookbook"
@@ -440,9 +440,9 @@
 
 // /obj/item/book/manual/wiki/security_space_law
 //	name = "Space Law"
-//	desc = "A set of Nanotrasen guidelines for keeping law and order on their space stations."
+//	desc = "A set of Makosso-Warra guidelines for keeping law and order on their space stations."
 //	icon_state = "bookSpaceLaw"
-//	author = "Nanotrasen"
+//	author = "Makosso-Warra"
 //	title = "Space Law"
 //	page_link = "Space_Law"
 
@@ -463,7 +463,7 @@
 // /obj/item/book/manual/wiki/detective
 //	name = "The Film Noir: Proper Procedures for Investigations"
 //	icon_state ="bookDetective"
-//	author = "Nanotrasen"
+//	author = "Makosso-Warra"
 //	title = "The Film Noir: Proper Procedures for Investigations"
 //	page_link = "Detective"
 
@@ -512,7 +512,7 @@
 // /obj/item/book/manual/wiki/plumbing
 //	name = "Chemical Factories Without Narcotics"
 //	icon_state ="plumbingbook"
-//	author = "Nanotrasen"
+//	author = "Makosso-Warra"
 //	title = "Chemical Factories Without Narcotics"
 //	page_link = "Guide_to_plumbing"
 
@@ -522,3 +522,72 @@
 //	author = "Medical Journal, volume 3"
 //	title = "Cloning techniques of the 26th century"
 //	page_link = "Guide_to_genetics#Cloning"
+
+/obj/item/book/manual/srmlore
+	name = "Notes on the SRM"
+	icon_state = "book5"
+	author = "Montagne Gehrman"
+	title = "Notes on the Saint-Roumain Militia"
+	dat = {"<html>
+			<head>
+			<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>
+			</head>
+			<body>
+			Notes on the Saint-Roumain Militia:<br>
+			The SRM originated on the planet Illestren, a planet colonized early in the
+			expansionist period of space exploration by solgov colonists. Formed by large
+			group of hunters who banded together to form a sort of citizen's militia.
+			When these SolGov colonists came to Illestren, the brought with them the
+			tales of the Ashen Hunter, a figure who came to be venerated by this militia.
+			The Ashen Huntsman is a religious figure venerated by the SRM, said to be able
+			to survive any conditions on their own, and fell any man, creature, or beast
+			with just a single shot from their rifle. The origin of this religious figure
+			is largely unknown and debated by many scholars within the SRM. But they likely
+			originate from a survivalist originating from Sol. The stories of the Ashen
+			Huntsman's valor, glorious hunts, extreme survivalism, and dedication to
+			ascectic practices are passed around by members of the SRM who wish to
+			emulate such glory.<br>
+			Many of the SRM are contracted mercenaries, mostly hired aboard independent
+			vessels. The religious habits amongst members of the organization make them
+			less popular hires for many corporate or government factions. However Makosso-Warra
+			doesn't disallow veneration of the Ashen Huntsman on their vessels, making
+			them one of the more common factions for SRM members to serve.<br>
+			The SRM itself is structured around individual companies of hunters. Each SRM
+			vessel is led by a Montagne, who usually owns the ship. Around three to five
+			Hunters, and three Shadows serve alongside them. Hunters are the stock of the
+			SRM, serving as the primary worker and employee. Shadows serve under them,
+			studying and practicing the ways of the ship they serve on, and the SRM
+			at large.<br>
+			The primary source on income for the organization comes from a mix of
+			hunting and weapons manufacturing. Hunts by the SRM range from wiping
+			out large hordes of unruly beasts that pose a threat to their local
+			region, to capturing exotic beasts unharmed for collectors or
+			preservation. Farmers and rich landowners are common patrons of the
+			SRM. Most SRM vessels and outposts will include a workshop known as
+			the "Hunter's Pride". This is where the organization manufactures arms
+			in house. For the most part the SRM produce and rely on manual-action
+			firearms, relying on accuracy and high-caliber munitions over high rate
+			fire or advanced technology. Most old-earth weaponry is produced by
+			the SRM.<br>
+			The practices of members of the SRM are generally ascectic in nature.
+			Automatic and technological firearms are disliked by most hunters
+			within the group, typically favoring blades and single-action firearms.
+			Lightweight clothing and armors are the favored garb of an SRM hunter,
+			with dusters and simple working garbs for safer environments. Resting
+			and eating are also important parts of SRM culture. The soil upon an
+			SRM ship will be imported from the home planet of the Montagne running it,
+			and it serves equally as a place of worship, place of meeting, and a place
+			to sleep. Mealtimes often consist of raw or charred meats from animals raised
+			or hunted by the crew of an SRM vessel. Sometimes these meals are supplemented
+			by simple crops grown in house.<br>
+			Ranking amongst the SRM is by and large non-discriminatory. Rank and status
+			within the organization is decided solely by skill and dedication. While
+			many Montagne lack in skill or time spent within the organization, they
+			will almost always be the most dedicated member aboard.
+			Finally, the SRM comes with a sort of Grand Ideology, one that is usually
+			included aboard SRM vessels in one way or another. The ideology reads thus:
+			“In His name, we maintain dominion over nature,
+			dominion over the chaos of our lives and dominion over ourselves.
+			By defending ourselves and others, we defend His embers.”
+			</body>
+			</html>"}

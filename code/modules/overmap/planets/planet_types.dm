@@ -3,7 +3,7 @@
 	var/name = "planet"
 	///The description we show on examine
 	var/desc = "A planet."
-	///The ID tag this planet uses. Depreciated
+	///The ID tag this planet uses.
 	var/planet = null
 	///The ID  tag for the set of ruins this planet uses
 	var/ruin_type = null
@@ -19,8 +19,6 @@
 	var/icon_state = "globe"
 	///The color we set the token to, note this is overridden by fancy overmaps
 	var/color = "#ffffff"
-	///Our weight when picking a new overmap object
-	var/weight = 40
 	///Do we not self destruct when a ship undocks with no players left behind?
 	var/preserve_level = FALSE
 	///The sound we play when we are landed on. Not recommended outside of stingers.
@@ -30,7 +28,18 @@
 	///Do we 'selfloop' like the overmap? Probably should only enable this on space levels
 	var/selfloop = FALSE
 	///How much of a radio message we mess up on nearby or on landed/orbitting ships
-	var/interference_power = 0
+	var/interference_power = -15
+	///This planet's light range per turf
+	var/light_range = 0
+	///This planet's light power per turf.
+	var/light_power = 0
+	///This planet's light color per turf.
+	var/light_color = COLOR_WHITE
+	///Weighted list of time of day datums the planet rolls from. Null keeps the lighting fixed.
+	var/list/time_of_day_weights
+
+	///what kind of veins spawn on this planet? Mostly a holder for drill missions.
+	var/vein_type = null
 
 
 /datum/planet_type/lava
@@ -40,11 +49,16 @@
 	icon_state = "lava"
 	color = COLOR_ORANGE
 	mapgen = /datum/map_generator/planet_generator/lava
-	default_baseturf = /turf/open/floor/plating/asteroid/basalt/lava
+	time_of_day_weights = PLANET_DEFAULT_TIMES_OF_DAY
+	light_color = COLOR_LAVAPLANET_LIGHT
+	light_range = 2
+	light_power = 0.6
+	default_baseturf = /turf/open/floor/plating/asteroid/basalt
 	gravity = STANDARD_GRAVITY
 	weather_controller_type = /datum/weather_controller/lavaland
 	ruin_type = RUINTYPE_LAVA
-	interference_power = 0
+
+	vein_type = /obj/structure/vein/lavaland
 
 	primary_ores = list(
 		/obj/item/stack/ore/iron,
@@ -59,10 +73,16 @@
 	icon_state = "ice"
 	color = COLOR_BLUE_LIGHT
 	mapgen = /datum/map_generator/planet_generator/snow
-	default_baseturf = /turf/open/floor/plating/asteroid/snow/icemoon
+	time_of_day_weights = PLANET_DEFAULT_TIMES_OF_DAY
+	light_color = COLOR_ICEPLANET_LIGHT
+	light_range = 2
+	light_power = 1
+	default_baseturf = /turf/open/floor/plating/asteroid/snow
 	gravity = STANDARD_GRAVITY
 	weather_controller_type = /datum/weather_controller/snow_planet
 	ruin_type = RUINTYPE_ICE
+
+	vein_type = /obj/structure/vein/ice
 
 	primary_ores = list(\
 		/obj/item/stack/ore/iron,
@@ -76,10 +96,17 @@
 	icon_state = "jungle"
 	color = COLOR_LIME
 	mapgen = /datum/map_generator/planet_generator/jungle
+	time_of_day_weights = PLANET_DEFAULT_TIMES_OF_DAY
+	light_color = COLOR_VERY_LIGHT_GRAY
+	light_range = 2
+	light_power = 1
 	default_baseturf = /turf/open/floor/plating/asteroid/dirt/jungle
 	gravity = STANDARD_GRAVITY
 	weather_controller_type = /datum/weather_controller/lush
 	ruin_type = RUINTYPE_JUNGLE
+
+	vein_type = /obj/structure/vein/jungle
+
 	primary_ores = list(\
 		/obj/item/stack/ore/gold,
 		/obj/item/stack/ore/diamond, //this isnt very common, but it's more common here than every other planet, so i list it here
@@ -92,10 +119,17 @@
 	icon_state = "rock"
 	color = "#bd1313"
 	mapgen = /datum/map_generator/planet_generator/rock
+	time_of_day_weights = PLANET_DEFAULT_TIMES_OF_DAY
+	light_color = COLOR_ROCKPLANET_LIGHT
+	light_range = 2
+	light_power = 0.6
 	default_baseturf = /turf/open/floor/plating/asteroid
 	gravity = STANDARD_GRAVITY
 	weather_controller_type = /datum/weather_controller/rockplanet
 	ruin_type = RUINTYPE_ROCK
+
+	vein_type = /obj/structure/vein/rockplanet
+
 	primary_ores = list(\
 		/obj/item/stack/ore/iron,
 		)
@@ -107,10 +141,17 @@
 	icon_state = "whitesands"
 	color = COLOR_GRAY
 	mapgen = /datum/map_generator/planet_generator/sand
+	time_of_day_weights = PLANET_DEFAULT_TIMES_OF_DAY
+	light_color = COLOR_SANDPLANET_LIGHT
+	light_range = 2
+	light_power = 0.6
 	default_baseturf = /turf/open/floor/plating/asteroid/whitesands
 	gravity = STANDARD_GRAVITY
 	weather_controller_type = /datum/weather_controller/desert
 	ruin_type = RUINTYPE_SAND
+
+	vein_type = /obj/structure/vein/sand
+
 	primary_ores = list(\
 		/obj/item/stack/ore/iron,
 		/obj/item/stack/ore/titanium,
@@ -124,7 +165,11 @@
 	icon_state = "ocean"
 	color = "#c6b597"
 	mapgen = /datum/map_generator/planet_generator/beach
-	default_baseturf = /turf/open/floor/plating/asteroid/sand/lit
+	time_of_day_weights = PLANET_DEFAULT_TIMES_OF_DAY
+	light_color = COLOR_BEACHPLANET_LIGHT
+	light_range = 2
+	light_power = 0.8
+	default_baseturf = /turf/open/floor/plating/asteroid/sand
 	gravity = STANDARD_GRAVITY
 	weather_controller_type = /datum/weather_controller/lush
 	ruin_type = RUINTYPE_BEACH
@@ -132,20 +177,6 @@
 		/obj/item/stack/ore/iron,
 		/obj/item/stack/ore/plasma,
 		)
-
-/datum/planet_type/reebe
-	name = "???"
-	desc = "Some sort of strange portal. There's no identification of what this is."
-	planet = DYNAMIC_WORLD_REEBE
-	icon_state = "wormhole"
-	color = COLOR_YELLOW
-	mapgen = /datum/map_generator/single_biome/reebe
-	gravity = STANDARD_GRAVITY
-	default_baseturf = /turf/open/chasm/reebe_void
-	weather_controller_type = null
-	weight = 0
-	ruin_type = RUINTYPE_YELLOW
-	interference_power = 20
 
 //legacy asteroid field, avoid using this outside of punchcards
 /datum/planet_type/asteroid
@@ -160,7 +191,6 @@
 	default_baseturf = /turf/open/space
 	weather_controller_type = null
 	ruin_type = null // asteroid ruins when
-	weight = 0
 #ifndef RUIN_PLACEMENT_TEST
 	selfloop = TRUE
 #endif
@@ -191,7 +221,6 @@
 	planet = DYNAMIC_WORLD_SPACE_NO_RUIN
 	icon_state = "signal_strange"
 	color = null
-	weight = 0
 	mapgen = /datum/map_generator/single_turf/space
 	default_baseturf = /turf/open/space
 	weather_controller_type = null
@@ -207,11 +236,13 @@
 	icon_state = "waste"
 	color = "#a9883e"
 	mapgen = /datum/map_generator/planet_generator/waste
+	light_color = COLOR_WASTEPLANET_LIGHT
+	light_range = 2
+	light_power = 0.2
 	default_baseturf = /turf/open/floor/plating/asteroid/wasteplanet
 	gravity = STANDARD_GRAVITY
 	weather_controller_type = /datum/weather_controller/chlorine
 	ruin_type = RUINTYPE_WASTE
-	interference_power = 0
 	primary_ores = list(\
 		/obj/item/stack/ore/iron,
 		/obj/item/stack/ore/plasma,
@@ -226,11 +257,13 @@
 	icon_state = "giant"
 	color = COLOR_DARK_MODERATE_ORANGE
 	mapgen = /datum/map_generator/single_biome/gas_giant
+	light_color = COLOR_DARK_MODERATE_ORANGE
+	light_range = 2
+	light_power = 0.6
 	gravity = GAS_GIANT_GRAVITY
 	default_baseturf = /turf/open/chasm/gas_giant
 	weather_controller_type = null
 	ruin_type = null //it's a Gas Giant. Not Cloud fuckin City
-	weight = 0
 	preserve_level = TRUE
 	interference_power = 10
 
@@ -240,9 +273,11 @@
 	planet = DYNAMIC_WORLD_PLASMA_GIANT
 	color = COLOR_PURPLE
 	mapgen = /datum/map_generator/single_biome/plasma_giant
+	light_color = COLOR_DARK_MODERATE_ORANGE
+	light_range = 2
+	light_power = 0.6
 	gravity = GAS_GIANT_GRAVITY
 	default_baseturf = /turf/open/chasm/gas_giant/plasma
-	weight = 0
 	icon_state = "giant"
 	preserve_level = TRUE
 	interference_power = 10
@@ -253,10 +288,12 @@
 	planet = DYNAMIC_WORLD_WATERPLANET
 	icon_state = "water"
 	color = LIGHT_COLOR_DARK_BLUE
-	weight = 0
 
 	//ruin_type = RUINTYPE_WATER
 	mapgen = /datum/map_generator/planet_generator/waterplanet
+	light_color = "#09121a"
+	light_range = 2
+	light_power = 1
 	gravity = STANDARD_GRAVITY
 	default_baseturf = /turf/open/water/beach/deep
 	weather_controller_type = /datum/weather_controller/waterplanet
@@ -272,12 +309,14 @@
 	planet = DYNAMIC_WORLD_DESERT
 	icon_state = "desert"
 	color = "#f3c282"
-	weight = 0
-
 	//ruin_type = RUINTYPE_DESERT
 	mapgen = /datum/map_generator/planet_generator/desert
+	time_of_day_weights = PLANET_DEFAULT_TIMES_OF_DAY
+	light_color = "#ffd2bd"
+	light_range = 2
+	light_power = 0.6
 	gravity = STANDARD_GRAVITY
-	default_baseturf = /turf/open/floor/plating/asteroid/desert/lit
+	default_baseturf = /turf/open/floor/plating/asteroid/desert
 	weather_controller_type = /datum/weather_controller/desert_yellow
 	primary_ores = list(
 		/obj/item/stack/ore/gold,
@@ -289,7 +328,6 @@
 	planet = DYNAMIC_WORLD_SHROUDED
 	icon_state = "shrouded"
 	color = "#783ca4"
-	weight = 0
 
 	//ruin_type = RUINTYPE_SHROUDED
 	mapgen = /datum/map_generator/planet_generator/shrouded
@@ -310,13 +348,19 @@
 	planet = DYNAMIC_WORLD_MOON
 	icon_state = "moon"
 	color = "#d1c3c3"
-	weight = 20
+	interference_power = -5
 
 	mapgen = /datum/map_generator/planet_generator/moon
+	time_of_day_weights = PLANET_MOON_TIMES_OF_DAY
+	light_color = COLOR_WHITE // should look liminal, due to moons lighting
+	light_range = 2
+	light_power = 1
 	ruin_type = RUINTYPE_MOON
 	gravity = STANDARD_GRAVITY
-	default_baseturf = /turf/open/floor/plating/asteroid/moon/lit
+	default_baseturf = /turf/open/floor/plating/asteroid/moon
 	weather_controller_type = null
+
+	vein_type = /obj/structure/vein/moon
 
 	primary_ores = list(\
 		/obj/item/stack/ore/iron,
@@ -329,10 +373,12 @@
 	planet = DYNAMIC_WORLD_BATTLEFIELD
 	icon_state = "battlefield"
 	color = "#b32048"
-	weight = 0
 
 	ruin_type = RUINTYPE_BATTLEFIELD // minor 'planets' have no ruins
 	mapgen = /datum/map_generator/planet_generator/battlefield
+	light_color = COLOR_FOGGY_LIGHT
+	light_range = 2
+	light_power = 1
 	default_baseturf = /turf/open/floor/plating/asteroid/dirt/battlefield
 	gravity = STANDARD_GRAVITY
 	weather_controller_type = /datum/weather_controller/toxic
@@ -346,13 +392,16 @@
 	icon_state = "hazard"
 	color = COLOR_WHITE
 	mapgen = /datum/map_generator/single_turf/test
+	light_color = COLOR_WHITE
+	light_range = 2
+	light_power = 0.8
 	gravity = STANDARD_GRAVITY
 	default_baseturf = /turf/open/floor/white/lit
 	weather_controller_type = null
 	ruin_type = null
-	weight = 0
 
 /turf/open/floor/white/lit
+	can_emit_planet_daylight = TRUE
 	light_range = 2
 	light_power = 1
 	light_color = COLOR_VERY_LIGHT_GRAY
@@ -369,11 +418,13 @@
 	icon_state = "misc"
 	color = COLOR_WHITE
 	mapgen = /datum/map_generator/single_turf/snowball
+	light_color = "#67769e"
+	light_range = 2
+	light_power = 1
 	gravity = STANDARD_GRAVITY
 	default_baseturf = /turf/open/floor/plating/asteroid/snow/lit
 	weather_controller_type = /datum/weather_controller/snow_planet/severe
 	ruin_type = null
-	weight = 1
 
 /datum/map_generator/single_turf/snowball
 	turf_type = /turf/open/floor/plating/asteroid/snow/lit
@@ -386,13 +437,15 @@
 	icon_state = "misc"
 	color = COLOR_WHITE
 	mapgen = /datum/map_generator/single_turf/dustball
+	light_color = "#bf9b9b"
+	light_range = 2
+	light_power = 1
 	gravity = STANDARD_GRAVITY
-	default_baseturf = /turf/open/floor/plating/asteroid/whitesands/lit
+	default_baseturf = /turf/open/floor/plating/asteroid/whitesands
 	weather_controller_type = /datum/weather_controller/rockplanet/severe
-	weight = 1
 
 /datum/map_generator/single_turf/dustball
-	turf_type = /turf/open/floor/plating/asteroid/whitesands/lit
+	turf_type = /turf/open/floor/plating/asteroid/whitesands
 	area_type = /area/overmap_encounter/planetoid/dustball
 
 
@@ -403,13 +456,15 @@
 	icon_state = "misc"
 	color = COLOR_WHITE
 	mapgen = /datum/map_generator/single_turf/duneball
+	light_color = "#be956b"
+	light_range = 2
+	light_power = 1
 	gravity = STANDARD_GRAVITY
-	default_baseturf = /turf/open/floor/plating/asteroid/desert/lit
+	default_baseturf = /turf/open/floor/plating/asteroid/desert
 	weather_controller_type = /datum/weather_controller/rockplanet/severe
-	weight = 1
 
 /datum/map_generator/single_turf/duneball
-	turf_type = /turf/open/floor/plating/asteroid/desert/lit
+	turf_type = /turf/open/floor/plating/asteroid/desert
 	area_type = /area/overmap_encounter/planetoid/duneball
 
 /datum/planet_type/waterball
@@ -419,11 +474,13 @@
 	icon_state = "misc"
 	color = COLOR_WHITE
 	mapgen = /datum/map_generator/single_turf/waterball
+	light_color = "#09121a"
+	light_range = 2
+	light_power = 1
 	gravity = STANDARD_GRAVITY
-	default_baseturf = /turf/open/floor/plating/asteroid/desert/lit
+	default_baseturf = /turf/open/floor/plating/asteroid/desert
 	weather_controller_type = /datum/weather_controller/waterplanet/severe
-	weight = 1
 
 /datum/map_generator/single_turf/waterball
-	turf_type = /turf/open/water/stormy_planet_lit
+	turf_type = /turf/open/water/stormy_planet_underground
 	area_type = /area/overmap_encounter/planetoid/waterball

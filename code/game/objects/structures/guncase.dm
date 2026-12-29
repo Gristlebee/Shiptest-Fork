@@ -168,7 +168,7 @@
 		return FALSE
 	if(!istype(user))
 		return FALSE
-	if(user.incapacitated())
+	if(user.is_incapacitated())
 		return FALSE
 	return TRUE
 
@@ -196,4 +196,4 @@
 	desc = "A locker that holds energy guns."
 	icon_state = "ecase"
 	case_type = "egun"
-	gun_category = /obj/item/gun/energy/sharplite/x12
+	gun_category = /obj/item/gun/energy/sharplite/volt

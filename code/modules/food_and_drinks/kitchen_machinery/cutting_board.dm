@@ -7,6 +7,7 @@
 	icon_state = "cutting_board"
 	force = 5
 	throwforce = 7 //Imagine someone just throws the entire fucking cutting board at you
+	anchored = TRUE
 	w_class = WEIGHT_CLASS_NORMAL
 	pass_flags = PASSTABLE
 	layer = BELOW_OBJ_LAYER //So newly spawned food appears on top of the board rather than under it
@@ -47,7 +48,7 @@
 /obj/item/cutting_board/examine(mob/user)
 	. = ..()
 	. += span_notice("You can process food similar to a food processor by putting food on this and using a <b>knife</b> on it.")
-	. += span_notice("It can be (un)secured with <b>wrench</b>")
+	. += span_notice("It can be [anchored ? "unsecured" : "secured"] with <b>wrench</b>")
 	. += span_notice("You can make it drop its item with <b>Alt Click</b>")
 	if(length(contents))
 		. += span_notice("It has [contents[1]] sitting on it.")
@@ -90,17 +91,16 @@
 	if(!recipe.output || !loc || QDELETED(src))
 		return
 
-	//var/food_multiplier = recipe.food_multiplier
-	//for(var/i in 1 to food_multiplier)
-	var/obj/new_food_item = new recipe.output(drop_location())
-	new_food_item.pixel_x = rand(-6, 6)
-	new_food_item.pixel_y = rand(-6, 6)
+	var/food_multiplier = recipe.food_multiplier
+	for(var/i in 1 to food_multiplier)
+		var/obj/new_food_item = new recipe.output(drop_location())
+		new_food_item.pixel_x = rand(-6, 6)
+		new_food_item.pixel_y = rand(-6, 6)
 
-	if(!processed_thing.reagents) //backup in case we really fuck up
-		return
+		if(!processed_thing.reagents) //backup in case we really fuck up
+			return
 
-	processed_thing.reagents.copy_to(new_food_item, processed_thing.reagents.total_volume)//, multiplier = 1 / food_multiplier)
-
+		processed_thing.reagents.copy_to(new_food_item, processed_thing.reagents.total_volume, 1 / food_multiplier)
 	qdel(processed_thing)
 	update_appearance()
 
@@ -144,8 +144,11 @@
 
 #undef GET_RECIPE
 
+/obj/item/cutting_board/unanchored
+	anchored = FALSE
+
 GLOBAL_LIST_INIT(cutting_board_recipe, list(
-	new/datum/stack_recipe("wooden cutting board", /obj/item/cutting_board, 5, time = 2 SECONDS),
+	new/datum/stack_recipe("wooden cutting board", /obj/item/cutting_board/unanchored, 5, time = 2 SECONDS),
 ))
 
 /obj/item/stack/sheet/mineral/wood/get_main_recipes()

@@ -4,17 +4,6 @@
 
 /* Exploration Gear */
 
-/datum/supply_pack/exploration/lava
-	name = "Lava Exploration Kit"
-	desc = "Contains 50 rods, a pocket extinguisher, and goggles to protect yourself from the heat."
-	cost = 50
-	contains = list(
-		/obj/item/extinguisher/mini,
-		/obj/item/clothing/glasses/heat,
-		/obj/item/stack/rods/fifty,
-	)
-	crate_name = "Lava Exploration Kit"
-
 /datum/supply_pack/exploration/ice
 	name = "Ice Exploration Kit"
 	desc = "Contains a set of winter clothes and ice hiking boots, along with goggles to protect eyes from the cold."
@@ -30,14 +19,6 @@
 /*
 		General Exploration Gear
 */
-
-/datum/supply_pack/exploration/capsules
-	name = "Bluespace Shelter Capsule"
-	desc = "Contains a Bluespace Shelter Capsule, for instant shelter in rough situations."
-	cost = 500
-	contains = list(
-		/obj/item/survivalcapsule
-	)
 
 /datum/supply_pack/exploration/binocular
 	name = "Binoculars"
@@ -71,18 +52,42 @@
 		/obj/item/gps
 	)
 
-/datum/supply_pack/exploration/flares
-	name = "Flare Supply Pack"
-	desc = "Contains a box of flares (7 total)! Great for lighting things up."
-	cost = 25
-	contains = list(
-		/obj/item/storage/box/flares,
-	)
-
 /datum/supply_pack/exploration/nvg
 	name = "Night Vision Goggles"
 	desc = "Contains a singular pair of Night Vision Goggles, for all your spelunking and military LARP occasions."
 	cost = 1000
 	contains = list(
 		/obj/item/clothing/glasses/night
+	)
+
+/datum/supply_pack/exploration/flares
+	name = "Hand Flare Supply Pack"
+	desc = "Contains a box of 8 long burning hand-held flares. Great for lighting things up."
+	cost = 25
+	contains = list(
+		/obj/item/storage/box/flares,
+	)
+
+/datum/supply_pack/exploration/flare_gun
+	name = "Flare Gun"
+	desc = "Contains a singular flare gun, for delivering flare shells and launching signal flares into the air."
+	cost = 100
+	contains = list(
+		/obj/item/storage/guncase/pistol/flare_gun
+	)
+
+/datum/supply_pack/exploration/shot_flares
+	name = "Flare Shell Pack"
+	desc = "Contains a box of 8 flare gun shells. Perfect for lighting at a distance."
+	cost = 25
+	contains = list(
+		/obj/item/storage/box/flares/gun,
+	)
+
+/datum/supply_pack/exploration/signal_flares
+	name = "Signal Flare Shell Pack"
+	desc = "Contains a box of 8 signal flare shells. Less duration than other flares due a descent in exchange for lighting a much wider area."
+	cost = 50
+	contains = list(
+		/obj/item/storage/box/flares/gun/signal,
 	)

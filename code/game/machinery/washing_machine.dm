@@ -45,17 +45,16 @@ GLOBAL_LIST_INIT(dye_registry, list(
 		DYE_YELLOW = /obj/item/clothing/gloves/color/yellow,
 		DYE_GREEN = /obj/item/clothing/gloves/color/green,
 		DYE_BLUE = /obj/item/clothing/gloves/color/blue,
-		DYE_PURPLE = /obj/item/clothing/gloves/color/purple,
+		DYE_PURPLE = /obj/item/clothing/gloves/color/lightpurple,
 		DYE_BLACK = /obj/item/clothing/gloves/color/black,
 		DYE_WHITE = /obj/item/clothing/gloves/color/white,
-		DYE_RAINBOW = /obj/item/clothing/gloves/color/rainbow,
 		DYE_QM = /obj/item/clothing/gloves/color/brown,
 		DYE_CAPTAIN = /obj/item/clothing/gloves/color/captain,
 		DYE_FO = /obj/item/clothing/gloves/color/grey,
 		DYE_HOS = /obj/item/clothing/gloves/color/black,
 		DYE_CE = /obj/item/clothing/gloves/color/black,
 		DYE_RD = /obj/item/clothing/gloves/color/grey,
-		DYE_CMO = /obj/item/clothing/gloves/color/latex/nitrile,
+		DYE_CMO = /obj/item/clothing/gloves/nitrile/blue,
 		DYE_REDCOAT = /obj/item/clothing/gloves/color/white,
 		DYE_SYNDICATE = /obj/item/clothing/gloves/combat,
 		DYE_CENTCOM = /obj/item/clothing/gloves/combat
@@ -298,21 +297,27 @@ GLOBAL_LIST_INIT(dye_registry, list(
 	else
 		return ..()
 
+/obj/machinery/washing_machine/pull_hand_act(mob/living/user, atom/movable/pulled)
+	if(!isliving(pulled))
+		return FALSE
+	if(busy)
+		to_chat(user, span_warning("[src] is busy!"))
+		return TRUE
+	var/mob/living/pulled_mob = pulled
+	if(pulled_mob.buckled || pulled_mob.has_buckled_mobs())
+		return TRUE
+	if(state_open)
+		if(istype(pulled_mob, /mob/living/simple_animal/pet))
+			pulled_mob.forceMove(src)
+			update_appearance()
+	return TRUE
+
 /obj/machinery/washing_machine/attack_hand(mob/living/user, list/modifiers)
 	. = ..()
 	if(.)
 		return
 	if(busy)
 		to_chat(user, span_warning("[src] is busy!"))
-		return
-	if(user.pulling && isliving(user.pulling))
-		var/mob/living/L = user.pulling
-		if(L.buckled || L.has_buckled_mobs())
-			return
-		if(state_open)
-			if(istype(L, /mob/living/simple_animal/pet))
-				L.forceMove(src)
-				update_appearance()
 		return
 	if(!state_open)
 		open_machine()

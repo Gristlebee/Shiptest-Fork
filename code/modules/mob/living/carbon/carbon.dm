@@ -61,16 +61,13 @@
 	else
 		mode() // Activate held item
 
-/mob/living/carbon/attackby(obj/item/I, mob/user, params)
-	if(!all_wounds || !(user.a_intent == INTENT_HELP || user == src))
-		return ..()
-
-	for(var/i in shuffle(all_wounds))
-		var/datum/wound/W = i
-		if(W.try_treating(I, user))
-			return 1
-
-	return ..()
+/mob/living/carbon/handle_tool_treatment(obj/item/tool, mob/living/user, list/modifiers)
+	. = ..()
+	if(. || !all_wounds || !(user.a_intent == INTENT_HELP || user == src))
+		return
+	for(var/datum/wound/iterated_wound as anything in shuffle(all_wounds))
+		if(iterated_wound.try_treating(tool, user))
+			return TRUE
 
 /mob/living/carbon/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
@@ -141,9 +138,11 @@
 		return
 
 	var/atom/movable/thrown_thing
-	var/obj/item/I = get_active_held_item()
+	var/obj/item/held_item = get_active_held_item()
+	// read before the throw lets go of the grab
+	var/atom/movable/neck_grabbed = grab_state >= GRAB_NECK ? pulling : null
 
-	if(!I)
+	if(!held_item)
 		if(pulling && isliving(pulling) && grab_state >= GRAB_AGGRESSIVE)
 			var/mob/living/throwable_mob = pulling
 			if(!throwable_mob.buckled)
@@ -153,20 +152,18 @@
 					to_chat(src, span_notice("You gently let go of [throwable_mob]."))
 					return
 	else
-		thrown_thing = I.on_thrown(src, target)
+		thrown_thing = held_item.on_thrown(src, target)
 
 	if(thrown_thing)
 		if(isliving(thrown_thing))
-			var/turf/start_T = get_turf(loc) //Get the start and target tile for the descriptors
-			var/turf/end_T = get_turf(target)
-			if(start_T && end_T)
-				log_combat(src, thrown_thing, "thrown", addition="grab from tile in [AREACOORD(start_T)] towards tile at [AREACOORD(end_T)]")
+			var/turf/start_turf = get_turf(loc) //Get the start and target tile for the descriptors
+			var/turf/end_turf = get_turf(target)
+			if(start_turf && end_turf)
+				log_combat(src, thrown_thing, "thrown", addition="grab from tile in [AREACOORD(start_turf)] towards tile at [AREACOORD(end_turf)]")
 		do_attack_animation(target, no_effect = 1)
 		playsound(loc, 'sound/weapons/punchmiss.ogg', 50, TRUE, -1)
 
-		var/power_throw = 0
-		if(pulling && grab_state >= GRAB_NECK)
-			power_throw++
+		var/power_throw = (thrown_thing == neck_grabbed) ? 1 : 0
 		visible_message(
 			span_danger("[src] throws [thrown_thing][power_throw ? " really hard!" : "."]"),
 			span_danger("You throw [thrown_thing][power_throw ? " really hard!" : "."]"),
@@ -259,6 +256,15 @@
 			return
 
 		paper_note.show_through_camera(usr)
+
+	if(href_list["flavor_more"])
+		var/datum/component/flavor_text/ft = GetComponent(/datum/component/flavor_text)
+
+		if(!ft)
+			return
+
+		ft.ui_interact(usr)
+		return
 
 /mob/living/carbon/on_fall()
 	. = ..()
@@ -879,8 +885,6 @@
 /mob/living/carbon/fully_heal(admin_revive = FALSE)
 	if(reagents)
 		reagents.clear_reagents()
-		for(var/addi in reagents.addiction_list)
-			reagents.remove_addiction(addi)
 	for(var/O in internal_organs)
 		var/obj/item/organ/organ = O
 		organ.setOrganDamage(0)
@@ -898,8 +902,6 @@
 		for(var/obj/item/restraints/R in contents) //actually remove cuffs from inventory
 			qdel(R)
 		update_handcuffed()
-		if(reagents)
-			reagents.addiction_list = list()
 	cure_all_traumas(TRAUMA_RESILIENCE_MAGIC)
 	..()
 	// heal ears after healing traits, since ears check TRAIT_DEAF trait
@@ -1232,6 +1234,8 @@
 	var/obj/item/bodypart/limb
 	for(var/zone in bodyparts)
 		limb = bodyparts[zone]
+		if(!limb)
+			continue
 		if(limb.get_part_bleed_rate())
 			return TRUE
 	return FALSE
@@ -1242,13 +1246,10 @@
 	var/obj/item/bodypart/limb
 	for(var/zone in bodyparts)
 		limb = bodyparts[zone]
+		if(!limb)
+			continue
 		total_bleed_rate += limb.get_part_bleed_rate()
 	return total_bleed_rate
-
-/mob/living/carbon/proc/update_flavor_text_feature(new_text)
-	if(!dna)
-		return
-	dna.features["flavor_text"] = new_text
 
 /// Returns whether or not the carbon should be able to be shocked
 /mob/living/carbon/proc/should_electrocute(power_source)
@@ -1273,14 +1274,6 @@
 /mob/living/carbon/is_face_visible()
 	return !(wear_mask?.flags_inv & HIDEFACE) && !(head?.flags_inv & HIDEFACE)
 
-/**
- * get_biological_state is a helper used to see what kind of wounds we roll for. By default we just assume carbons (read:monkeys) are flesh and bone, but humans rely on their species datums
- *
- * go look at the species def for more info [/datum/species/proc/get_biological_state]
- */
-/mob/living/carbon/proc/get_biological_state() //todo: silicon wounds for ipcs
-	return BIO_FLESH_BONE
-
 /// Modifies the handcuffed value if a different value is passed, returning FALSE otherwise. The variable should only be changed through this proc.
 /mob/living/carbon/proc/set_handcuffed(new_value)
 	if(handcuffed == new_value)
@@ -1302,9 +1295,53 @@
 /// Special carbon interaction on lying down, to transform its sprite by a rotation.
 /mob/living/carbon/proc/lying_angle_on_lying_down(new_lying_angle)
 	if(!new_lying_angle)
+		if(HAS_TRAIT(src, TRAIT_FLIP_ON_LYING))
+			return
 		set_lying_angle(pick(90, 270))
 	else
 		set_lying_angle(new_lying_angle)
+
+/mob/living/carbon/proc/set_flavor_text(new_text, new_portrait, new_source)
+	if(!new_text)
+		return
+
+	AddComponent(/datum/component/flavor_text, new_text, new_portrait, new_source)
+
+	flavor_text = new_text
+	flavor_text_html = parsemarkdown_basic(new_text)
+
+	var/list/split = splittext(flavor_text, "\n")
+	flavor_snip = replacetext(split[1], regex("\[_*#\]"), "")
+
+	if(length(flavor_snip) > MAX_SHORTFLAVOR_LEN)
+		flavor_snip = "[copytext(flavor_snip, 1, MAX_SHORTFLAVOR_LEN)]... <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+	else if(length(flavor_text) > MAX_SHORTFLAVOR_LEN)
+		flavor_snip = "[flavor_snip] <a href=\"byond://?src=[text_ref(src)];flavor_more=1\">More...</a>"
+
+	if(findtext(new_portrait, /datum/component/flavor_text::flavortext_regex))
+		//TODO: remove once I decide whether to stick to the TGUI interface or not
+		flavor_text_html = "<div width=50%>[flavor_text_html]</div><img src='[new_portrait]' style='float: right' width=50%></img>"
+
+	if(dna)
+		dna.features["flavor_text"] = flavor_text
+		dna.features["flavor_portrait"] = new_portrait
+		dna.features["flavor_source"] = new_source
+
+/mob/living/carbon/proc/flavor_text_callback(user, new_text)
+	set_flavor_text(new_text, dna.features["flavor_portrait"], dna.features["flavor_source"])
+
+/mob/living/carbon/verb/change_flavor_text()
+	set name = "Change Flavor Text"
+	set category = "IC"
+	set desc = "Temporarily change your character's flavor text."
+
+	tgui_markdown(usr, "Flavor Text", CALLBACK(src, PROC_REF(flavor_text_callback)), flavor_text, MAX_FLAVOR_LEN, "A snippet of text shown when others examine you, describing what you may look like. This can also be used for OOC notes. The first line (up to 100 characters) will be shown directly on examine, while the rest will need to be opened in a separate window. THIS CHANGE IS TEMPORARY.", "Enter flavortext for [real_name].")
+
+/mob/living/carbon/proc/get_eye_scars()
+	var/obj/item/organ/eyes/eyes = getorganslot(ORGAN_SLOT_EYES)
+	if(!isnull(eyes))
+		return eyes.scarring
+	return NONE
 
 /mob/living/carbon/get_fire_overlay(stacks, on_fire)
 	var/fire_icon = "[dna?.species.fire_overlay || "human"]_[stacks > MOB_BIG_FIRE_STACK_THRESHOLD ? "big_fire" : "small_fire"]"

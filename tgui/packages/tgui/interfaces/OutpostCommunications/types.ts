@@ -7,13 +7,9 @@ export type Data = {
   maxMissions: number;
   shipMissions: Array<Mission>;
   outpostMissions: Array<Mission>;
-  beaconZone: string;
-  beaconName: string;
-  hasBeacon: boolean;
-  usingBeacon: boolean;
   message: string;
-  printMsg: string;
-  canBuyBeacon: boolean;
+  highPriorityAssigned: boolean;
+  punchcard_order: Array<any>;
 };
 
 export type Mission = {
@@ -21,9 +17,9 @@ export type Mission = {
   name: string;
   desc: string;
   progressStr: string;
+  progressPer: number;
   actStr: string;
   value: number;
   remaining: number;
-  duration: number;
-  timeStr: string;
+  highPriority: boolean;
 };

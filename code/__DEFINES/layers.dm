@@ -28,6 +28,10 @@
 
 #define ABOVE_GAME_PLANE 1
 
+/// Smoke that blocks looking into/through but doesn't obstruct vision while inside
+#define TACTICAL_SMOKE_PLANE 2
+#define ABOVE_TACTICAL_SMOKE_PLANE 3
+
 //-------------------- Rendering ---------------------
 #define RENDER_PLANE_GAME 100
 #define RENDER_PLANE_NON_GAME 101
@@ -76,6 +80,8 @@
 #define HIGH_SIGIL_LAYER 2.56
 
 #define BELOW_OPEN_DOOR_LAYER 2.6
+///Anything below this layer is to be considered completely (visually) under water by the immerse layer.
+#define WATER_LEVEL_LAYER 2.61
 #define OPEN_DOOR_LAYER 2.7
 #define DOOR_HELPER_LAYER 2.71 //keep this above OPEN_DOOR_LAYER
 #define PROJECTILE_HIT_THRESHHOLD_LAYER 2.75 //projectiles won't hit objects at or below this layer if possible
@@ -137,6 +143,7 @@
 
 #define LIGHTING_PLANE 15
 #define LIGHTING_LAYER 15
+#define LIGHTING_ABOVE_BASE_LAYER 15.01 // for stuff we need to draw over the base layer
 #define LIGHTING_RENDER_TARGET "LIGHT_PLANE"
 
 #define RAD_TEXT_LAYER 15.1
@@ -157,8 +164,18 @@
 #define CAMERA_STATIC_LAYER 19
 #define CAMERA_STATIC_RENDER_TARGET "CAMERA_STATIC_PLANE"
 
+#define TACTICAL_SMOKE_SHADOW_PLANE 20
+
 ///Wants to be part of the game plane, but also wants to draw above literally everything else
 #define HIGH_GAME_PLANE 30
+
+
+//Placeholders in case the game plane and possibly other things between it and the floor plane are ever made into topdown planes
+
+///Below this level, objects with topdown layers are rendered as if underwater by the immerse element
+#define TOPDOWN_WATER_LEVEL_LAYER 100 + TOPDOWN_LAYER
+///Above this level, objects with topdown layers are unaffected by the immerse element
+#define TOPDOWN_ABOVE_WATER_LAYER 200 + TOPDOWN_LAYER
 
 //HUD layer defines
 

@@ -1,7 +1,6 @@
 // Outpost areas. Generally fairly similar to ship ones, but need to be kept separate due to their not having a corresponding docking port.
 
 /area/outpost
-	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 	has_gravity = STANDARD_GRAVITY
 	area_flags = VALID_TERRITORY | NOTELEPORT | NO_RANDOM_LIGHT_BREAKAGE // not unique, in case multiple outposts get loaded. all derivatives should also be NOTELEPORT
 	flags_1 = CAN_BE_DIRTY_1
@@ -23,7 +22,11 @@
 	sound_environment = SOUND_AREA_SMALL_SOFTFLOOR
 
 /area/outpost/cargo/smeltery
-	name = "Smeltery"
+	name = "Refinery"
+	icon_state = "mining_production"
+
+/area/outpost/cargo/recycling
+	name = "Recycling"
 	icon_state = "mining_production"
 
 /area/outpost/crew
@@ -80,6 +83,17 @@
 	name = "Lounge"
 	icon_state = "lounge"
 
+/area/outpost/crew/promenade
+	name = "Promenade"
+	icon_state = "lounge"
+
+/area/outpost/crew/court
+	name = "Court"
+	icon_state = "lounge"
+
+/area/outpost/crew/sauna
+	name = "Sauna"
+	icon_state = "lounge"
 
 /area/outpost/engineering
 	name = "Engineering"
@@ -223,7 +237,6 @@
 	name = "External"
 	icon_state = "space_near"
 	always_unpowered = TRUE
-	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 	ambience_index = AMBIENCE_SPACE
 	sound_environment = SOUND_AREA_SPACE
 	allow_weather = TRUE
@@ -235,9 +248,12 @@
 
 	area_flags = UNIQUE_AREA | NOTELEPORT | HIDDEN_AREA
 	sound_environment = SOUND_AREA_LARGE_ENCLOSED
-	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 	has_gravity = STANDARD_GRAVITY
 
 	power_equip = TRUE // provided begrudgingly, mostly for mappers
 	power_light = TRUE
 	power_environ = TRUE
+
+/area/hangar/weather
+	allow_weather = TRUE
+

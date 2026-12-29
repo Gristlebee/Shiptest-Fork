@@ -98,16 +98,20 @@
 
 /// Returns a string we should display to communicate what you should be doing
 /datum/component/weather_announcer/proc/get_warning_message()
-	if (!is_weather_dangerous)
-		return "No risk expected from incoming weather front."
 	switch(warning_level)
 		if(WEATHER_ALERT_CLEAR)
 			return "All clear, no weather alerts to report."
 		if(WEATHER_ALERT_INCOMING)
-			return "Weather front incoming, begin to seek shelter."
+			if(is_weather_dangerous)
+				return "Hazardous weather front incoming, begin to seek shelter."
+			else
+				return "Weather front incoming, no risk expected."
 		if(WEATHER_ALERT_IMMINENT_OR_ACTIVE)
-			return "Weather front imminent, find shelter immediately."
-	return "Error in meteorological calculation. Please report this deviation to a trained programmer."
+			if(is_weather_dangerous)
+				return "Hazardous front imminent, find shelter immediately."
+			else
+				return "Weather front imminent, no risk expected."
+	return "Error in meteorological calculation. Please report this deviation to a trained programmer." // ruh roh
 
 /datum/component/weather_announcer/proc/time_till_storm()
 	var/datum/weather_controller/local_weather_controller = SSmapping.get_map_zone_weather_controller(parent)
@@ -160,11 +164,11 @@
 		examine_texts += span_notice("The next storm is inbound in [DisplayTimeText(time_until_next)].")
 
 /datum/component/weather_announcer/RegisterWithParent()
-	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 
 /datum/component/weather_announcer/UnregisterFromParent()
 	.=..()
-	UnregisterSignal(parent, COMSIG_PARENT_EXAMINE)
+	UnregisterSignal(parent, COMSIG_ATOM_EXAMINE)
 
 #undef WEATHER_ALERT_CLEAR
 #undef WEATHER_ALERT_INCOMING

@@ -244,7 +244,6 @@
 /obj/structure/platform/wood{
 	dir = 8
 	},
-/obj/item/fish/donkfish,
 /obj/item/fish/emulsijack,
 /obj/item/fish/salmon,
 /obj/item/fish/salmon,
@@ -271,7 +270,7 @@
 /turf/closed/wall/mineral/wood,
 /area/ruin/beach/village/dorm)
 "eW" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/officer,
+/mob/living/basic/human/frontier/ranged/officer,
 /obj/machinery/light/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/carpet/black,
@@ -296,7 +295,7 @@
 /obj/effect/turf_decal/siding/wideplating/dark{
 	dir = 1
 	},
-/mob/living/simple_animal/hostile/human/frontier/ranged/surgeon/neuter,
+/mob/living/basic/human/frontier/ranged/surgeon/neutered,
 /turf/open/floor/plasteel/showroomfloor,
 /area/ruin/beach/village/infirmary)
 "fC" = (
@@ -572,7 +571,7 @@
 /turf/open/floor/concrete/pavement/beachplanet/lit,
 /area/ruin/beach/village/armory)
 "jn" = (
-/mob/living/simple_animal/hostile/human/frontier,
+/mob/living/basic/human/frontier,
 /turf/open/floor/carpet/orange,
 /area/ruin/beach/village/dorm)
 "jD" = (
@@ -583,9 +582,8 @@
 /turf/open/floor/concrete/slab_1,
 /area/ruin/beach/village/armory)
 "jH" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 4;
-	color = "#543C30"
+/obj/effect/turf_decal/siding/wood/walnut{
+	dir = 4
 	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ruin/beach/village/kitchen)
@@ -952,9 +950,6 @@
 /area/overmap_encounter/planetoid/beachplanet/explored)
 "qe" = (
 /obj/effect/mob_spawn/human/corpse/clip/vc,
-/obj/effect/landmark/mission_poi/main{
-	already_spawned = 1
-	},
 /turf/open/floor/concrete/slab_1,
 /area/ruin/beach/village/armory)
 "qk" = (
@@ -1019,11 +1014,6 @@
 	},
 /turf/open/floor/wood,
 /area/ruin/beach/village/dorm)
-"rv" = (
-/obj/structure/chair/plastic,
-/mob/living/simple_animal/hostile/human/frontier/ranged,
-/turf/open/floor/plating/asteroid/sand/lit,
-/area/overmap_encounter/planetoid/beachplanet/explored)
 "rz" = (
 /obj/effect/mob_spawn/human/corpse/clip/minuteman,
 /obj/machinery/light/small/directional/south,
@@ -1168,7 +1158,7 @@
 /turf/open/floor/concrete/slab_3,
 /area/ruin/beach/village/infirmary)
 "uE" = (
-/obj/structure/destructible/tribal_torch/lit,
+/obj/structure/standing_torch/lit,
 /turf/open/floor/wood/walnut,
 /area/ruin/beach/village/officers)
 "uF" = (
@@ -1258,7 +1248,7 @@
 /turf/open/floor/concrete/slab_1,
 /area/ruin/beach/village/officers)
 "vR" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/mosin/neutered,
+/mob/living/basic/human/frontier/ranged/mosin/neutered,
 /turf/open/floor/plating/asteroid/sand/lit,
 /area/overmap_encounter/planetoid/beachplanet/explored)
 "vU" = (
@@ -1327,14 +1317,14 @@
 /turf/open/floor/concrete/slab_1,
 /area/ruin/beach/village/armory)
 "wW" = (
-/mob/living/simple_animal/hostile/human/frontier,
+/mob/living/basic/human/frontier,
 /turf/open/floor/plating/asteroid/sand/dense/lit,
 /area/overmap_encounter/planetoid/beachplanet/explored)
 "xc" = (
 /obj/structure/platform/wood{
 	dir = 8
 	},
-/obj/structure/destructible/tribal_torch/lit,
+/obj/structure/standing_torch/lit,
 /turf/open/floor/wood/walnut,
 /area/ruin/beach/village/kitchen)
 "xe" = (
@@ -1412,7 +1402,7 @@
 /turf/open/floor/concrete/slab_1,
 /area/ruin/beach/village/armory)
 "xO" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/mosin/neutered/sentry,
+/mob/living/basic/human/frontier/ranged/mosin/neutered/sentry,
 /turf/open/floor/plating/asteroid/dirt/grass/beach,
 /area/overmap_encounter/planetoid/beachplanet/explored)
 "xR" = (
@@ -1624,7 +1614,7 @@
 /turf/open/floor/wood/walnut,
 /area/ruin/beach/village/officers)
 "BP" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/f3/sentry{
+/mob/living/basic/human/frontier/ranged/trooper/f3/sentry{
 	weapon_drop_chance = 100;
 	desc = "A member of the brutal Frontiersman terrorist fleet! Bedecked in military-grade armor, they steadily hold their well-kept DMR in your direction."
 	},
@@ -1841,9 +1831,9 @@
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ruin/beach/village/armory)
 "Fa" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper{
+/mob/living/basic/human/frontier/ranged/trooper{
 	retreat_distance = 0;
-	minimum_distance = 0
+	engage_distance = 0
 	},
 /obj/structure/chair/bench/beige/directional/west,
 /obj/machinery/light/directional/east,
@@ -2084,7 +2074,7 @@
 /turf/open/floor/wood/walnut,
 /area/ruin/beach/village/kitchen)
 "IM" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/pounder,
+/mob/living/basic/human/frontier/ranged/pounder,
 /turf/open/floor/plating/asteroid/sand/lit,
 /area/overmap_encounter/planetoid/beachplanet/explored)
 "IO" = (
@@ -2149,7 +2139,7 @@
 /turf/open/floor/concrete/slab_1,
 /area/ruin/beach/village/kitchen)
 "Kp" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/wasp,
+/mob/living/basic/human/frontier/ranged/wasp,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/carpet/green,
 /area/ruin/beach/village/dorm)
@@ -2227,7 +2217,7 @@
 	},
 /area/ruin/beach/village/dorm)
 "ML" = (
-/mob/living/simple_animal/hostile/human/frontier{
+/mob/living/basic/human/frontier{
 	name = "Frontiersman Chef";
 	desc = "A member of the brutal Frontiersman terrorist fleet! This one clutches an average looking kitchen knife, and seems quite frustrated."
 	},
@@ -2617,7 +2607,7 @@
 /obj/effect/spawner/random/trash/food_packaging,
 /obj/effect/spawner/random/trash/food_packaging,
 /obj/effect/spawner/random/trash/food_packaging,
-/obj/effect/spawner/random/trash/ghetto_containers,
+/obj/effect/spawner/random/trash/misc_containers,
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ruin/beach/village/armory)
 "TD" = (
@@ -2627,19 +2617,12 @@
 	},
 /turf/open/floor/concrete/slab_1,
 /area/ruin/beach/village/armory)
-"TP" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged,
-/obj/structure/cable{
-	icon_state = "1-6"
-	},
-/turf/open/floor/plating/asteroid/dirt/beach,
-/area/overmap_encounter/planetoid/beachplanet/explored)
 "TR" = (
 /obj/structure/flora/ausbushes/reedbush,
 /turf/open/floor/plating/asteroid/sand/lit,
 /area/overmap_encounter/planetoid/beachplanet/explored)
 "TV" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/trooper/f3/sentry,
+/mob/living/basic/human/frontier/ranged/mosin/neutered/sentry,
 /turf/open/floor/plating/asteroid/sand/lit,
 /area/overmap_encounter/planetoid/beachplanet/explored)
 "Ud" = (
@@ -2798,9 +2781,8 @@
 /obj/effect/turf_decal/techfloor{
 	dir = 1
 	},
-/obj/effect/turf_decal/siding/wood{
-	dir = 4;
-	color = "#543C30"
+/obj/effect/turf_decal/siding/wood/walnut{
+	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plasteel/tech/techmaint,
@@ -2829,7 +2811,7 @@
 /turf/open/floor/plating/asteroid/sand/lit,
 /area/overmap_encounter/planetoid/beachplanet/explored)
 "Ya" = (
-/mob/living/simple_animal/hostile/human/frontier/ranged/officer,
+/mob/living/basic/human/frontier/ranged/officer,
 /turf/open/floor/concrete/slab_3,
 /area/ruin/beach/village/infirmary)
 "Ye" = (
@@ -5001,7 +4983,7 @@ fh
 fh
 QP
 rA
-rv
+pg
 gM
 fh
 fh
@@ -5698,7 +5680,7 @@ mK
 Qf
 Dy
 kL
-TP
+pJ
 Dy
 Dy
 oU
