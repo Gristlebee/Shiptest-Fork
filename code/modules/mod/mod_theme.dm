@@ -187,7 +187,7 @@
 		// mod.wearer?.update_clothing(part.slot_flags) todo fix
 
 /datum/mod_theme/heavy
-
+/*
 /datum/mod_theme/advanced
 	name = "advanced"
 	desc = "An advanced suit that protects against hazardous, low pressure environments. Shines with a high polish."
@@ -209,7 +209,7 @@
 		/obj/item/storage/bag/construction,
 		/obj/item/melee/classic_baton/telescopic,
 	)
-	skins = list(
+	variants = list(
 		"advanced" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = NECK_LAYER,
@@ -260,7 +260,7 @@
 		/obj/item/storage/bag/ore,
 	)
 	inbuilt_modules = list()
-	skins = list(
+	variants = list(
 		"mining" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -330,7 +330,7 @@
 		/obj/item/paper
 	)
 	inbuilt_modules = list(/obj/item/mod/module/clamp/loader, /obj/item/mod/module/magnet,/obj/item/mod/module/storage/large_capacity)
-	skins = list(
+	variants = list(
 		"loader" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -377,7 +377,7 @@
 		/obj/item/storage/bag/chemistry,
 		/obj/item/storage/bag/bio,
 	)
-	skins = list(
+	variants = list(
 		"medical" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = NECK_LAYER,
@@ -458,7 +458,7 @@
 		/obj/item/storage/bag/bio,
 		/obj/item/melee/classic_baton/telescopic,
 	)
-	skins = list(
+	variants = list(
 		"rescue" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = NECK_LAYER,
@@ -506,7 +506,7 @@
 		/obj/item/storage/bag/bio,
 		/obj/item/melee/classic_baton/telescopic,
 	)
-	skins = list(
+	variants = list(
 		"research" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -551,7 +551,7 @@
 	/obj/item/reagent_containers/spray/pepper,
 	/obj/item/restraints/handcuffs,
 	/obj/item/tank/internals)
-	skins = list(
+	variants = list(
 		"security" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -598,7 +598,7 @@
 		/obj/item/restraints/handcuffs,
 		/obj/item/assembly/flash,
 	)
-	skins = list(
+	variants = list(
 		"safeguard" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -647,7 +647,7 @@
 		/obj/item/restraints/handcuffs,
 		/obj/item/tank/internals
 	)
-	skins = list(
+	variants = list(
 		"magnate" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = NECK_LAYER,
@@ -696,7 +696,7 @@
 		/obj/item/melee/energy/sword,
 		/obj/item/shield/energy,
 	)
-	skins = list(
+	variants = list(
 		"syndicate" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = NECK_LAYER,
@@ -746,7 +746,7 @@
 		/obj/item/melee/energy/sword,
 		/obj/item/shield/energy,
 	)
-	skins = list(
+	variants = list(
 		"elite" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -793,7 +793,7 @@
 		/obj/item/ammo_casing,
 		/obj/item/restraints/handcuffs,
 	)
-	skins = list(
+	variants = list(
 		"ninja" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -841,7 +841,7 @@
 		/obj/item/pipe_dispenser,
 		/obj/item/construction/rcd,
 	)
-	skins = list(
+	variants = list(
 		"prototype" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -886,7 +886,7 @@
 		/obj/item/restraints/handcuffs,
 		/obj/item/assembly/flash,
 	)
-	skins = list(
+	variants = list(
 		"responsory" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = NECK_LAYER,
@@ -957,7 +957,7 @@
 		/obj/item/melee/energy/sword,
 		/obj/item/shield/energy,
 	)
-	skins = list(
+	variants = list(
 		"apocryphal" = list(
 			HELMET_FLAGS = list(
 				UNSEALED_LAYER = null,
@@ -1033,7 +1033,7 @@
 		),
 	)
 
-
+*/
 /datum/mod_theme/debug
 	name = "debug"
 	default_skin = "debug"

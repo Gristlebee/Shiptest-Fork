@@ -114,7 +114,7 @@
 	. = ..()
 
 /obj/item/power_armor/atom_destruction(damage_flag)
-	return
+	. = ..()
 
 /obj/item/power_armor/get_examine_string(mob/user, thats, damage = TRUE)
 	var/damage_txt = ""

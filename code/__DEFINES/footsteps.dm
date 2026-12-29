@@ -18,13 +18,11 @@
 #define FOOTSTEP_MUD "mud"
 
 //footstep mob defines
-#define FOOTSTEP_MOB_CLAW 1
-#define FOOTSTEP_MOB_BAREFOOT 2
-#define FOOTSTEP_MOB_HEAVY 3
-#define FOOTSTEP_MOB_SHOE 4
-#define FOOTSTEP_MOB_HUMAN 5 //Warning: Only works on /mob/living/carbon/human
-#define FOOTSTEP_MOB_SLIME 6
-#define FOOTSTEP_PA 7
+#define FOOTSTEP_MOB_SHOE "shoe"
+#define FOOTSTEP_MOB_BAREFOOT "barefoot"
+#define FOOTSTEP_MOB_CLAW "claw"
+#define FOOTSTEP_MOB_HEAVY "heavy"
+#define FOOTSTEP_PA "power"
 
 //add new mob footstep types to this or it won't be added to GLOB.footstep
 GLOBAL_LIST_INIT(footstep_mob_types, list(FOOTSTEP_MOB_SHOE, FOOTSTEP_MOB_BAREFOOT, FOOTSTEP_MOB_CLAW, FOOTSTEP_MOB_HEAVY))
