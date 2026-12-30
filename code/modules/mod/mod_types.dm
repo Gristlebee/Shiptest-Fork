@@ -32,6 +32,7 @@
 
 /obj/item/mod/control/pre_equipped/heavy //testing type thgvr todo fix
 	theme = /datum/mod_theme/heavy
+	power_armor = TRUE
 	applied_core = /obj/item/mod/core/infinite
 	initial_modules = list(
 		/obj/item/mod/module/storage/bluespace,

@@ -37,10 +37,8 @@
 		return FALSE
 
 /obj/item/mod/control/proc/disembark(mob/living/carbon/human/user)
-	//user.visible_message(span_warning("[user] exits the [src]."))
-	//playsound(src.loc, 'sound/mecha/mechmove03.ogg', 50, TRUE)
 	density = TRUE
- 	anchored = TRUE
+	anchored = TRUE
 	toggle_activate(user,TRUE,TRUE)
 	user.dropItemToGround(src,force = TRUE)
 
@@ -49,3 +47,11 @@
 	if(power_armor)
 		user.base_pixel_y = user.base_pixel_y + 6
 		user.pixel_y = user.base_pixel_y
+
+/obj/item/mod/control/proc/update_parts_icon()
+	cut_overlays()
+	for(var/obj/item/part as anything in get_parts())
+		if(part.slot_flags == ITEM_SLOT_HEAD)
+			continue
+		var/icon/armor_overlay = new('icons/obj/clothing/modsuit/power_armor_worn.dmi', icon_state = part.icon_state)
+		add_overlay(armor_overlay)
