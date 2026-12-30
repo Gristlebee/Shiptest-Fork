@@ -85,6 +85,8 @@
 	var/mob/living/carbon/human/wearer
 	/// if this suit should be doing power armor things
 	var/power_armor = FALSE
+	/// if the power armor is on a jack
+	var/obj/structure/power_armor_jack/jacked_to
 
 	equipping_sound = EQUIP_SOUND_VFAST_GENERIC
 	unequipping_sound = UNEQUIP_SOUND_VFAST_GENERIC
@@ -242,18 +244,23 @@
 		return TRUE
 	if(seconds_electrified && get_charge() && shock(user))
 		return TRUE
+	if(power_armor)
+		if(!jacked_to)
+			to_chat(user,span_warning("Attach the suit to a jack first!"))
+				return TRUE
 	if(open)
-		if(!core)
-			to_chat(user,span_warning("No core installed!!"))
-			return TRUE
-		wrench.play_tool_sound(src, 100)
-		to_chat(user,span_notice("You begin removing the mod core..."))
-		if(!wrench.use_tool(src, user, 3 SECONDS) || !open)
-			return TRUE
-		wrench.play_tool_sound(src, 100)
-		to_chat(user,span_warning("You remove the core."))
-		core.forceMove(drop_location())
-		update_charge_alert()
+		var/list/removable_stuff = list()
+		// if(!core)
+		// 	to_chat(user,span_warning("No core installed!!"))
+		// 	return TRUE
+		// wrench.play_tool_sound(src, 100)
+		// to_chat(user,span_notice("You begin removing the mod core..."))
+		// if(!wrench.use_tool(src, user, 3 SECONDS) || !open)
+		// 	return TRUE
+		// wrench.play_tool_sound(src, 100)
+		// to_chat(user,span_warning("You remove the core."))
+		// core.forceMove(drop_location())
+		// update_charge_alert()
 		return TRUE
 	return ..()
 
@@ -264,6 +271,10 @@
 		to_chat(user,span_warning("Deactivate the suit first!"))
 		playsound(src, 'sound/machines/scanbuzz.ogg', 25, TRUE, SILENCED_SOUND_EXTRARANGE)
 		return FALSE
+	if(power_armor)
+		if(!jacked_to)
+			to_chat(user,span_warning("Attach the suit to a jack first!"))
+			FALSE
 	to_chat(user,span_notice("You begin [open ? "closing" : "opening"] the cover..."))
 	screwdriver.play_tool_sound(src, 100)
 	if(screwdriver.use_tool(src, user, 1 SECONDS))
@@ -276,6 +287,10 @@
 
 /obj/item/mod/control/crowbar_act(mob/living/user, obj/item/crowbar)
 	. = ..()
+	if(power_armor)
+		if(!jacked_to)
+			to_chat(user,span_warning("Attach the suit to a jack first!"))
+			return FALSE
 	if(!open)
 		to_chat(user, span_warning("Open the cover first!"))
 		playsound(src, 'sound/machines/scanbuzz.ogg', 25, TRUE, SILENCED_SOUND_EXTRARANGE)
@@ -306,6 +321,10 @@
 
 /obj/item/mod/control/attackby(obj/item/attacking_item, mob/living/user, params)
 	if(istype(attacking_item, /obj/item/mod/module))
+		if(power_armor)
+			if(!jacked_to)
+				to_chat(user,span_warning("Attach the suit to a jack first!"))
+				return FALSE
 		if(!open)
 			to_chat(user, span_warning("Open the cover first!"))
 			playsound(src, 'sound/machines/scanbuzz.ogg', 25, TRUE, SILENCED_SOUND_EXTRARANGE)
@@ -313,6 +332,9 @@
 		install(attacking_item, user)
 		return TRUE
 	else if(istype(attacking_item, /obj/item/mod/core))
+		if(power_armor)
+			if(!jacked_to)
+				to_chat(user,span_warning("Attach the suit to a jack first!"))
 		if(!open)
 			to_chat(user, span_warning("Open the cover first!"))
 			playsound(src, 'sound/machines/scanbuzz.ogg', 25, TRUE, SILENCED_SOUND_EXTRARANGE)

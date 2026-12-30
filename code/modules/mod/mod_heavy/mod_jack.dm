@@ -17,13 +17,14 @@
 		if(istype(suit_connected) && suit_connected.power_armor == TRUE)
 			var/icon/chains = new(icon, "chains")
 			add_overlay(chains)
-			//suit_connected.linked_to = src
+			suit_connected.jacked_to = src
 			to_chat(user, span_notice("You connect the power armor to hoist!"))
 			return TRUE
-		suit_connected = null
+		else
+			suit_connected = null
 	else
 		cut_overlays()
-		//suit_connected.linked_to = null
+		suit_connected.jacked_to = null
 		suit_connected = null
 		to_chat(user, span_notice("You disconnect the power armor to hoist!"))
 		return TRUE

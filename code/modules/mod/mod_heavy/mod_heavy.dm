@@ -30,13 +30,14 @@
 	if(user.equip_to_slot_if_possible(src, ITEM_SLOT_BACK,qdel_on_fail = FALSE, disable_warning = TRUE))
 		density = FALSE
 		anchored = FALSE
-		user.visible_message(span_warning("[user] enters the [src]!"), span_notice("You enter \the [src]."))
+		user.visible_message(span_warning("[user] enters \the [src]!"), span_notice("You enter \the [src]."))
 		user.forceMove(get_turf(src))
 		quick_activation()
 	else
 		return FALSE
 
 /obj/item/mod/control/proc/disembark(mob/living/carbon/human/user)
+	user.visible_message(span_warning("[user] exits \the [src]!"), span_notice("You exit \the [src]."))
 	density = TRUE
 	anchored = TRUE
 	toggle_activate(user,TRUE,TRUE)
