@@ -158,30 +158,60 @@
 	mod.skin = skin
 	var/list/used_skin = variants[skin]
 	var/list/parts = mod.get_parts()
-	for(var/obj/item/clothing/part as anything in parts)
-		var/list/category = used_skin[part.type]
-		var/datum/mod_part/part_datum = mod.get_part_datum(part)
-		part_datum.unsealed_layer = category[UNSEALED_LAYER]
-		part_datum.sealed_layer = category[SEALED_LAYER]
-		part_datum.unsealed_message = category[UNSEALED_MESSAGE] || "No unseal message set! Tell a coder!"
-		part_datum.sealed_message = category[SEALED_MESSAGE] || "No seal message set! Tell a coder!"
-		part_datum.can_overslot = category[CAN_OVERSLOT] || FALSE
-		part.clothing_flags = category[UNSEALED_CLOTHING] || NONE
-		part.visor_flags = category[SEALED_CLOTHING] || NONE
-		part.flags_inv = category[UNSEALED_INVISIBILITY] || NONE
-		part.visor_flags_inv = category[SEALED_INVISIBILITY] || NONE
-		part.flags_cover = category[UNSEALED_COVER] || NONE
-		part.visor_flags_cover = category[SEALED_COVER] || NONE
-		if(mod.get_part_datum(part).sealed)
-			part.clothing_flags |= part.visor_flags
-			part.flags_inv |= part.visor_flags_inv
-			part.flags_cover |= part.visor_flags_cover
-			part.alternate_worn_layer = part_datum.sealed_layer
-		else
-			part.alternate_worn_layer = part_datum.unsealed_layer
-		if(!part_datum.can_overslot && part_datum.overslotting)
-			var/obj/item/overslot = part_datum.overslotting
-			overslot.forceMove(mod.drop_location())
+	if(power_armor)
+		for(var/obj/item/clothing/part as anything in parts)
+			var/list/category = used_skin[part.type]
+			var/datum/mod_part/part_datum = mod.get_part_datum(part)
+			var/untreated_part = category[MODEL_PART]
+			var/obj/item/power_armor_part/model_part = new untreated_part(mod)
+			model_part.forceMove(mod)
+			mod.power_armor_parts += model_part
+			part_datum.unsealed_layer = model_part.unsealed_layer
+			part_datum.sealed_layer = model_part.sealed_layer
+			part_datum.unsealed_message = model_part.unsealed_message || "No unseal message set! Tell a coder!"
+			part_datum.sealed_message = model_part.sealed_message || "No seal message set! Tell a coder!"
+			part_datum.can_overslot = model_part.can_overslot || FALSE
+			part.clothing_flags = model_part.unsealed_clothing || NONE
+			part.visor_flags = model_part.sealed_clothing || NONE
+			part.flags_inv = model_part.unsealed_invisibility || NONE
+			part.visor_flags_inv = model_part.sealed_invisibility || NONE
+			part.flags_cover = model_part.unsealed_cover || NONE
+			part.visor_flags_cover = model_part.sealed_cover || NONE
+			if(mod.get_part_datum(part).sealed)
+				part.clothing_flags |= part.visor_flags
+				part.flags_inv |= part.visor_flags_inv
+				part.flags_cover |= part.visor_flags_cover
+				part.alternate_worn_layer = part_datum.sealed_layer
+			else
+				part.alternate_worn_layer = part_datum.unsealed_layer
+			if(!part_datum.can_overslot && part_datum.overslotting)
+				var/obj/item/overslot = part_datum.overslotting
+				overslot.forceMove(mod.drop_location())
+	else
+		for(var/obj/item/clothing/part as anything in parts)
+			var/list/category = used_skin[part.type]
+			var/datum/mod_part/part_datum = mod.get_part_datum(part)
+			part_datum.unsealed_layer = category[UNSEALED_LAYER]
+			part_datum.sealed_layer = category[SEALED_LAYER]
+			part_datum.unsealed_message = category[UNSEALED_MESSAGE] || "No unseal message set! Tell a coder!"
+			part_datum.sealed_message = category[SEALED_MESSAGE] || "No seal message set! Tell a coder!"
+			part_datum.can_overslot = category[CAN_OVERSLOT] || FALSE
+			part.clothing_flags = category[UNSEALED_CLOTHING] || NONE
+			part.visor_flags = category[SEALED_CLOTHING] || NONE
+			part.flags_inv = category[UNSEALED_INVISIBILITY] || NONE
+			part.visor_flags_inv = category[SEALED_INVISIBILITY] || NONE
+			part.flags_cover = category[UNSEALED_COVER] || NONE
+			part.visor_flags_cover = category[SEALED_COVER] || NONE
+			if(mod.get_part_datum(part).sealed)
+				part.clothing_flags |= part.visor_flags
+				part.flags_inv |= part.visor_flags_inv
+				part.flags_cover |= part.visor_flags_cover
+				part.alternate_worn_layer = part_datum.sealed_layer
+			else
+				part.alternate_worn_layer = part_datum.unsealed_layer
+			if(!part_datum.can_overslot && part_datum.overslotting)
+				var/obj/item/overslot = part_datum.overslotting
+				overslot.forceMove(mod.drop_location())
 	for(var/obj/item/part as anything in parts + mod)
 		part.icon = used_skin[MOD_ICON_OVERRIDE] || 'icons/obj/clothing/modsuit/mod_clothing.dmi'
 		if(power_armor)
@@ -199,46 +229,62 @@
 	resistance_flags = FIRE_PROOF
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT
 	siemens_coefficient = 0
-	slowdown_inactive = 1.25
+	slowdown_inactive = 5 // HEAVY AS FUCK
 	slowdown_active = 1
 	inbuilt_modules = list(/obj/item/mod/module/magboot/advanced)
 	power_armor = TRUE
 	variants = list(
 		"heavy" = list(
 			/obj/item/clothing/head/mod/heavy = list(
-				UNSEALED_LAYER = null,
-				UNSEALED_CLOTHING = SNUG_FIT|THICKMATERIAL,
-				SEALED_CLOTHING = STOPSPRESSUREDAMAGE|BLOCK_GAS_SMOKE_EFFECT,
-				UNSEALED_INVISIBILITY = HIDEFACIALHAIR|HIDEEARS|HIDEHAIR,
-				SEALED_INVISIBILITY = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE,
-				UNSEALED_COVER = HEADCOVERSMOUTH,
-				SEALED_COVER = HEADCOVERSEYES|PEPPERPROOF,
-				UNSEALED_MESSAGE = BOOT_UNSEAL_MESSAGE,
-				SEALED_MESSAGE = BOOT_SEAL_MESSAGE,
+				MODEL_PART = /obj/item/power_armor_part/head
 			),
 			/obj/item/clothing/suit/mod/heavy = list(
-				UNSEALED_CLOTHING = THICKMATERIAL,
-				SEALED_CLOTHING = STOPSPRESSUREDAMAGE,
-				SEALED_INVISIBILITY = HIDEJUMPSUIT,
-				UNSEALED_MESSAGE = BOOT_UNSEAL_MESSAGE,
-				SEALED_MESSAGE = BOOT_SEAL_MESSAGE,
+				MODEL_PART = /obj/item/power_armor_part/chest
 			),
 			/obj/item/clothing/gloves/mod/heavy = list(
-				UNSEALED_CLOTHING = THICKMATERIAL,
-				SEALED_CLOTHING = STOPSPRESSUREDAMAGE,
-				CAN_OVERSLOT = TRUE,
-				UNSEALED_MESSAGE = BOOT_UNSEAL_MESSAGE,
-				SEALED_MESSAGE = BOOT_SEAL_MESSAGE,
+				MODEL_PART = /obj/item/power_armor_part/arms
 			),
 			/obj/item/clothing/shoes/mod/heavy = list(
-				UNSEALED_CLOTHING = THICKMATERIAL,
-				SEALED_CLOTHING = STOPSPRESSUREDAMAGE,
-				CAN_OVERSLOT = TRUE,
-				UNSEALED_MESSAGE = BOOT_UNSEAL_MESSAGE,
-				SEALED_MESSAGE = BOOT_SEAL_MESSAGE,
+				MODEL_PART = /obj/item/power_armor_part/legs
 			),
 		),
 	)
+	// variants = list(
+	// 	"heavy" = list(
+	// 		/obj/item/clothing/head/mod/heavy = list(
+	// 			UNSEALED_LAYER = null,
+	// 			UNSEALED_CLOTHING = SNUG_FIT|THICKMATERIAL,
+	// 			SEALED_CLOTHING = STOPSPRESSUREDAMAGE|BLOCK_GAS_SMOKE_EFFECT,
+	// 			UNSEALED_INVISIBILITY = HIDEFACIALHAIR|HIDEEARS|HIDEHAIR,
+	// 			SEALED_INVISIBILITY = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE,
+	// 			UNSEALED_COVER = HEADCOVERSMOUTH,
+	// 			SEALED_COVER = HEADCOVERSEYES|PEPPERPROOF,
+	// 			UNSEALED_MESSAGE = BOOT_UNSEAL_MESSAGE,
+	// 			SEALED_MESSAGE = BOOT_SEAL_MESSAGE,
+	// 		),
+	// 		/obj/item/clothing/suit/mod/heavy = list(
+	// 			UNSEALED_CLOTHING = THICKMATERIAL,
+	// 			SEALED_CLOTHING = STOPSPRESSUREDAMAGE,
+	// 			SEALED_INVISIBILITY = HIDEJUMPSUIT,
+	// 			UNSEALED_MESSAGE = BOOT_UNSEAL_MESSAGE,
+	// 			SEALED_MESSAGE = BOOT_SEAL_MESSAGE,
+	// 		),
+	// 		/obj/item/clothing/gloves/mod/heavy = list(
+	// 			UNSEALED_CLOTHING = THICKMATERIAL,
+	// 			SEALED_CLOTHING = STOPSPRESSUREDAMAGE,
+	// 			CAN_OVERSLOT = TRUE,
+	// 			UNSEALED_MESSAGE = BOOT_UNSEAL_MESSAGE,
+	// 			SEALED_MESSAGE = BOOT_SEAL_MESSAGE,
+	// 		),
+	// 		/obj/item/clothing/shoes/mod/heavy = list(
+	// 			UNSEALED_CLOTHING = THICKMATERIAL,
+	// 			SEALED_CLOTHING = STOPSPRESSUREDAMAGE,
+	// 			CAN_OVERSLOT = TRUE,
+	// 			UNSEALED_MESSAGE = BOOT_UNSEAL_MESSAGE,
+	// 			SEALED_MESSAGE = BOOT_SEAL_MESSAGE,
+	// 		),
+	// 	),
+	// )
 /*
 /datum/mod_theme/advanced
 	name = "advanced"

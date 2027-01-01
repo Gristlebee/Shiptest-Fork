@@ -32,6 +32,7 @@
 #define CAN_OVERSLOT "can_overslot"
 #define UNSEALED_MESSAGE "unsealed_message"
 #define SEALED_MESSAGE "sealed_message"
+#define MODEL_PART "model_part"
 
 //Defines used to override MOD clothing's icon and worn icon files in the skin.
 #define MOD_ICON_OVERRIDE "mod_icon_override"

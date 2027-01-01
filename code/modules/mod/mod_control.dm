@@ -83,8 +83,10 @@
 	COOLDOWN_DECLARE(cooldown_mod_move)
 	/// Person wearing the MODsuit.
 	var/mob/living/carbon/human/wearer
-	/// if this suit should be doing power armor things
+	/// if this suit should be doing power armor things. Automaticaly set by the theme (todo)
 	var/power_armor = FALSE
+
+	var/power_armor_parts = list()
 	/// if the power armor is on a jack
 	var/obj/structure/power_armor_jack/jacked_to
 

@@ -24,3 +24,5 @@
 
 //potentially do something fucked up here. make the datum hold power armor parts (seperate from the mod parts)
 //it applies the overlays to the attached part, and builds the worn icon
+
+//make the pa components sensitive to some kinda signal, have them handle integ?

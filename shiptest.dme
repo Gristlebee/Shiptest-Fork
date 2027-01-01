@@ -3169,6 +3169,7 @@ s// DM Environment file for shiptest.dme.
 #include "code\modules\mod\mod_heavy\mod_clothes_heavy.dm"
 #include "code\modules\mod\mod_heavy\mod_heavy.dm"
 #include "code\modules\mod\mod_heavy\mod_jack.dm"
+#include "code\modules\mod\mod_heavy\pa_components.dm"
 #include "code\modules\mod\modules\_module.dm"
 #include "code\modules\mod\modules\modules_engineering.dm"
 #include "code\modules\mod\modules\modules_general.dm"
