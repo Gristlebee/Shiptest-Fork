@@ -194,7 +194,7 @@
 /datum/mod_theme/heavy
 	name = "heavy"
 	desc = "Placeholder desc"
-	default_skin = "heavy" // change later
+	default_skin = "heavy"
 	armor = list("melee" = 40, "bullet" = 5, "laser" = 10, "energy" = 20, "bomb" = 50, "bio" = 100, "rad" = 100, "fire" = 100, "acid" = 90)
 	resistance_flags = FIRE_PROOF
 	max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT

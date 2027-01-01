@@ -239,6 +239,9 @@
 			add_fingerprint(usr)
 			return ..()
 
+// /obj/item/mod/control/proc/uninstall_part(obj/item/part)
+// 	var/
+
 /obj/item/mod/control/wrench_act(mob/living/user, obj/item/wrench)
 	if(..())
 		return TRUE
@@ -247,20 +250,36 @@
 	if(power_armor)
 		if(!jacked_to)
 			to_chat(user,span_warning("Attach the suit to a jack first!"))
-				return TRUE
+			return TRUE
 	if(open)
-		var/list/removable_stuff = list()
-		// if(!core)
-		// 	to_chat(user,span_warning("No core installed!!"))
+		// if(length(get_parts()))
+		// 	var/list/removable_parts = list()
+		// 	for(var/obj/item/part as anything in get_parts())
+		// 		// if(!module.removable)
+		// 		// 	continue
+		// 		removable_parts += part
+		// 	var/obj/item/mod/module/part_to_remove = tgui_input_list(user, "Which part to remove?", "Part Removal", removable_parts)
+		// 	// if(!part_to_remove?.mod)
+		// 	// 	return FALSE
+		// 	//uninstall(module_to_remove)
+		// 	//uninstall_part(part_to_remove)
+		// 	mod_parts -= part_to_remove
+		// 	part_to_remove.forceMove(drop_location())
+		// 	wrench.play_tool_sound(src, 100)
+		// 	update_parts_icon()
 		// 	return TRUE
-		// wrench.play_tool_sound(src, 100)
-		// to_chat(user,span_notice("You begin removing the mod core..."))
-		// if(!wrench.use_tool(src, user, 3 SECONDS) || !open)
-		// 	return TRUE
-		// wrench.play_tool_sound(src, 100)
-		// to_chat(user,span_warning("You remove the core."))
-		// core.forceMove(drop_location())
-		// update_charge_alert()
+
+		if(!core)
+			to_chat(user,span_warning("No core installed!!"))
+			return TRUE
+		wrench.play_tool_sound(src, 100)
+		to_chat(user,span_notice("You begin removing the mod core..."))
+		if(!wrench.use_tool(src, user, 3 SECONDS) || !open)
+			return TRUE
+		wrench.play_tool_sound(src, 100)
+		to_chat(user,span_warning("You remove the core."))
+		core.forceMove(drop_location())
+		update_charge_alert()
 		return TRUE
 	return ..()
 
@@ -274,7 +293,7 @@
 	if(power_armor)
 		if(!jacked_to)
 			to_chat(user,span_warning("Attach the suit to a jack first!"))
-			FALSE
+			return FALSE
 	to_chat(user,span_notice("You begin [open ? "closing" : "opening"] the cover..."))
 	screwdriver.play_tool_sound(src, 100)
 	if(screwdriver.use_tool(src, user, 1 SECONDS))
@@ -335,6 +354,7 @@
 		if(power_armor)
 			if(!jacked_to)
 				to_chat(user,span_warning("Attach the suit to a jack first!"))
+				return FALSE
 		if(!open)
 			to_chat(user, span_warning("Open the cover first!"))
 			playsound(src, 'sound/machines/scanbuzz.ogg', 25, TRUE, SILENCED_SOUND_EXTRARANGE)
@@ -349,6 +369,16 @@
 		playsound(src, 'sound/machines/click.ogg', 50, TRUE, SILENCED_SOUND_EXTRARANGE)
 		update_charge_alert()
 		return TRUE
+	else if(is_type_in_list(attacking_item, MOD_CLOTHES))
+		if(power_armor)
+			if(!jacked_to)
+				to_chat(user,span_warning("Attach the suit to a jack first!"))
+				return FALSE
+		if(!open)
+			to_chat(user, span_warning("Open the cover first!"))
+			playsound(src, 'sound/machines/scanbuzz.ogg', 25, TRUE, SILENCED_SOUND_EXTRARANGE)
+			return FALSE
+
 	else if(is_wire_tool(attacking_item) && open)
 		wires.interact(user)
 		return TRUE

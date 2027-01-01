@@ -1,3 +1,5 @@
+#define MOD_CLOTHES list(/obj/item/clothing/head/mod,/obj/item/clothing/suit/mod, /obj/item/clothing/gloves/mod, /obj/item/clothing/shoes/mod) // probably unelegant, look for a better option
+
 /obj/item/clothing/head/mod
 	name = "MOD helmet"
 	desc = "A helmet for a MODsuit."

@@ -21,3 +21,6 @@
 /datum/mod_part/Destroy()
 	part_item = null
 	return ..()
+
+//potentially do something fucked up here. make the datum hold power armor parts (seperate from the mod parts)
+//it applies the overlays to the attached part, and builds the worn icon
