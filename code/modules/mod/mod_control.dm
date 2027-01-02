@@ -481,6 +481,22 @@
 		var/datum/mod_part/part = mod_parts[part_slot]
 		return part.part_item
 
+/obj/item/mod/control/proc/get_pa_parts(all = FALSE)
+	. = list()
+	for(var/key in power_armor_parts)
+		var/datum/mod_part/part = mod_parts[key]
+		if(!all && part.part_item == src)
+			continue
+		. += part.power_armor_part
+
+/obj/item/mod/control/proc/get_pa_part_from_slot(slot)
+	slot = "[slot]"
+	for(var/part_slot in power_armor_parts)
+		if(slot != part_slot)
+			continue
+		var/datum/mod_part/part = mod_parts[part_slot]
+		return part.power_armor_part
+
 /obj/item/mod/control/proc/set_wearer(mob/living/carbon/human/user)
 	if(wearer == user)
 		CRASH("set_wearer() was called with the new wearer being the current wearer: [wearer]")

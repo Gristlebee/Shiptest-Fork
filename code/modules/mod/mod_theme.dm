@@ -166,6 +166,7 @@
 			var/obj/item/power_armor_part/model_part = new untreated_part(mod)
 			model_part.forceMove(mod)
 			mod.power_armor_parts += model_part
+			part_datum.power_armor_part = model_part
 			part_datum.unsealed_layer = model_part.unsealed_layer
 			part_datum.sealed_layer = model_part.sealed_layer
 			part_datum.unsealed_message = model_part.unsealed_message || "No unseal message set! Tell a coder!"

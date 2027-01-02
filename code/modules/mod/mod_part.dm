@@ -3,6 +3,8 @@
 /datum/mod_part
 	/// The actual item we handle.
 	var/obj/item/part_item = null
+	/// The actual power armor part we handle
+	var/obj/item/power_armor_part = null
 	/// Are we sealed?
 	var/sealed = FALSE
 	/// Message to user when unsealed.
